@@ -15,20 +15,32 @@ for i in range(len(lista)):
 print(controllati)
 
 
-lista_1 = [12,23,34,45,56,67,78,89,90,13]
-lista_2 = [32,43,54,65,76,87,98,53,75,97]
+########### Esercizio 2 ############
 
-massimo_lista1 = 0
-massimo_lista2 = 0
-minimo_lista1 = 0 
-minimo_lista2 = 0 
-
-for x in lista_1:
-    for elem in lista_1[i+1]:
-        if x > elem:
-            lista_1.append(elem)
-    else:
-        continue
+##Scrivi un programma che chieda due numeri all'utente tramite la funzione input e mostri il più grande tra i due utilizzando la funzione print.##
+##Per quanto Python disponga di una funzione max(), siete invitati ad utilizzare le istruzioni istruzioni if, elif ed else per la scrittura dell'algoritmo.##
     
+x = input("inserisci un numero: ")
+y = input("inserisci un altro numero: ")
 
+if (x > y):
+    print("il numero piu alto è:", x)
+elif (x == y):
+    print("i due numeri sono uguali")
+else:
+    print("il numero piu alto è:", y)
+
+####### Esercizio 3 #######
+
+##Scrivi un programma che chieda tre numeri a, b, c all'utente e mostri il più grande tra loro.
+
+a = input("inserisci un numero:")
+b = input("inserisci un numero:")
+c = input("inserisci un numero:")
+
+lista_input = [a , b , c]
+
+input_massimo = max(lista_input)
+
+print("il numero piu alto è:", input_massimo)
 
