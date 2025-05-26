@@ -32,7 +32,7 @@ else:
 
 ####### Esercizio 3 #######
 
-##Scrivi un programma che chieda tre numeri a, b, c all'utente e mostri il più grande tra loro.
+##𝘚𝘤𝘳𝘪𝘷𝘪 𝘶𝘯 𝘱𝘳𝘰𝘨𝘳𝘢𝘮𝘮𝘢 𝘤𝘩𝘦 𝘤𝘩𝘪𝘦𝘥𝘢 𝘵𝘳𝘦 𝘯𝘶𝘮𝘦𝘳𝘪 𝘢, 𝘣, 𝘤 𝘢𝘭𝘭'𝘶𝘵𝘦𝘯𝘵𝘦 𝘦 𝘮𝘰𝘴𝘵𝘳𝘪 𝘪𝘭 𝘱𝘪ù 𝘨𝘳𝘢𝘯𝘥𝘦 𝘵𝘳𝘢 𝘭𝘰𝘳𝘰.
 
 a = input("inserisci un numero:")
 b = input("inserisci un numero:")

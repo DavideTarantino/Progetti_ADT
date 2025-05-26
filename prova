@@ -1,0 +1,44 @@
+create table libro (
+  ISBN int NOT NULL,
+  Titolo char(100),
+  Pubblicazione date,
+  Editore char(100)
+  PRIMARY KEY (ISBN)
+  );
+  
+ create table Realizzazione (
+   ISBN int NOT NULL,
+   Id_Autore int NOT NULL,
+   FOREIGN KEY (ISBN) REFERENCES libro (ISBN),
+   FOREIGN KEY (Id_autore) REFERENCES Autore (Id)
+   );
+   
+  
+ create table Autore (
+   Id int NOT NULL AUTO_INCREMENT,
+   Nome char(20),
+   Cognome char(30),
+   PRIMARY KEY (Id)
+   );
+   
+   
+  create table Prestito (
+    Id int NOT NULL AUTO_INCREMENT,
+    ISBN int NOT NULL,
+    Id_Utente int NOT NULL,
+    Data_di_Inizio date,
+    Data_Restituzione_Prevista date,
+    Data_Restituzione_Effettiva date,
+    PRIMARY KEY (Id),
+    FOREIGN KEY (ISBN) REFERENCES libro (ISBN),
+    FOREIGN KEY (Id_Utente) REFERENCES Utente (Id)
+    );
+    
+    
+  create table Utente (
+    Id int NOT NULL AUTO_INCREMENT,
+    Nome char(20),
+    Cognome char(30),
+    Data_di_Iscrizione date,
+    PRIMARY KEY (Id)
+    )
