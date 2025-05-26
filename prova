@@ -42,3 +42,50 @@ create table libro (
     Data_di_Iscrizione date,
     PRIMARY KEY (Id)
     )
+
+
+    INSERT INTO libro (ISBN, Titolo, Pubblicazione, Editore)
+    VALUES
+    ('9781234567890', 'Il Silenzio del Tempo', '2023-05-10 14:30:00', 'Mondolibri'),
+    ('9780987654321', 'Codici Nascosti', '2022-11-25 09:15:45', 'Feltrinelli'),
+    ('9781111111111', 'La Luce oltre il Vetro', '2021-03-14 17:05:10', 'Einaudi'),
+    ('9782222222222', 'Algoritmi del Cuore', '2020-07-02 12:00:00', 'Garzanti'),
+    ('9783333333333', 'Viaggio nei Pensieri', '2024-01-01 08:45:30', 'Newton Compton');
+
+    INSERT INTO Autore (Nome, Cognome)
+    VALUES
+    ('Marco', 'Bianchi'),
+    ('Laura', 'Verdi'),
+    ('Giovanni', 'Neri'),
+    ('Federica', 'Rossi'),
+    ('Alessandro', 'Gallo');
+
+    INSERT INTO Utente (Nome, Cognome, Data_di_Iscrizione)
+    VALUES
+    ('Elena', 'Ferrari', '2023-02-15 10:20:00'),
+    ('Luca', 'Moretti', '2023-03-01 14:05:30'),
+    ('Martina', 'Rinaldi', '2022-12-20 09:45:15'),
+    ('Gabriele', 'Conti', '2024-01-10 17:00:00'),
+    ('Alessia', 'Colombo', '2024-02-03 11:30:45');
+
+    INSERT INTO Prestito (
+    ISBN, Id_Utente, Data_di_Inizio, Data_Restituzione_Prevista, Data_Restituzione_Effettiva
+    )
+    VALUES
+    ('9781234567890', 2, '2023-04-01', '2023-04-15', '2023-04-14'),
+    ('9780987654321', 4, '2023-03-10', '2023-03-24', '2023-03-25'),
+    ('9781111111111', 1, '2023-02-01', '2023-02-15', '2023-02-12'),
+    ('9782222222222', 5, '2024-01-15', '2024-01-29', NULL),
+    ('9783333333333', 3, '2024-02-10', '2024-02-24', '2024-02-23');
+
+    INSERT INTO Realizzazione (ISBN, Id_Autore)
+    VALUES
+    ('9781234567890', 1),
+    ('9781234567890', 2),
+    ('9780987654321', 3),
+    ('9781111111111', 4),
+    ('9782222222222', 5);
+
+
+
+
