@@ -1,0 +1,78 @@
+create table ifts.cliente (
+"matricola" INT primary key,
+"nome" varchar(255) not null,
+"cognome" varchar(255) not null,
+"data_di_nascita" date not null,
+"indirizzo" varchar(255) not null,
+"tipo_cliente" varchar(255) not null
+);
+
+
+create table noleggio_auto.terminal (
+"id_terminal" INT primary key,
+"citta" varchar(30) not null,
+"indirizzo_terminal" varchar(255) not null
+);
+
+
+create table noleggio_auto.optional (
+"id_optional" INT primary key,
+"aria_condizionata" boolean default false,
+"cabrio" boolean default false,
+"elettronica" boolean default false,
+"car_play" boolean default false
+);
+
+
+create table noleggio_auto.automobile (
+"targa" varchar(7) primary key,
+"id_classe" int,
+"id_optional" int,
+"id_terminal" int,
+"nome" varchar(255) not null,
+"disponibilita" boolean,
+foreign key (id_classe) references noleggio_auto.classe(id_classe),
+FOREIGN KEY (id_optional) REFERENCES noleggio_auto.optional(id_optional),
+FOREIGN KEY (id_terminal) REFERENCES noleggio_auto.terminal(id_terminal)
+);
+
+
+create table noleggio_auto.noleggio (
+"id_noleggio" int primary key,
+"targa" varchar(7) not null,
+"matricola" int not null,
+"id_terminal" int not null,
+"data_ritiro" date not null,
+"data_consegna_prevista" date not null,
+"data_effettiva" date,
+"numero_giorni_previsti" int not null,
+foreign key (targa) references noleggio_auto.automobile(targa),
+FOREIGN KEY (matricola) REFERENCES noleggio_auto.cliente(matricola),
+FOREIGN KEY (id_terminal) REFERENCES noleggio_auto.terminal(id_terminal)
+);
+
+
+create table noleggio_auto.fattura (
+"id_fattura" int primary key,
+"id_noleggio" int not null,
+"importo_totale" varchar(255) not null,
+"data_emissione" date not null,
+"stato_pagamento" boolean default false,
+foreign key (id_noleggio) references noleggio_auto.noleggio(id_noleggio)
+);
+
+
+create table noleggio_auto.listino (
+"id_listino" int primary key,
+"tipo" varchar(255) not null,
+"prezzo_giornaliero" int not null,
+"data_settimanale" int not null,
+"prezzo_mensile" int
+);
+
+#inizio esercizio 
+
+select * ,a.targa,a.nome
+from noleggio_auto.automobile a
+inner join noleggio_auto.terminal t on t.id_terminal = a.id_terminal
+inner join noleggio_auto.cliente c on c.indirizzo = t.citta 
