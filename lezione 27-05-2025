@@ -72,7 +72,115 @@ create table noleggio_auto.listino (
 
 #inizio esercizio 
 
+
+#automobili presenti nella citta di un cliente 
 select * ,a.targa,a.nome
 from noleggio_auto.automobile a
 inner join noleggio_auto.terminal t on t.id_terminal = a.id_terminal
 inner join noleggio_auto.cliente c on c.indirizzo = t.citta 
+
+
+#totale di tutte le ore di noleggio di un cliente
+select c.nome, c.cognome, c.matricola, ((n.data_effettiva - n.data_ritiro)*24) as ore_di_utilizzo_totali
+from noleggio_auto.cliente c 
+inner join noleggio_auto.noleggio n on c.matricola = n.matricola
+
+
+--Esercizio 1
+
+select n.id_noleggio, c.nome, c.cognome, a.targa
+from autonoleggio.cliente c 
+inner join autonoleggio.noleggio n on c.matricola = n.matricola
+inner join autonoleggio.automobile a on n.targa = a.targa
+
+
+--Esercizio 2
+
+select a.nome, n.id_noleggio
+from autonoleggio.automobile a
+left join autonoleggio.noleggio n on a.targa = n.targa
+
+
+--Esercizio 3
+select count(*) from autonoleggio.noleggio n
+group by n.matricola
+
+
+--Esercizio 4
+select n.id_noleggio, n.data_ritiro 
+from autonoleggio.noleggio n
+order by n.data_ritiro desc
+limit 1
+
+
+--Esercizio 5
+select sum(cast(f.importo_totale as int))
+from autonoleggio.fattura f
+
+
+
+--Esercizio 6
+select c.nome, c.cognome
+from autonoleggio.cliente c
+
+
+--Esercizio 7
+select a.nome, c.descrizione
+from autonoleggio.automobile a  
+left join autonoleggio.classe c on a.id_classe = c.id_classe
+where a.disponibilita = true
+
+
+--Esercizio 8
+select replace(c.indirizzo,' ','_')
+from autonoleggio.cliente c 
+
+
+--Esercizio 9
+select c.nome, c.cognome, c.matricola, (n.data_consegna_effettiva - n.data_ritiro) as giorni_di_utilizzo_totali
+from autonoleggio.cliente c 
+inner join autonoleggio.noleggio n on c.matricola = n.matricola
+
+
+--Esercizio 10
+select t.id_terminal, count(n.id_noleggio) as "numero di noleggi"
+from autonoleggio.terminal t 
+left join autonoleggio.noleggio n on t.id_terminal = n.id_terminal
+group by t.id_terminal
+
+
+--Esercizio 11
+select count(a.targa) as "numero di veicoli", t.id_terminal, t.citta
+from autonoleggio.automobile a 
+inner join autonoleggio.terminal t on a.id_terminal = t.id_terminal
+group by t.id_terminal
+
+
+--Esercizio 12
+select n.id_noleggio, a.nome, t.citta
+from autonoleggio.noleggio n
+inner join autonoleggio.automobile a on n.targa = a.targa
+inner join autonoleggio.terminal t on a.id_terminal = t.id_terminal
+
+
+--Esercizio 13
+select c.nome, c.matricola, n.data_consegna_effettiva as "fine dell'ultimo noleggio"
+from autonoleggio.cliente c 
+inner join autonoleggio.noleggio n on c.matricola = n.matricola
+order by n.data_consegna_effettiva desc
+
+
+--Esercizio 14
+select f.id_fattura, c.nome, c.cognome, c.matricola
+from autonoleggio.fattura f 
+inner join autonoleggio.noleggio n on f.id_noleggio = n.id_noleggio 
+inner join autonoleggio.cliente c on n.matricola = c.matricola
+where f.stato_pagamento = false
+
+
+--Esercizio 15
+select a.nome, a.targa, c.descrizione
+from autonoleggio.automobile a 
+inner join autonoleggio.classe c on a.id_classe = c.id_classe
+order by a.nome desc  
+
