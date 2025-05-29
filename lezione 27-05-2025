@@ -171,16 +171,236 @@ order by n.data_consegna_effettiva desc
 
 
 --Esercizio 14
-select f.id_fattura, c.nome, c.cognome, c.matricola
+select f.id_fattura, c.nome, c.cognome, c.matricola, replace(cast(f.stato_pagamento as char) , 'f', 'non pagato') as stato_pagamento
 from autonoleggio.fattura f 
 inner join autonoleggio.noleggio n on f.id_noleggio = n.id_noleggio 
 inner join autonoleggio.cliente c on n.matricola = c.matricola
 where f.stato_pagamento = false
-
 
 --Esercizio 15
 select a.nome, a.targa, c.descrizione
 from autonoleggio.automobile a 
 inner join autonoleggio.classe c on a.id_classe = c.id_classe
 order by a.nome desc  
+
+
+--Esercizio personale 
+select f.id_fattura, c.nome, c.cognome, c.matricola,
+case
+	when cast(f.stato_pagamento as varchar(255)) = 'false' then 'non pagato'
+	when cast(f.stato_pagamento as varchar(255)) = 'true' then 'pagato'
+end as "stato pagamento"
+from autonoleggio.fattura f 
+inner join autonoleggio.noleggio n on f.id_noleggio = n.id_noleggio 
+inner join autonoleggio.cliente c on n.matricola = c.matricola
+order by f.stato_pagamento desc
+
+
+
+--Aggiunta di dati
+
+--tabella cliente 
+INSERT INTO autonoleggio.cliente (matricola, nome, cognome, data_di_nascita, indirizzo, tipo_cliente, citta) VALUES
+(11, 'Marco', 'Rossi', '1985-03-15', 'Via Roma 45', 'Codice Fiscale', 'Milano'),
+(12, 'Giulia', 'Bianchi', '1990-07-22', 'Corso Italia 128', 'Codice Fiscale', 'Torino'),
+(13, 'Alessandro', 'Verdi', '1978-11-08', 'Piazza Garibaldi 7', 'Partita IVA', 'Roma'),
+(14, 'Francesca', 'Ferrari', '1992-01-30', 'Via del Sole 33', 'Codice Fiscale', 'Napoli'),
+(15, 'Luca', 'Romano', '1987-05-12', 'Viale Europa 156', 'Codice Fiscale', 'Bologna'),
+(16, 'Valentina', 'Conti', '1994-09-03', 'Via Mazzini 89', 'Codice Fiscale', 'Firenze'),
+(17, 'Davide', 'Ricci', '1982-12-18', 'Corso Venezia 201', 'Partita IVA', 'Milano'),
+(18, 'Chiara', 'Marini', '1989-04-25', 'Via Nazionale 67', 'Codice Fiscale', 'Genova'),
+(19, 'Stefano', 'Colombo', '1975-08-14', 'Piazza del Popolo 12', 'Partita IVA', 'Roma'),
+(20, 'Elena', 'Greco', '1991-06-07', 'Via Dante 78', 'Codice Fiscale', 'Palermo'),
+(21, 'Matteo', 'Fontana', '1986-02-28', 'Corso Matteotti 145', 'Codice Fiscale', 'Venezia'),
+(22, 'Simona', 'Caruso', '1993-10-16', 'Via Cavour 23', 'Codice Fiscale', 'Catania'),
+(23, 'Andrea', 'Moretti', '1980-07-09', 'Viale Kennedy 189', 'Partita IVA', 'Milano'),
+(24, 'Roberta', 'Benedetti', '1988-03-21', 'Via Vittorio Emanuele 56', 'Codice Fiscale', 'Bari'),
+(25, 'Paolo', 'Santoro', '1984-11-04', 'Piazza Castello 8', 'Codice Fiscale', 'Torino'),
+(26, 'Martina', 'De Luca', '1995-01-17', 'Via San Marco 134', 'Codice Fiscale', 'Padova'),
+(27, 'Fabio', 'Galli', '1977-09-23', 'Corso Buenos Aires 267', 'Partita IVA', 'Milano'),
+(28, 'Sara', 'Lombardi', '1990-12-11', 'Via Toledo 91', 'Codice Fiscale', 'Napoli'),
+(29, 'Riccardo', 'Esposito', '1983-05-06', 'Viale Monza 178', 'Codice Fiscale', 'Milano'),
+(30, 'Laura', 'Barbieri', '1992-08-19', 'Via del Corso 45', 'Codice Fiscale', 'Roma'),
+(31, 'Giovanni', 'Pellegrini', '1979-04-02', 'Piazza San Lorenzo 15', 'Partita IVA', 'Firenze'),
+(32, 'Alessia', 'Marchetti', '1987-10-27', 'Via Po 123', 'Codice Fiscale', 'Torino'),
+(33, 'Michele', 'Fabbri', '1974-06-13', 'Corso Garibaldi 89', 'Partita IVA', 'Milano'),
+(34, 'Federica', 'Villa', '1989-02-08', 'Via Etnea 156', 'Codice Fiscale', 'Catania'),
+(35, 'Claudio', 'Testa', '1985-12-31', 'Viale Trieste 234', 'Codice Fiscale', 'Bologna'),
+(36, 'Monica', 'Parisi', '1991-07-15', 'Via Sparano 67', 'Codice Fiscale', 'Bari'),
+(37, 'Alberto', 'Gentile', '1981-03-26', 'Piazza Venezia 29', 'Partita IVA', 'Roma'),
+(38, 'Silvia', 'Caputo', '1994-11-12', 'Via Chiaia 78', 'Codice Fiscale', 'Napoli'),
+(39, 'Daniele', 'Russo', '1976-09-05', 'Corso Sempione 145', 'Partita IVA', 'Milano'),
+(40, 'Paola', 'Bruno', '1988-01-24', 'Via Maqueda 102', 'Codice Fiscale', 'Palermo');
+
+
+--tabella terminal
+
+INSERT INTO autonoleggio.terminal (id_terminal, citta, indirizzo_terminal) VALUES
+(11, 'Milano', 'Via Malpensa 15 - Aeroporto Malpensa'),
+(12, 'Roma', 'Via dell''Aeroporto 320 - Aeroporto Fiumicino'),
+(13, 'Napoli', 'Via Capodichino 45 - Aeroporto Capodichino'),
+(14, 'Torino', 'Strada San Maurizio 12 - Aeroporto Caselle'),
+(15, 'Bologna', 'Via Triumvirato 84 - Aeroporto Marconi'),
+(16, 'Firenze', 'Via del Termine 11 - Aeroporto Peretola'),
+(17, 'Milano', 'Piazza Duca d''Aosta 1 - Stazione Centrale'),
+(18, 'Roma', 'Piazza dei Cinquecento 1 - Stazione Termini'),
+(19, 'Napoli', 'Piazza Garibaldi 78 - Stazione Centrale'),
+(20, 'Torino', 'Corso Vittorio Emanuele II 53 - Porta Nuova'),
+(21, 'Bologna', 'Piazza delle Medaglie d''Oro 2 - Stazione Centrale'),
+(22, 'Firenze', 'Piazza della Stazione 1 - Santa Maria Novella'),
+(23, 'Milano', 'Corso Buenos Aires 123 - Centro Città'),
+(24, 'Roma', 'Via Nazionale 89 - Centro Storico'),
+(25, 'Napoli', 'Via Toledo 156 - Centro Città'),
+(26, 'Torino', 'Via Roma 67 - Centro Città'),
+(27, 'Bologna', 'Via Indipendenza 45 - Centro Storico'),
+(28, 'Firenze', 'Via de'' Cerretani 23 - Centro Storico'),
+(29, 'Venezia', 'Piazzale Roma 496 - Terminal Venezia'),
+(30, 'Genova', 'Via Cristoforo Colombo 112 - Aeroporto'),
+(31, 'Palermo', 'Via Ugo La Malfa 203 - Aeroporto Falcone'),
+(32, 'Catania', 'Via Fontanarossa 24 - Aeroporto Fontanarossa'),
+(33, 'Bari', 'Viale Enzo Ferrari 70 - Aeroporto Palese'),
+(34, 'Verona', 'Caselle di Sommacampagna - Aeroporto Villafranca'),
+(35, 'Padova', 'Via Venezia 45 - Stazione Ferroviaria'),
+(36, 'Trieste', 'Piazza della Libertà 7 - Stazione Centrale'),
+(37, 'Pisa', 'Piazzale D''Ancona 1 - Aeroporto Galilei'),
+(38, 'Cagliari', 'Via dei Trasvolatori 3 - Aeroporto Elmas'),
+(39, 'Perugia', 'Via dell''Aeroporto 12 - Aeroporto San Francesco'),
+(40, 'Ancona', 'Via Marconi 387 - Aeroporto Falconara');
+
+
+INSERT INTO autonoleggio.classe (id_classe, categoria, descrizione) VALUES
+(11, 'Berlina Compatta', 'Vetture berline di dimensioni ridotte, ideali per la città con consumi contenuti e facilità di parcheggio, perfette per 4 persone con bagagli limitati.'),
+(12, 'Berlina Media', 'Auto berline di categoria intermedia che offrono un ottimo compromesso tra comfort, spazio interno e consumi, adatte per viaggi di media distanza.'),
+(13, 'Berlina Premium', 'Vetture berline di lusso con finiture raffinate, tecnologie avanzate e massimo comfort per chi cerca eleganza e prestazioni superiori.'),
+(14, 'SUV Compatto', 'Sport Utility Vehicle di piccole dimensioni, perfetti per la guida urbana mantenendo la versatilità del fuoristrada e una posizione di guida rialzata.'),
+(15, 'SUV Medio', 'SUV di categoria intermedia con ampio spazio interno, ideali per famiglie che necessitano di versatilità sia in città che per viaggi lunghi.'),
+(16, 'SUV Premium', 'SUV di lusso con tecnologie all''avanguardia, interni raffinati e prestazioni elevate, perfetti per chi non vuole rinunciare al comfort.'),
+(17, 'Utilitaria Elettrica', 'Piccole citycar completamente elettriche, ecologiche ed economiche, ideali per spostamenti urbani brevi con zero emissioni.'),
+(18, 'Utilitaria Ibrida', 'Auto compatte con motorizzazione ibrida che combinano efficienza nei consumi e rispetto ambientale, perfette per uso quotidiano.'),
+(19, 'Coupé Sportiva', 'Vetture coupé dalle linee aggressive e prestazioni elevate, con due porte e design accattivante per chi ama guidare con stile.'),
+(20, 'Coupé Luxury', 'Coupé di alta gamma con interni lussuosi e tecnologie premium, ideali per chi cerca esclusività e raffineza in ogni dettaglio.'),
+(21, 'Station Wagon Compatta', 'Familiari compatte con ampio bagagliaio, perfette per chi ha bisogno di spazio di carico senza rinunciare alla maneggevolezza cittadina.'),
+(22, 'Station Wagon Premium', 'Station wagon di alta gamma che uniscono eleganza, comfort e praticità, ideali per viaggi di lavoro e vacanze in famiglia.'),
+(23, 'Cabriolet Sportiva', 'Auto scoperte dalle prestazioni vivaci, perfette per godersi la guida all''aria aperta con il piacere del vento tra i capelli.'),
+(24, 'Cabriolet Luxury', 'Cabriolet di lusso con capote elettrica e interni raffinati, per chi vuole vivere l''esperienza della guida scoperta con massimo comfort.'),
+(25, 'Monovolume 7 Posti', 'Veicoli monovolume con configurazione a 7 posti, ideali per famiglie numerose o gruppi che necessitano di ampio spazio passeggeri.'),
+(26, 'Monovolume Compact', 'Monovolume di dimensioni contenute ma con abitabilità ottimizzata, perfetti per famiglie che cercano praticità senza ingombri eccessivi.'),
+(27, 'Pick-up Professionale', 'Veicoli pick-up robusti e affidabili, ideali per uso professionale e trasporto merci con cassone scoperto di grande capacità.'),
+(28, 'Pick-up Leisure', 'Pick-up confortevoli per uso ricreativo, perfetti per avventure outdoor e attività sportive con stile di vita dinamico e avventuroso.'),
+(29, 'Van Passeggeri', 'Veicoli commerciali adattati al trasporto persone, ideali per gruppi numerosi e trasferimenti collettivi con massima capienza.'),
+(30, 'Van Cargo', 'Furgoni commerciali per trasporto merci con ampio volume di carico, perfetti per traslochi, consegne e attività professionali.'),
+(31, 'Sportiva Supercar', 'Auto sportive ad altissime prestazioni con motori potenti e tecnologie racing, per chi cerca l''adrenalina della guida estrema.'),
+(32, 'Sportiva Gran Turismo', 'Vetture sportive eleganti ideali per lunghi viaggi, che uniscono prestazioni elevate al comfort per percorrenze estese.'),
+(33, 'Citycar Elettrica', 'Micro vetture completamente elettriche, perfette per la mobilità urbana sostenibile con dimensioni compatte e facilità di parcheggio.'),
+(34, 'Crossover Urbano', 'Veicoli che uniscono caratteristiche di SUV e berline, ideali per chi cerca versatilità senza rinunciare all''agilità cittadina.'),
+(35, 'Roadster', 'Auto sportive a due posti scoperte, progettate per il puro piacere di guida con prestazioni brillanti e design iconico.'),
+(36, 'Limousine', 'Vetture di rappresentanza extra-lunghe con divisorio chauffeur, ideali per eventi speciali e trasferimenti VIP di alto livello.'),
+(37, 'Fuoristrada 4x4', 'Veicoli con trazione integrale permanente, progettati per affrontare terreni difficili e condizioni estreme off-road.'),
+(38, 'Ibrida Plug-in', 'Auto con doppia alimentazione benzina-elettrica ricaricabile, che offrono autonomia elettrica per uso urbano e motore termico per lunghe distanze.'),
+(39, 'Minivan Luxury', 'Monovolume di alta gamma con interni lussuosi e tecnologie premium, perfetti per famiglie esigenti che non rinunciano al comfort.'),
+(40, 'Muscle Car', 'Vetture americane ad alte prestazioni con motori V8 potenti, per chi cerca potenza pura e sound coinvolgente del motore.');
+
+
+INSERT INTO autonoleggio.automobile (targa, id_classe, id_optional, id_terminal, nome, disponibilita, id_listino) VALUES
+('EA123BC', 11, 1, 11, 'Dacia Sandero', true, 1),
+('EB456DE', 12, 2, 12, 'Skoda Octavia', true, 2),
+('EC789FG', 13, 3, 13, 'Genesis G80', false, 3),
+('ED012HI', 14, 4, 14, 'Suzuki Vitara', true, 4),
+('EE345JK', 15, 5, 15, 'Seat Ateca', true, 5),
+('EF678LM', 16, 6, 16, 'Infiniti QX50', false, 6),
+('EG901NO', 17, 7, 17, 'Dacia Spring', true, 7),
+('EH234PQ', 18, 8, 18, 'Toyota Yaris Cross', true, 8),
+('EI567RS', 19, 9, 19, 'Alpine A110', false, 9),
+('EJ890TU', 20, 10, 20, 'Lexus LC', false, 10),
+('EK123VW', 21, 1, 21, 'Subaru Outback', true, 1),
+('EL456XY', 22, 2, 22, 'Volvo V60', true, 2),
+('EM789ZA', 23, 3, 23, 'Mazda MX-5', false, 3),
+('EN012BC', 24, 4, 24, 'BMW Z4', false, 4),
+('EO345DE', 25, 5, 25, 'Ford Galaxy', true, 5),
+('EP678FG', 26, 6, 26, 'Opel Zafira', true, 6),
+('EQ901HI', 27, 7, 27, 'Isuzu D-Max', true, 7),
+('ER234JK', 28, 8, 28, 'Ford Ranger', true, 8),
+('ES567LM', 29, 9, 29, 'Iveco Daily', true, 9),
+('ET890NO', 30, 10, 30, 'Renault Master', true, 10),
+('EU123PQ', 31, 1, 31, 'McLaren 570S', false, 1),
+('EV456RS', 32, 2, 32, 'Maserati GranTurismo', false, 2),
+('EW789TU', 33, 3, 33, 'Smart EQfortwo', true, 3),
+('EX012VW', 34, 4, 34, 'Peugeot 3008', true, 4),
+('EY345XY', 35, 5, 35, 'Lotus Elise', false, 5),
+('EZ678ZA', 36, 6, 36, 'Maybach S-Class', false, 6),
+('EA901BC', 37, 7, 37, 'Jeep Wrangler', true, 7),
+('EB234DE', 38, 8, 38, 'Mitsubishi Outlander PHEV', true, 8),
+('EC567FG', 39, 9, 39, 'Chrysler Pacifica', true, 9),
+('ED890HI', 40, 10, 40, 'Dodge Challenger', false, 10);
+
+
+
+INSERT INTO autonoleggio.noleggio (id_noleggio, targa, matricola, id_terminal, data_ritiro, data_consegna_prevista, data_consegna_effettiva, numero_giorni_previsti) VALUES
+(11, 'EA123BC', 11, 11, '2024-01-15', '2024-01-22', '2024-01-22', 7),
+(12, 'EB456DE', 12, 12, '2024-01-18', '2024-01-25', '2024-01-26', 7),
+(13, 'EC789FG', 13, 13, '2024-02-01', '2024-02-04', '2024-02-04', 3),
+(14, 'ED012HI', 14, 14, '2024-02-05', '2024-02-15', '2024-02-14', 10),
+(15, 'EE345JK', 15, 15, '2024-02-10', '2024-02-17', NULL, 7),
+(16, 'EF678LM', 16, 16, '2024-02-12', '2024-02-19', '2024-02-20', 7),
+(17, 'EG901NO', 17, 17, '2024-02-20', '2024-02-22', '2024-02-22', 2),
+(18, 'EH234PQ', 18, 18, '2024-02-25', '2024-03-05', '2024-03-06', 8),
+(19, 'EI567RS', 19, 19, '2024-03-01', '2024-03-08', '2024-03-08', 7),
+(20, 'EJ890TU', 20, 20, '2024-03-05', '2024-03-10', NULL, 5),
+(21, 'EK123VW', 21, 21, '2024-03-10', '2024-03-20', '2024-03-21', 10),
+(22, 'EL456XY', 22, 22, '2024-03-15', '2024-03-25', '2024-03-25', 10),
+(23, 'EM789ZA', 23, 23, '2024-03-18', '2024-03-21', '2024-03-22', 3),
+(24, 'EN012BC', 24, 24, '2024-03-22', '2024-04-02', '2024-04-01', 11),
+(25, 'EO345DE', 25, 25, '2024-04-01', '2024-04-15', NULL, 14),
+(26, 'EP678FG', 26, 26, '2024-04-05', '2024-04-12', '2024-04-13', 7),
+(27, 'EQ901HI', 27, 27, '2024-04-08', '2024-04-18', '2024-04-18', 10),
+(28, 'ER234JK', 28, 28, '2024-04-12', '2024-04-17', '2024-04-16', 5),
+(29, 'ES567LM', 29, 29, '2024-04-15', '2024-04-22', '2024-04-23', 7),
+(30, 'ET890NO', 30, 30, '2024-04-20', '2024-04-27', NULL, 7),
+(31, 'EU123PQ', 31, 31, '2024-04-25', '2024-04-28', '2024-04-29', 3),
+(32, 'EV456RS', 32, 32, '2024-05-01', '2024-05-08', '2024-05-08', 7),
+(33, 'EW789TU', 33, 33, '2024-05-03', '2024-05-06', '2024-05-07', 3),
+(34, 'EX012VW', 34, 34, '2024-05-05', '2024-05-19', NULL, 14),
+(35, 'EY345XY', 35, 35, '2024-05-08', '2024-05-10', '2024-05-11', 2),
+(36, 'EZ678ZA', 36, 36, '2024-05-10', '2024-05-15', '2024-05-15', 5),
+(37, 'EA901BC', 37, 37, '2024-05-12', '2024-05-26', '2024-05-27', 14),
+(38, 'EB234DE', 38, 38, '2024-05-15', '2024-05-22', NULL, 7),
+(39, 'EC567FG', 39, 39, '2024-05-18', '2024-05-25', '2024-05-24', 7),
+(40, 'ED890HI', 40, 40, '2024-05-20', '2024-05-30', '2024-05-31', 10);
+
+-- Inserimento di 30 nuovi record nella tabella autonoleggio.fattura
+-- Collegati ai noleggi creati precedentemente
+
+INSERT INTO autonoleggio.fattura (id_fattura, id_noleggio, importo_totale, data_emissione, stato_pagamento) VALUES
+(11, 11, 350, '2024-01-22', true),
+(12, 12, 385, '2024-01-26', true),
+(13, 13, 180, '2024-02-04', true),
+(14, 14, 520, '2024-02-14', true),
+(15, 15, 315, '2024-02-17', false),
+(16, 16, 420, '2024-02-20', true),
+(17, 17, 120, '2024-02-22', true),
+(18, 18, 480, '2024-03-06', true),
+(19, 19, 595, '2024-03-08', true),
+(20, 20, 750, '2024-03-10', false),
+(21, 21, 680, '2024-03-21', true),
+(22, 22, 540, '2024-03-25', true),
+(23, 23, 240, '2024-03-22', true),
+(24, 24, 1100, '2024-04-01', true),
+(25, 25, 840, '2024-04-15', false),
+(26, 26, 385, '2024-04-13', true),
+(27, 27, 450, '2024-04-18', true),
+(28, 28, 275, '2024-04-16', true),
+(29, 29, 420, '2024-04-23', true),
+(30, 30, 315, '2024-04-27', false),
+(31, 31, 900, '2024-04-29', true),
+(32, 32, 980, '2024-05-08', true),
+(33, 33, 195, '2024-05-07', true),
+(34, 34, 910, '2024-05-19', false),
+(35, 35, 650, '2024-05-11', true),
+(36, 36, 875, '2024-05-15', true),
+(37, 37, 1260, '2024-05-27', true),
+(38, 38, 385, '2024-05-22', false),
+(39, 39, 455, '2024-05-24', true),
+(40, 40, 620, '2024-05-31', true);
+
+
 
