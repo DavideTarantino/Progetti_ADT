@@ -404,3 +404,13 @@ INSERT INTO autonoleggio.fattura (id_fattura, id_noleggio, importo_totale, data_
 
 
 
+
+--Esercizio RANK 
+--per ogni cliente voglio tutti gli importi delle fatture pagate partendo ogni volta dal piu grande 
+
+select c.matricola, c.nome, c.cognome, f.importo_totale,
+dense_rank() over (partition by c.matricola order by cast(f.importo_totale as int) desc)
+from autonoleggio.cliente c
+inner join autonoleggio.noleggio n on c.matricola = n.matricola
+inner join autonoleggio.fattura f on n.id_noleggio = f.id_fattura
+where c.matricola = 22
