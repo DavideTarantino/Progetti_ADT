@@ -15,6 +15,8 @@ impiegato14 = {"nome": "Chiara", "cognome": "Rossi", "eta": 34, "sesso":"F", "in
 impiegato15 = {"nome": "Lorenzo", "cognome": "Gialli", "eta": 41, "sesso":"M", "indirizzo": "Via delle Ortensie 23", "ufficio": {"mansione": "impiegato", "ufficio": "ufficio sviluppo", "anni_di_impiego": 17}, "responsabile": {"nome": "Federica", "cognome": "Azzurri", "mansione": "responsabile sviluppo"}, "stipendio": {"RAL": 33000, "scatti_anzianita": 8}}
 
 impiegati = [impiegato1, impiegato2, impiegato3, impiegato4, impiegato5, impiegato6, impiegato7, impiegato8, impiegato9, impiegato10, impiegato11, impiegato12, impiegato13, impiegato14, impiegato15]
+impiegati_1 = [impiegato1, impiegato2, impiegato3, impiegato4, impiegato5, impiegato6, impiegato7, impiegato8, impiegato9, impiegato10, impiegato11, impiegato12, impiegato13, impiegato14, impiegato15]
+
 
 impiegati_responsabile = []
 
@@ -111,15 +113,3 @@ def ufficio_impiegati_max(impiegati):
     ufficio_massimo = [x for x, count in lista_di_appoggio.items() if count == impiegati_massimi]
 
     return ufficio_massimo, impiegati_massimi
-
-print(ufficio_impiegati_max(impiegati))
-
-
-def stipendio_medio(impiegati):
-    lista_appoggio = ufficio_impiegati_max(impiegati)
-        #x for x in lista_appoggio.items() 
-
-    return lista_appoggio
-
-print(stipendio_medio(impiegati))
-

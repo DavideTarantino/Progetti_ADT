@@ -1,0 +1,36 @@
+#LINGUAGGIO DAX
+
+#prende i primi 100 dalla tabella prezzi
+EVALUATE
+TOPN(100, 'prezzi')
+
+
+
+#prende i prezzi della tabella prezzo con un valore minore di 100 e li dispone in ordine decrescente 
+EVALUATE
+FILTER('prezzi',prezzi[prezzo] < 100)
+order by 'prezzi'[prezzo] DESC
+
+
+
+#prende il numero di voli per compagnia 
+EVALUATE
+SUMMARIZE('voli', voli[compagnia], "Totale Voli", SUM(voli[numero_voli]))
+
+
+
+#prende i voli con una determinata rotta 
+evaluate 
+FILTER('voli', voli[rotta] = "bari - milano")
+
+
+
+#voglio vedere i voli con uh prezzo maggiore di 150 della compagnia Ryanair
+evaluate 
+CALCULATETABLE('prezzi', 'prezzi'[prezzo] > 150, 'prezzi'[compagnia] = "Ryanair")
+
+
+
+#voglio vedere tutte le rotte possibili 
+EVALUATE
+DISTINCT('voli'[rotta])
