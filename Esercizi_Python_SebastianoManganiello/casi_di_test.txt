@@ -1,0 +1,9 @@
+
+
+Indicazioni iniziali suddivise in step per l'avvio delle singole funzioni:
+
+1. Creare una cartella sul proprio PC, (il nome non inciderà sull'esito dei test)
+2. Incollare nella cartella i due file allegati: "methods.py" e "main.py"
+3. Aprire VScode, nella sezione "explorer" cliccare sul pulsante "open folder"
+4. Trovare la cartella precedentemente creata e quindi importarla sull'ide
+5. Recarsi nel file "main.py", qui sono presenti tutti i richiami alle funzioni
