@@ -1,0 +1,164 @@
+import pyspark
+from pyspark.sql import SparkSession
+from pyspark.sql.functions import col, when
+from pyspark.sql.functions import avg
+
+spark = SparkSession.builder.appName("prova").getOrCreate()
+
+df = spark.createDataFrame(
+    [
+        ("Marco", 12),
+        ("Mario", 47),
+        ("Giovanni", 16),
+        ("Giacomo", 25)
+    ],
+    ["nome", "eta"],
+)
+
+df.show()
+
+
+df1 = df.withColumn(
+    "stato",
+    when(col("eta") > 18, "maggiorenne")
+    .otherwise("minorenne"),
+)
+
+df1.show()
+
+df1.where(col("stato").isin(["minorenne"])).show()
+
+df1.select(avg("eta")).show()
+
+df1.groupBy("stato").avg().show()
+
+#spark.sql("select avg(eta) from {df1}", df1=df1).show()
+
+#df1.write.saveAsTable("persone")
+
+spark.sql("select * from persone").show()
+
+#spark.sql("insert into persone values ('Francesco', 12, 'minorenne'), ('Gianfranco', 19, 'maggiorenne')")
+
+spark.sql("select * from persone where stato='maggiorenne'").show()
+
+
+""" Voglio creare delle sottocartelle che suddividono gli utenti per nazionalità """
+customers.write.option("header", True)\
+    .partitionBy("Country")\
+    .mode("overwrite")\
+    .csv("Nazionalita")
+
+
+""" Voglio che spark legga il mio file CSV """
+path = "customers-10000.csv"
+customers = spark.read.csv(path, header= True)
+customers.show()
+
+""" voglio rinominare la colonna di un dataframe """
+df.withColumnRenamed("Subscription Date", "data_iscrizione").show()
+
+
+""" essendo che con il codice di prima la modifica e solo temporanea e inerente a quella linea quindi si deve creare un secondo dataframe che contenga il primo modificato """ 
+dataframe_modificato = df.withColumnRenamed("Subscription Date", "data_iscrizione")
+
+
+#ESERCIZI
+
+""" voglio contare quante righe ho nel mio dataframe """
+df.count()
+
+
+""" Voglio vedere il numero di clienti raggruppati per paese """
+df.groupBy(df.Country).count().show()
+
+
+""" voglio vedere l'utente con la data di iscrizione piu recente  """
+from pyspark.sql import functions as sf
+
+df2 = dataframe_modificato.orderBy(sf.desc(dataframe_modificato.data_iscrizione))
+df2.first()
+
+""" voglio vedere gli utenti che hanno una determinata mail (es. gmail, ecc...) """
+df.filter(df.Email.like('%@gaines.biz%')).show()
+
+""" voglio vedere la percentuae di utenti per paese"""
+from pyspark.sql import functions as sf
+
+n = df.count()
+df.groupBy(df.Country).count().withColumn('users_percent', (sf.col('count')/n)*100).show()
+
+""" voglio vedere tutti gli utenti con il nome che comincia con a """
+df_NomeMod.filter(df_NomeMod.Nome.like('A%')).show()
+'''oppure'''
+df_NomeMod.filter(df_NomeMod.Nome.startswith('A')).show()
+
+'''voglio trovare clienti con nomi duplicati'''
+df_CogNom.groupBy(df_CogNom.Nome, df_CogNom.Cognome).count().filter("count > 1").show()
+
+'''voglio Aggiungere colonna con anno di registrazione'''
+DataAnno = dataframe_modificato.withColumn("Anno_Di_Iscrizione", sf.year('data_iscrizione'))
+
+'''voglio Ordinare i clienti alfabeticamente per cognome e nome'''
+df_CogNom.orderBy(df_CogNom.Nome, df_CogNom.Cognome).show()
+
+'''voglio droppare le righe vuote'''
+df.na.drop().show()
+
+""" voglio aggiungere una nuova colonna oltre all'anno dove se l'anno è minore di 2020 far uscire "OLD Customer" altrimenti "New Customer" """
+DataAnno = dataframe_modificato.withColumn(
+    "Anno_di_Iscrizione",
+    when(sf.year(dataframe_modificato.data_iscrizione) < 2021, "old customer")
+    .otherwise("new customer"),
+)
+
+""" volgio convertire un file xml in un dataframe """ 
+import pyspark
+import xml.etree.ElementTree as ET
+spark = SparkSession.builder.appName("prova_xml").getOrCreate()
+
+
+tree = ET.parse('/content/file.xml')
+root = tree.getroot()
+
+a = []
+
+for x in root:
+  b = {}
+  b['id'] = x.get('id')
+  for child_elem in x:
+    b[child_elem.tag] = child_elem.text
+  a.append(b)
+
+dfxml = spark.createDataFrame(a)
+
+dfxml.show()
+
+""" la soluzione di sopra non e ottimale in quanto al variare dei valori chiave nell'xml potrebbe andare in tilt il ciclo  """
+""" soluzione piu ottimale: """
+import xml.etree.ElementTree as ET
+from pyspark.sql import SparkSession
+ 
+# 1. Avvia Spark
+spark = SparkSession.builder.appName("BooksManualXML").getOrCreate()
+ 
+# 2. Parse manuale con ElementTree
+tree = ET.parse("/mnt/data/books.xml")
+root = tree.getroot()
+ 
+books = []
+for book in root.findall("book"):
+    books.append({
+        "id": book.attrib.get("id"),
+        "author": book.findtext("author"),
+        "title": book.findtext("title"),
+        "genre": book.findtext("genre"),
+        "price": float(book.findtext("price")),
+        "publish_date": book.findtext("publish_date"),
+        "description": book.findtext("description")
+    })
+ 
+# 3. Crea DataFrame
+df = spark.createDataFrame(books)
+
+
