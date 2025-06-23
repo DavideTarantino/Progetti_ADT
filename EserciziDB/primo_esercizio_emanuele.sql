@@ -82,4 +82,33 @@ SELECT
 	"DATASCADENZA",
 	"DATAREGISTRAZIONE"
 FROM contabilita;
-		
+
+
+/* Esercizio 3: 
+
+Il periodo di associazione di una tessera dura generalmente un anno, calcolare se la durata di una tessera dura 1 anno oppure < 1 anno, 
+
+la colonna da calcolare si chiama "rateo" e contiene "0" nel primo caso altrimenti "1"
+
+Esempio di come viene conteggiato un anno intero:
+
+dataassociazione ='2022-05-15'  
+
+datascadenza = '2023-05-31'
+ 
+Esempio di un rateo (durata minore di 1 anno):
+
+dataassociazione ='2022-05-15'  
+
+datascadenza = '2023-03-25' */
+
+select 
+	"NUMEROTESSERA",
+	cast("DATAASSOCIAZIONE" as date),
+	cast("DATASCADENZA" as date),
+	(cast("DATASCADENZA" as date) - (cast("DATAASSOCIAZIONE" as date)))/30 as durata_tessera,
+	case
+		when (cast("DATASCADENZA" as date) - (cast("DATAASSOCIAZIONE" as date)))/30 > (12) then 1
+		else 0
+	end
+from contabilita c 
