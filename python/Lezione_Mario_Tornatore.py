@@ -16,3 +16,22 @@ except Exception as e:
 
 
 
+
+""" struttura base di un processo  """
+"""
+-try   
+-except
+-else
+-finally """
+
+
+
+""" Usata per creare una nostra exception, la RAISE """
+
+x = "hello"
+
+if not type(x) is int:
+    raise TypeError("Only integers are allowed")
+
+
+
