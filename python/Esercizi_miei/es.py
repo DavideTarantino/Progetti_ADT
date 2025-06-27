@@ -8,15 +8,11 @@ studenti = {
 }
 
 print("ecco i nomi degli studenti: ", studenti.keys())
-
-
-
-
 #Calcola l'età media degli studenti.
 
 #in list comprension
 mediaEta = sum([d["eta"] for d in studenti.values()])/len(studenti)
-print(mediaEta)
+print("l'età media degli studenti è: ",mediaEta)
 
 #in modalita normale
 studentieta = []
@@ -25,7 +21,44 @@ for y in studenti.values():
     studentieta.append(appoggio)
 
 etamedia = sum(studentieta)/len(studenti)
-print(etamedia)
+print("l'età media degli studenti è: ",etamedia)
+
+
+
+
+#3)Stampa il nome dello studente con la media più alta.
+studenteMigliore = sorted([x["media"] for x in studenti.values()])
+print("Lo studente con la media piu alta ha una media di: ",studenteMigliore[-1])
+
+
+
+
+#4)Aggiungi un nuovo studente al dizionario:
+dictAgg = {
+    "Paolo": {"eta": 25, "corso": "Ingegneria", "media": 27.8}
+} 
+studenti.update(dictAgg)
+print(studenti)
+
+
+
+
+#5)Modifica il corso di Giulia in "Farmacia".
+studenti["Giulia"]["corso"] = "Farmacia"
+print(studenti)
+
+
+
+
+#6)Rimuovi lo studente più giovane dal dizionario.
+etaSorted = sorted([y["eta"] for y in studenti.values()])
+for x in studenti:
+    for y in studenti.values():
+        if y.get("eta") == etaSorted[0]:
+            del(x)
+
+print(studenti)
+
 
 """
 3)Stampa il nome dello studente con la media più alta.
