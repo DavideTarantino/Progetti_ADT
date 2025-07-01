@@ -1,0 +1,31 @@
+Comunicatione (Rest)
+Due entita che comunicano attraverso il protocollo rest comunicano tra di loro attraverso un oggetto Json.
+Il Json ha le stesse caratteristiche e regole di un dizionario python.
+Esistono 5 metodi per interrogare un'entita che parla rest:(get, post, put, delete, options).
+L'interlocutore che interroga l'altra entita viene detta CLIENT, l'altra entita e definita SERVER.
+Qualsiasi cosa che puo essre chiamata da un client ad un server tramite protocollo rest si definisce Api.
+Quando si interroga un server, la risposta ti viene data tramite l'api sottoforma di Json.
+
+La chiamata del client e compsta da piu parti ( 
+    -URL(stringa identificativa univoca della risposta(protocollo,server,risorsa),
+    -Metodo 
+    -Body(informazioni aggiuntive alla risposta in formato json), 
+    -Headers(lista di informazioni aggiuntive in forma chiave:valore che danno informazioni aggiuntive alla chiamata), 
+    -Cookies(informazioni aggiuntive alla chiamata)))
+
+Le risposte del server sono composte da due essrenziali parti (Status Code e Response Body)
+    -i codici 1xx servono solo per informazioni
+    -i codici 2xx servono per messaggi di success
+    -i codici 3xx servono per redirection
+    -i 4xx sono errori lato client 
+    -i 5xx sono errori lato server
+
+C-> Create -> Insert su un DB -> Crea una o piu risorse -> POST
+R -> Read -> Select in un DB -> legge o recupera una o piu risorse -> GET
+U -> Update -> Update in un DB -> Modifica una o piu risorse -> PUT
+D -> Delete -> Delete in un DB -> Cancella una o piu risorse -> DELETE
+
+Il path MVC e un pattern che separa un applicativo in tre componenti principali
+    -Model
+    -View
+    -Controller
