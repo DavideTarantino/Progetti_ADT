@@ -1,0 +1,122 @@
+{
+    "M001": [
+        {
+            "Nome": "Sara",
+            "Cognome": "Azzurri",
+            "Matricola": "M006"
+        },
+        {
+            "Nome": "Marco",
+            "Cognome": "Verdi",
+            "Matricola": "M003"
+        },
+        {
+            "Nome": "Tommaso",
+            "Cognome": "Gabbiani",
+            "Matricola": "M017"
+        },
+        {
+            "Nome": "Elisa",
+            "Cognome": "Arancio",
+            "Matricola": "M010"
+        },
+        {
+            "Nome": "Valentina",
+            "Cognome": "Oro",
+            "Matricola": "M014"
+        }
+    ],
+    "M002": [
+        {
+            "Nome": "Francesco",
+            "Cognome": "Argento",
+            "Matricola": "M015"
+        },
+        {
+            "Nome": "Anna",
+            "Cognome": "Neri",
+            "Matricola": "M008"
+        },
+        {
+            "Nome": "Giorgio",
+            "Cognome": "Blu",
+            "Matricola": "M009"
+        },
+        {
+            "Nome": "Simone",
+            "Cognome": "Lupi",
+            "Matricola": "M019"
+        },
+        {
+            "Nome": "Martina",
+            "Cognome": "Grigi",
+            "Matricola": "M012"
+        },
+        {
+            "Nome": "Giulia",
+            "Cognome": "Bianchi",
+            "Matricola": "M004"
+        }
+    ],
+    "M004": [
+        {
+            "Nome": "Paolo",
+            "Cognome": "Gialli",
+            "Matricola": "M005"
+        }
+    ],
+    "M006": [
+        {
+            "Nome": "Claudia",
+            "Cognome": "Delfini",
+            "Matricola": "M018"
+        },
+        {
+            "Nome": "Davide",
+            "Cognome": "Marroni",
+            "Matricola": "M007"
+        }
+    ],
+    "M008": [
+        {
+            "Nome": "Giorgio",
+            "Cognome": "Blu",
+            "Matricola": "M009"
+        }
+    ],
+    "M010": [
+        {
+            "Nome": "Fabio",
+            "Cognome": "Viola",
+            "Matricola": "M011"
+        }
+    ],
+    "M012": [
+        {
+            "Nome": "Riccardo",
+            "Cognome": "Celesti",
+            "Matricola": "M013"
+        }
+    ],
+    "M014": [
+        {
+            "Nome": "Irene",
+            "Cognome": "Leoni",
+            "Matricola": "M016"
+        }
+    ],
+    "M015": [
+        {
+            "Nome": "Claudia",
+            "Cognome": "Delfini",
+            "Matricola": "M018"
+        }
+    ],
+    "M017": [
+        {
+            "Nome": "Laura",
+            "Cognome": "Orsi",
+            "Matricola": "M020"
+        }
+    ]
+}

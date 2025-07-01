@@ -56,7 +56,6 @@ for x in studenti:
     for y in studenti.values():
         if y.get("eta") == etaSorted[0]:
             del(x)
-
 print(studenti)
 
 
