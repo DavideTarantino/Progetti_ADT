@@ -43,9 +43,9 @@ class DBUtility():
             else:
                 y.append(value)
 
-            print(resdict)
-            with open("python/EserciziCastrese/secondoEsercizioDB/results.json", "w", encoding="utf-8") as res:
-                js.dump(dict(sorted(resdict.items())), res, indent=4)
+        print(resdict)
+        with open("python/EserciziCastrese/secondoEsercizioDB/results.json", "w", encoding="utf-8") as res:
+            js.dump(dict(sorted(resdict.items())), res, indent=4)
             #print(js.dumps(resdict, indent=4))
 
     def __del__(self):
