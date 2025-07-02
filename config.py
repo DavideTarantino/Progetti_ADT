@@ -5,6 +5,4 @@ password = 'admin'
 database = 'ifts'
 schema = 'ospedale'
 
-list_tabelle = ['specializzazione', 'medico', 'referente', 'reparto']
-
-to_create = True
+colonne = ['abbreviazione','nome_completo']

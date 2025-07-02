@@ -1,26 +1,34 @@
-from read_file import ReadQuery
-import os
+from fastapi import FastAPI,Response
+from models.specializzazione import Specializzazione
+import psycopg2
+import json
+from service.read_specializzazione import lettura_specializzazioni
+from service.insert_specializzazione import inserimento_specializzazione
 import config
-import db_utilies
 
-dc = db_utilies.Connection()
-r = ReadQuery()
 
-class Scorritore():
-    def gen_path():
-        estratti = []
-        for nome_tabella in config.list_tabelle:
-            estratti.append(f"sql/create_{nome_tabella}.sql")
-            estratti.append(f"sql/insert_{nome_tabella}.sql")
-        return estratti
+app = FastAPI()
+
+@app.get("/specializzazione/{abbreviazione}")
+def get_specializzazione(abbreviazione):
+    r = Response()
+    return_value = lettura_specializzazioni(abbreviazione)
+    if return_value == "non esiste":
+        r.status_code = 404
+        return r
+    elif return_value == "errore":
+        r.status_code = 500
+        return r
+    else:
+        return return_value
+    return return_value
+
+@app.post("/specializzazione")
+def post_specializzazione(item: Specializzazione):
+    columns = config.colonne
+    return_value = inserimento_specializzazione(item,columns)
+    return return_value
     
-query_sql = Scorritore.gen_path()
 
-for x in query_sql:
-    print(x)
-    query = r.read(x)
-    dc.query_db(query)
-    
-dc.get_medici_per_referente('M001')
-dc.conta_reparti_per_specializzazione(1)
-dc.medici_raggruppati_per_referente()
+
+
