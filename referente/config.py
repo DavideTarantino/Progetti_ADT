@@ -5,4 +5,4 @@ password = 'admin'
 database = 'ifts'
 schema = 'ospedale'
 
-colonne = ['mat_medico','mat_referente']
+colonne = ['nome','posti_letto', 'numero_medici', 'numero_altro_personale', 'id_specializzazione_reparto']

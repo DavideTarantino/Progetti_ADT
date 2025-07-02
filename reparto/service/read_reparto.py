@@ -2,6 +2,7 @@ from models.reparto import Reparto
 from db_utilities import Connection
 import config
 import psycopg2
+from psycopg2.extras import RealDictCursor
 
 def lettura_reparto(id):
     c = Connection()
@@ -9,7 +10,7 @@ def lettura_reparto(id):
     query = f'''
     select * from ospedale.reparto where id='{id}'
     '''
-    cursor = conn.cursor()
+    cursor = conn.cursor(cursor_factory=RealDictCursor)
     cursor.execute(query)
     results = cursor.fetchall()
     cursor.close()

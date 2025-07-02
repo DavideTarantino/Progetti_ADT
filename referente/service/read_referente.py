@@ -2,6 +2,7 @@ from models.referente import Referente
 from db_utilities import Connection
 import config
 import psycopg2
+from psycopg2.extras import RealDictCursor
 
 def lettura_referente(id):
     c = Connection()
@@ -9,7 +10,7 @@ def lettura_referente(id):
     query = f'''
     select * from ospedale.referente where id='{id}'
     '''
-    cursor = conn.cursor()
+    cursor = conn.cursor(cursor_factory=RealDictCursor)
     cursor.execute(query)
     results = cursor.fetchall()
     cursor.close()

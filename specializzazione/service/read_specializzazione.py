@@ -2,6 +2,8 @@ from models.specializzazione import Specializzazione
 from db_utilities import Connection
 import config
 import psycopg2
+from psycopg2.extras import RealDictCursor
+
 
 def lettura_specializzazioni(abbreviazione):
     c = Connection()
@@ -9,7 +11,7 @@ def lettura_specializzazioni(abbreviazione):
     query = f'''
     select * from ospedale.specializzazione where abbreviazione='{abbreviazione}'
     '''
-    cursor = conn.cursor()
+    cursor = conn.cursor(cursor_factory=RealDictCursor)
     cursor.execute(query)
     results = cursor.fetchall()
     cursor.close()

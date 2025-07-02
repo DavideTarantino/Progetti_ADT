@@ -1,7 +1,7 @@
 host =  'localhost'
 port = 5432
 username = 'postgres'
-password = 'Rosa15'
+password = 'admin'
 database = 'ifts'
 schema = 'ospedale'
 
