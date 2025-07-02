@@ -51,6 +51,21 @@ class DBUtility():
         self.cur.close()
         self.connection.close() 
     
+
+@app.get("/referente_per_matricola")
+def get_data():
+    omg = DBUtility()
+    risultato = omg.prima_query('M001')
+    return (risultato)
+
+
+@app.get("/conta_di_ospedali_per_reparto")
+def get_data():
+    omg = DBUtility()
+    risultato = omg.seconda_query('1')
+    return {risultato}
+
+
 @app.get("/medici_per_referente")
 def get_data():
     omg = DBUtility()
