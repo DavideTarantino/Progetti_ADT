@@ -5,6 +5,16 @@ import json
 class Connection():
     def __init__(self):
         pass
+    
+    def connessione(self):
+        conn = psycopg2.connect(
+                host=config.host,
+                database=config.database,
+                user=config.username,
+                password=config.password,
+                port=config.port
+            )
+        return conn
 
     def query_db(self, query):
         try:

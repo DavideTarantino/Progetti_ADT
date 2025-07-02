@@ -4,13 +4,8 @@ import config
 import psycopg2
 
 def lettura_specializzazioni(abbreviazione):
-    conn = psycopg2.connect(
-                host=config.host,
-                database=config.database,
-                user=config.username,
-                password=config.password,
-                port=config.port
-            )
+    c = Connection()
+    conn = c.connessione()
     query = f'''
     select * from ospedale.specializzazione where abbreviazione='{abbreviazione}'
     '''
@@ -20,3 +15,7 @@ def lettura_specializzazioni(abbreviazione):
     cursor.close()
     conn.close()
     return results
+
+'''
+select e insert delle altre tabelle mancanti
+'''

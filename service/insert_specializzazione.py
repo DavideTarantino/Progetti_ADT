@@ -4,13 +4,8 @@ import config
 import psycopg2
 
 def inserimento_specializzazione(item: Specializzazione, columns):
-    conn = psycopg2.connect(
-                host=config.host,
-                database=config.database,
-                user=config.username,
-                password=config.password,
-                port=config.port
-            )
+    c = Connection()
+    conn = c.connessione()
     dat = (item.abbreviazione,item.nome_completo)
     sql = '''INSERT INTO ospedale.specializzazione (abbreviazione, nome_completo) VALUES (%s, %s)'''
     cursor = conn.cursor()
