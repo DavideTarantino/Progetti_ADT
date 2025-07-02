@@ -1,0 +1,8 @@
+host =  'localhost'
+port = 5432
+username = 'postgres'
+password = 'admin'
+database = 'ifts'
+schema = 'ospedale'
+
+colonne = ['mat_medico','mat_referente']
