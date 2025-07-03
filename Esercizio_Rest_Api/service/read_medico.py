@@ -13,9 +13,10 @@ def lettura_medico(id):
     try:
         cursor = conn.cursor()
         cursor.execute(query)
-        results = cursor.fetchall()[0]
-        if results is None:
+        results = cursor.fetchall()
+        if results == []:
             return "non esiste"
+        results = results[0]
         medico_dict = {
                 "id": results[0],
                 "nome": results[1],

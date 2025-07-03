@@ -109,10 +109,10 @@ def get_specializzazione(abbreviazione):
 def post_specializzazione(item: Specializzazione):
     columns = config.colonna_specializzazione
     return_value = inserimento_specializzazione(item,columns)
-    if return_value is False:
+    if return_value is None:
         return JSONResponse(status_code=500, content={"error": "il server non è raggiungibile"})
     else:
-        return JSONResponse(status_code=200, content={"message": "dati inseriti correttamente"})
+        return JSONResponse(status_code=200, content={"message": f"dati inseriti correttamente, risorsa con id: {return_value}"})
         
 
 if __name__ == '__main__':

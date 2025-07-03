@@ -1,9 +1,18 @@
+''''
 host =  'localhost'
 port = 5432
 username = 'postgres'
 password = 'admin'
 database = 'ifts'
 schema = 'ospedale'
+'''
+
+host = "localhost"
+port = 5432
+username = "postgres"
+password = "M.E.042025"
+database = "IFTS"
+schema = "ospedale"
 
 
 colonna_medico = ['nome','cognome','matricola','ruolo','id_specializzazione']

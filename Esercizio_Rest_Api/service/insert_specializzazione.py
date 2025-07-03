@@ -9,11 +9,12 @@ def inserimento_specializzazione(item: Specializzazione, columns):
         c = Connection()
         conn = c.get_conn()
         dat = (item.abbreviazione,item.nome_completo)
-        sql = '''INSERT INTO ospedale.specializzazione (abbreviazione, nome_completo) VALUES (%s, %s)'''
+        sql = '''INSERT INTO ospedale.specializzazione (abbreviazione, nome_completo) VALUES (%s, %s) RETURNING id'''
         cursor = conn.cursor()
         cursor.execute(sql,dat)
+        new_id = cursor.fetchone()[0]
         conn.commit()
         cursor.close()
-        return True
+        return new_id
     except Exception as e:
-        return False
+        return None
