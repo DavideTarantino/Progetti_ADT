@@ -7,11 +7,19 @@ database = 'ifts'
 schema = 'ospedale'
 '''
 
-host = "localhost"
+""" host = "localhost"
 port = 5432
 username = "postgres"
 password = "M.E.042025"
 database = "IFTS"
+schema = "ospedale" """
+
+
+host = "localhost"
+port = 8000
+username = "postgres"
+password = "Minecraft.5"
+database = "eserciziocastrese"
 schema = "ospedale"
 
 

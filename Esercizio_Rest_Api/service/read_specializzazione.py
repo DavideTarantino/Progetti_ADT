@@ -14,13 +14,14 @@ def lettura_specializzazioni(id):
     try:
         cursor = conn.cursor()
         cursor.execute(query)
-        results = cursor.fetchall()[0]
-        if results is None:
+        results = cursor.fetchall()
+        if results == []:
             return "non esiste"
+        results = results[0]
         specializzazione_dict = {
-        "id": results[0],
-        "abbreviazione": results[1],
-        "nome_completo": results[2]
+            "id": results[0],
+            "abbreviazione": results[1],
+            "nome_completo": results[2]
     }
         cursor.close()
         return Specializzazione(**specializzazione_dict)

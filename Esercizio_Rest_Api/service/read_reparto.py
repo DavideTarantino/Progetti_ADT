@@ -12,17 +12,18 @@ def lettura_reparto(id):
     try:
         cursor = conn.cursor()
         cursor.execute(query)
-        results = cursor.fetchall()[0]
-        if results is None:
+        results = cursor.fetchall()
+        if results == []:
             return "non esiste"
+        results = results[0]
         reparto_dict = {
-        "id": results[0],
-        "nome": results[1],
-        "posti_letto": results[2],
-        "numero_medici": results[3],
-        "numero_altro_personale": results[4],
-        "id_specializzazione_reparto": results[5]
-    }
+            "id": results[0],
+            "nome": results[1],
+            "posti_letto": results[2],
+            "numero_medici": results[3],
+            "numero_altro_personale": results[4],
+            "id_specializzazione_reparto": results[5]
+            }
         cursor.close()
         return Reparto(**reparto_dict)
     except Exception as e:

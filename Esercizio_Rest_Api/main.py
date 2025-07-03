@@ -57,7 +57,7 @@ def post_medico(item: Medico):
 def get_referente(id):
     return_value = lettura_referente(id)
     if return_value == 'non esiste':
-        return JSONResponse(status_code=404, content={"error": f"risorsa con id {id} non trovata"})
+        return JSONResponse(status_code=404, content={"error": f"referente con id {id} non trovato"})
     elif return_value == 'errore':
         return JSONResponse(status_code=500, content={'error':'Errore'})
     else:
@@ -79,8 +79,10 @@ def post_referente(item: Referente):
 @app.get("/reparto/{id}")
 def get_reparto(id):
     return_value = lettura_reparto(id)
-    if return_value == []:
-        return JSONResponse(status_code=404, content={"error": f"risorsa con id {id} non trovata"})
+    if return_value == 'non esiste':
+        return JSONResponse(status_code=404, content={"error": f"reparto con id {id} non trovato"})
+    elif return_value == 'errore':
+        return JSONResponse(status_code=500, content={'error':'Errore'})
     else:
         return JSONResponse(status_code=200, content=return_value.dict())
 
@@ -97,11 +99,13 @@ def post_reparto(item: Reparto):
 
 #SEZIONE SPECIALIZZAZIONE
 
-@app.get("/specializzazione/{abbreviazione}")
-def get_specializzazione(abbreviazione):
-    return_value = lettura_specializzazioni(abbreviazione)
-    if return_value == []:
-        return JSONResponse(status_code=404, content={"error": f"risorsa con abbreviazione {abbreviazione} non trovata"})
+@app.get("/specializzazione/{id}")
+def get_specializzazione(id):
+    return_value = lettura_specializzazioni(id)
+    if return_value == 'non esiste':
+        return JSONResponse(status_code=404, content={"error": f"specializzazione con id: {id} non trovata"})
+    elif return_value == 'errore':
+        return JSONResponse(status_code=500, content={'error':'Errore'})
     else:
         return JSONResponse(status_code=200, content=return_value.dict())
 
