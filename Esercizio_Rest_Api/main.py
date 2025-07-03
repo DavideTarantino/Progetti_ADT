@@ -94,7 +94,10 @@ def get_reparto(id):
 def post_reparto(item: Reparto):
     columns = config.colonna_reparto
     return_value = inserimento_reparto(item,columns)
-    return return_value
+    if return_value is False:
+        return JSONResponse(status_code=500, content={"error": "il server non è raggiungibile"})
+    else:
+        return JSONResponse(status_code=200, content={"message": "dati inseriti correttamente"})
 
 
 
@@ -102,27 +105,21 @@ def post_reparto(item: Reparto):
 
 @app.get("/specializzazione/{abbreviazione}")
 def get_specializzazione(abbreviazione):
-    r = Response()
     return_value = lettura_specializzazioni(abbreviazione)
-    if return_value == "non esiste":
-        r.status_code = 404
-        return r
-    elif return_value == "errore":
-        r.status_code = 500
-        return r
-    elif return_value == []:
-        return "Specializzazione ricercata non presente nella tabella"
+    if return_value == []:
+        return JSONResponse(status_code=404, content={"error": f"risorsa con abbreviazione {abbreviazione} non trovata"})
     else:
-        return return_value
-    return return_value
+        return JSONResponse(status_code=200, content=return_value)
 
 @app.post("/specializzazione")
 def post_specializzazione(item: Specializzazione):
     columns = config.colonna_specializzazione
     return_value = inserimento_specializzazione(item,columns)
-    return return_value
-
-
+    if return_value is False:
+        return JSONResponse(status_code=500, content={"error": "il server non è raggiungibile"})
+    else:
+        return JSONResponse(status_code=200, content={"message": "dati inseriti correttamente"})
+        
 
 if __name__ == '__main__':
     import uvicorn
