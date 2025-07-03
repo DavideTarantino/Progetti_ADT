@@ -1,0 +1,122 @@
+#IMPORT GENERICI
+from fastapi import FastAPI,Response
+import config
+import uvicorn
+
+#IMPORT DI MEDICO
+from models.medico import Medico
+from service.read_medico import lettura_medico
+from service.insert_medico import inserimento_medico
+
+#IMPORT DI REFERENTE
+from models.referente import Referente
+from service.read_referente import lettura_referente
+from service.insert_referente import inserimento_referente
+
+#IMPORT DI REPARTO
+from models.reparto import Reparto
+from service.read_reparto import lettura_reparto
+from service.insert_reparto import inserimento_reparto
+
+#IMPORT DI SPECIALIZZAZIONE
+from models.specializzazione import Specializzazione
+from service.read_specializzazione import lettura_specializzazioni
+from service.insert_specializzazione import inserimento_specializzazione
+
+
+app = FastAPI()
+
+
+#SEZIONE MEDICO
+
+@app.get("/medico/{id}")
+def get_medico(id):
+    r = Response()
+    return_value = lettura_medico(id)
+    if return_value == "non esiste":
+        r.status_code = 404
+        return r
+    elif return_value == "errore":
+        r.status_code = 500
+        return r
+    else:
+        return return_value
+    return return_value
+
+@app.post("/medico")
+def post_medico(item: Medico):
+    columns = config.colonne
+    return_value = inserimento_medico(item,columns)
+    return return_value
+
+
+
+#SEZIONE REFERENTE
+
+@app.get("/referente/{id}")
+def get_referente(id):
+    r = Response()
+    return_value = lettura_referente(id)
+    if return_value == "non esiste":
+        r.status_code = 404
+        return r
+    elif return_value == "errore":
+        r.status_code = 500
+        return r
+    else:
+        return return_value
+    return return_value
+
+@app.post("/referente")
+def post_referente(item: Referente):
+    columns = config.colonne
+    return_value = inserimento_referente(item,columns)
+    return return_value
+
+
+
+#SEZIONE REPARTO
+
+@app.get("/reparto/{id}")
+def get_reparto(id):
+    r = Response()
+    return_value = lettura_reparto(id)
+    if return_value == "non esiste":
+        r.status_code = 404
+        return r
+    elif return_value == "errore":
+        r.status_code = 500
+        return r
+    else:
+        return return_value
+    return return_value
+
+@app.post("/reparto")
+def post_reparto(item: Reparto):
+    columns = config.colonne
+    return_value = inserimento_reparto(item,columns)
+    return return_value
+
+
+
+#SEZIONE SPECIALIZZAZIONE
+
+@app.get("/specializzazione/{abbreviazione}")
+def get_specializzazione(abbreviazione):
+    r = Response()
+    return_value = lettura_specializzazioni(abbreviazione)
+    if return_value == "non esiste":
+        r.status_code = 404
+        return r
+    elif return_value == "errore":
+        r.status_code = 500
+        return r
+    else:
+        return return_value
+    return return_value
+
+@app.post("/specializzazione")
+def post_specializzazione(item: Specializzazione):
+    columns = config.colonne
+    return_value = inserimento_specializzazione(item,columns)
+    return return_value
