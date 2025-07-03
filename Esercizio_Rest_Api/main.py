@@ -1,5 +1,6 @@
 #IMPORT GENERICI
 from fastapi import FastAPI,Response
+from fastapi.responses import JSONResponse
 import config
 import uvicorn
 
@@ -83,19 +84,11 @@ def post_referente(item: Referente):
 
 @app.get("/reparto/{id}")
 def get_reparto(id):
-    r = Response()
     return_value = lettura_reparto(id)
-    if return_value == "non esiste":
-        r.status_code = 404
-        return r
-    elif return_value == "errore":
-        r.status_code = 500
-        return r
-    elif return_value == []:
-        return "Reparto ricercato non presente nella tabella"
+    if return_value == []:
+        return JSONResponse(status_code=404, content={"error": f"risorsa con id {id} non trovata"})
     else:
-        return return_value
-    return return_value
+        return JSONResponse(status_code=200, content=return_value)
 
 @app.post("/reparto")
 def post_reparto(item: Reparto):
