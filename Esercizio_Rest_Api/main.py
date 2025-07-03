@@ -128,3 +128,9 @@ def post_specializzazione(item: Specializzazione):
     columns = config.colonna_specializzazione
     return_value = inserimento_specializzazione(item,columns)
     return return_value
+
+
+
+if __name__ == '__main__':
+    import uvicorn
+    uvicorn.run(app,host=config.API_HOST,port=config.API_PORT)

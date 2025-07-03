@@ -11,6 +11,13 @@ colonna_reparto = ['nome','posti_letto', 'numero_medici', 'numero_altro_personal
 colonna_specializzazione = ['abbreviazione','nome_completo']
 
 
+
+API_HOST = 'localhost'
+API_PORT = '8888'
+API_PATH = '/'
+
+
+
 """ host =  'localhost'
 port = 8000
 username = 'postgres'
