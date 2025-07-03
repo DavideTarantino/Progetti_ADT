@@ -1,8 +1,16 @@
-host =  'localhost'
+""" host =  'localhost'
 port = 5432
 username = 'postgres'
 password = 'amin'
 database = 'ifts'
+schema = 'ospedale'
+ """
+
+host =  'localhost'
+port = 8000
+username = 'postgres'
+password = 'Minecraft.5'
+database = 'eserciziocastrese'
 schema = 'ospedale'
 
 colonna_medico = ['nome','cognome','matricola','ruolo','id_specializzazione']
@@ -17,10 +25,3 @@ API_PORT = '8888'
 API_PATH = '/'
 
 
-
-""" host =  'localhost'
-port = 8000
-username = 'postgres'
-password = 'Minecraft.5'
-database = 'eserciziocastrese'
-schema = 'ospedale' """

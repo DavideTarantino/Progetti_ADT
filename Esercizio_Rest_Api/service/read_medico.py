@@ -10,8 +10,22 @@ def lettura_medico(id):
     query = f'''
     select * from ospedale.medico where id='{id}'
     '''
-    cursor = conn.cursor()
-    cursor.execute(query)
-    results = cursor.fetchall()
-    cursor.close()
-    return results
+    try:
+        cursor = conn.cursor()
+        cursor.execute(query)
+        results = cursor.fetchall()[0]
+        if results is None:
+            return "non esiste"
+        medico_dict = {
+                "id": results[0],
+                "nome": results[1],
+                "cognome": results[2],
+                "matricola": results[3],
+                "ruolo" : results[4],
+                "id_specializzazione": results[5]
+            }
+        cursor.close()
+        return Medico(**medico_dict)
+    except Exception as e:
+        print(e)
+        return "errore"

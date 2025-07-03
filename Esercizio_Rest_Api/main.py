@@ -32,25 +32,22 @@ app = FastAPI()
 
 @app.get("/medico/{id}")
 def get_medico(id):
-    r = Response()
     return_value = lettura_medico(id)
-    if return_value == "non esiste":
-        r.status_code = 404
-        return r
-    elif return_value == "errore":
-        r.status_code = 500
-        return r
-    elif return_value == []:
-        return "Medico ricercato non presente nella tabella"
+    if return_value == 'non esiste':
+        return JSONResponse(status_code=404, content={"error": f"risorsa con id {id} non trovata"})
+    elif return_value == 'errore':
+        return JSONResponse(status_code=500, content={'error':'Errore'})
     else:
-        return return_value
-    return return_value
+        return JSONResponse(status_code=200, content=return_value.dict())
 
 @app.post("/medico")
 def post_medico(item: Medico):
     columns = config.colonna_medico
     return_value = inserimento_medico(item,columns)
-    return return_value
+    if return_value == 'Errore':
+        return JSONResponse(status_code=500, content={'error': 'Errore'})
+    else:
+        return JSONResponse(status_code=200, content=(return_value))
 
 
 
@@ -58,25 +55,22 @@ def post_medico(item: Medico):
 
 @app.get("/referente/{id}")
 def get_referente(id):
-    r = Response()
     return_value = lettura_referente(id)
-    if return_value == "non esiste":
-        r.status_code = 404
-        return r
-    elif return_value == "errore":
-        r.status_code = 500
-        return r
-    elif return_value == []:
-        return "Referente ricercato non presente nella tabella"
+    if return_value == 'non esiste':
+        return JSONResponse(status_code=404, content={"error": f"risorsa con id {id} non trovata"})
+    elif return_value == 'errore':
+        return JSONResponse(status_code=500, content={'error':'Errore'})
     else:
-        return return_value
-    return return_value
+        return JSONResponse(status_code=200, content=return_value.dict())
 
 @app.post("/referente")
 def post_referente(item: Referente):
     columns = config.colonna_referente
     return_value = inserimento_referente(item,columns)
-    return return_value
+    if return_value == 'Errore':
+        return JSONResponse(status_code=500, content={'error': 'Errore'})
+    else:
+        return JSONResponse(status_code=200, content=(return_value))
 
 
 

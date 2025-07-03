@@ -9,8 +9,19 @@ def lettura_referente(id):
     query = f'''
     select * from ospedale.referente where id='{id}'
     '''
-    cursor = conn.cursor()
-    cursor.execute(query)
-    results = cursor.fetchall()
-    cursor.close()
-    return results
+    try:
+        cursor = conn.cursor()
+        cursor.execute(query)
+        results = cursor.fetchall()[0]
+        if results is None:
+            return "non esiste"
+        referente_dict = {
+            "id": results[0],
+            "mat_medico": results[1],
+            "mat_referente": results[2]
+            }
+        cursor.close()
+        return Referente(**referente_dict)
+    except Exception as e:
+        print(e)
+        return "errore"
