@@ -45,7 +45,7 @@ def get_medico(id):
 
 @app.post("/medico")
 def post_medico(item: Medico):
-    columns = config.colonne
+    columns = config.colonna_medico
     return_value = inserimento_medico(item,columns)
     return return_value
 
@@ -69,7 +69,7 @@ def get_referente(id):
 
 @app.post("/referente")
 def post_referente(item: Referente):
-    columns = config.colonne
+    columns = config.colonna_referente
     return_value = inserimento_referente(item,columns)
     return return_value
 
@@ -93,7 +93,7 @@ def get_reparto(id):
 
 @app.post("/reparto")
 def post_reparto(item: Reparto):
-    columns = config.colonne
+    columns = config.colonna_reparto
     return_value = inserimento_reparto(item,columns)
     return return_value
 
@@ -117,6 +117,6 @@ def get_specializzazione(abbreviazione):
 
 @app.post("/specializzazione")
 def post_specializzazione(item: Specializzazione):
-    columns = config.colonne
+    columns = config.colonna_specializzazione
     return_value = inserimento_specializzazione(item,columns)
     return return_value
