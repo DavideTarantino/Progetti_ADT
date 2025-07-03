@@ -4,18 +4,14 @@ import config
 import psycopg2
 
 def lettura_reparto(id):
-    c = Connection()
-    conn = c.get_conn()
+    c = Connection(config.host, config.port, config.database, config.username, config.password)
     query = f'''
     select * from ospedale.reparto where id='{id}'
     '''
     try:
-        cursor = conn.cursor()
-        cursor.execute(query)
-        results = cursor.fetchall()
-        if results == []:
+        results = c.query_executor(query)
+        if results is None:
             return "non esiste"
-        results = results[0]
         reparto_dict = {
             "id": results[0],
             "nome": results[1],
@@ -24,7 +20,6 @@ def lettura_reparto(id):
             "numero_altro_personale": results[4],
             "id_specializzazione_reparto": results[5]
             }
-        cursor.close()
         return Reparto(**reparto_dict)
     except Exception as e:
         print(e)

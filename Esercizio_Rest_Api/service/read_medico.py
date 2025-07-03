@@ -5,18 +5,14 @@ import psycopg2
 
 
 def lettura_medico(id):
-    c = Connection()
-    conn = c.get_conn()
+    c = Connection(config.host, config.port, config.database, config.username, config.password)
     query = f'''
     select * from ospedale.medico where id='{id}'
     '''
     try:
-        cursor = conn.cursor()
-        cursor.execute(query)
-        results = cursor.fetchall()
-        if results == []:
+        results = c.query_executor(query)
+        if results is None:
             return "non esiste"
-        results = results[0]
         medico_dict = {
                 "id": results[0],
                 "nome": results[1],
@@ -25,7 +21,6 @@ def lettura_medico(id):
                 "ruolo" : results[4],
                 "id_specializzazione": results[5]
             }
-        cursor.close()
         return Medico(**medico_dict)
     except Exception as e:
         print(e)

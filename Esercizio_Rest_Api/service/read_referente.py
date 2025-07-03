@@ -4,24 +4,19 @@ import config
 import psycopg2
 
 def lettura_referente(id):
-    c = Connection()
-    conn = c.get_conn()
+    c = Connection(config.host, config.port, config.database, config.username, config.password)
     query = f'''
     select * from ospedale.referente where id='{id}'
     '''
     try:
-        cursor = conn.cursor()
-        cursor.execute(query)
-        results = cursor.fetchall()
-        if results == []:
+        results = c.query_executor(query)
+        if results is None:
             return "non esiste"
-        results = results[0]
         referente_dict = {
             "id": results[0],
             "mat_medico": results[1],
             "mat_referente": results[2]
             }
-        cursor.close()
         return Referente(**referente_dict)
     except Exception as e:
         print(e)
