@@ -2,18 +2,17 @@ from models.specializzazione import Specializzazione
 from db_utilities import Connection
 import config
 import psycopg2
-from psycopg2.extras import RealDictCursor
+from fastapi.responses import JSONResponse
 
 
 def lettura_specializzazioni(abbreviazione):
     c = Connection()
-    conn = c.connessione()
+    conn = c.get_conn()
     query = f'''
     select * from ospedale.specializzazione where abbreviazione='{abbreviazione}'
     '''
-    cursor = conn.cursor(cursor_factory=RealDictCursor)
+    cursor = conn.cursor()
     cursor.execute(query)
     results = cursor.fetchall()
     cursor.close()
-    conn.close()
     return results

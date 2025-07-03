@@ -5,14 +5,13 @@ import psycopg2
 
 def inserimento_specializzazione(item: Specializzazione, columns):
     c = Connection()
-    conn = c.connessione()
+    conn = c.get_conn()
     dat = (item.abbreviazione,item.nome_completo)
     sql = '''INSERT INTO ospedale.specializzazione (abbreviazione, nome_completo) VALUES (%s, %s)'''
     cursor = conn.cursor()
     cursor.execute(sql,dat)
     conn.commit()
     cursor.close()
-    conn.close()
     return {
         'message': f'operazione completata con successo aggiunti {item.abbreviazione}, {item.nome_completo}'
         }
