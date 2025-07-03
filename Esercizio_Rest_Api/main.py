@@ -39,6 +39,8 @@ def get_medico(id):
     elif return_value == "errore":
         r.status_code = 500
         return r
+    elif return_value == []:
+        return "Medico ricercato non presente nella tabella"
     else:
         return return_value
     return return_value
@@ -63,6 +65,8 @@ def get_referente(id):
     elif return_value == "errore":
         r.status_code = 500
         return r
+    elif return_value == []:
+        return "Referente ricercato non presente nella tabella"
     else:
         return return_value
     return return_value
@@ -87,6 +91,8 @@ def get_reparto(id):
     elif return_value == "errore":
         r.status_code = 500
         return r
+    elif return_value == []:
+        return "Reparto ricercato non presente nella tabella"
     else:
         return return_value
     return return_value
@@ -111,6 +117,8 @@ def get_specializzazione(abbreviazione):
     elif return_value == "errore":
         r.status_code = 500
         return r
+    elif return_value == []:
+        return "Specializzazione ricercata non presente nella tabella"
     else:
         return return_value
     return return_value
