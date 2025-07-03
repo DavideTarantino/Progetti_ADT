@@ -30,13 +30,13 @@ class Connection():
             else:
                 return cur.fetchone()
     
-    def insert_executor(self, sql: str, params: tuple = ()):
+    def insert_executor(self, sql, params):
         self.connection_creator()
         try:
             with self.conn.cursor() as cur:
-                cur.execute(sql)
+                cur.execute(sql, params)
+                id_creato = cur.fetchone()[0]
             self.conn.commit()
-            id_creato = cur.fetchone()[0]
             return id_creato
         except Exception as e:
             print(e)

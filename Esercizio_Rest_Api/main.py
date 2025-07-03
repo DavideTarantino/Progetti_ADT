@@ -111,8 +111,7 @@ def get_specializzazione(id):
 
 @app.post("/specializzazione")
 def post_specializzazione(item: Specializzazione):
-    columns = config.colonna_specializzazione
-    return_value = inserimento_specializzazione(item,columns)
+    return_value = inserimento_specializzazione(item)
     if return_value is None:
         return JSONResponse(status_code=500, content={"error": "il server non è raggiungibile"})
     else:
