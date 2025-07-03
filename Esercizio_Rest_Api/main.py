@@ -64,12 +64,11 @@ def get_referente(id):
 
 @app.post("/referente")
 def post_referente(item: Referente):
-    columns = config.colonna_referente
-    return_value = inserimento_referente(item,columns)
-    if return_value == 'Errore':
-        return JSONResponse(status_code=500, content={'error': 'Errore'})
+    return_value = inserimento_referente(item)
+    if return_value is None:
+        return JSONResponse(status_code=500, content={"error": "il server non è raggiungibile"})
     else:
-        return JSONResponse(status_code=200, content=(return_value))
+        return JSONResponse(status_code=200, content={"message": f"dati inseriti correttamente, risorsa con id: {return_value}"})
 
 
 
