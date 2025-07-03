@@ -3,19 +3,12 @@ from db_utilities import Connection
 import config
 import psycopg2
 
-def inserimento_medico(item: Medico, columns):
-    c = Connection()
-    conn = c.get_conn()
+def inserimento_medico(item: Medico):
+    c = Connection(config.host, config.port, config.database, config.username, config.password)
     dat = (item.nome, item.cognome,item.matricola,item.ruolo,item.id_specializzazione)
-    sql = '''INSERT INTO ospedale.medico (nome, cognome, matricola, ruolo, id_specializzazione) VALUES (%s, %s, %s, %s, %s)'''
-    try:
-        cursor = conn.cursor()
-        cursor.execute(sql,dat)
-        conn.commit()
-        cursor.close()
-        return {
-            'message': f'operazione completata con successo aggiunto/a {item.nome} {item.cognome},con matricola: {item.matricola}, con ruolo: {item.ruolo}, con Id specializzazione: {item.id_specializzazione}'
-            }
-    except Exception as e:
-        print(e)
-        return "Errore"
+    sql = '''INSERT INTO ospedale.medico (nome, cognome, matricola, ruolo, id_specializzazione)
+    VALUES (%s, %s, %s, %s, %s)
+    RETURNING id
+    '''
+    id_creato = c.insert_executor(sql, dat)
+    return id_creato

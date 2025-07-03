@@ -42,12 +42,11 @@ def get_medico(id):
 
 @app.post("/medico")
 def post_medico(item: Medico):
-    columns = config.colonna_medico
-    return_value = inserimento_medico(item,columns)
-    if return_value == 'Errore':
-        return JSONResponse(status_code=500, content={'error': 'Errore'})
+    return_value = inserimento_medico(item)
+    if return_value is None:
+        return JSONResponse(status_code=500, content={"error": "il server non è raggiungibile"})
     else:
-        return JSONResponse(status_code=200, content=(return_value))
+        return JSONResponse(status_code=200, content={"message": f"dati inseriti correttamente, risorsa con id: {return_value}"})
 
 
 
@@ -88,12 +87,11 @@ def get_reparto(id):
 
 @app.post("/reparto")
 def post_reparto(item: Reparto):
-    columns = config.colonna_reparto
-    return_value = inserimento_reparto(item,columns)
-    if return_value is False:
+    return_value = inserimento_reparto(item)
+    if return_value is None:
         return JSONResponse(status_code=500, content={"error": "il server non è raggiungibile"})
     else:
-        return JSONResponse(status_code=200, content={"message": "dati inseriti correttamente"})
+        return JSONResponse(status_code=200, content={"message": f"dati inseriti correttamente, risorsa con id: {return_value}"})
 
 
 
