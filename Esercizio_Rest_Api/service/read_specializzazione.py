@@ -5,14 +5,25 @@ import psycopg2
 from fastapi.responses import JSONResponse
 
 
-def lettura_specializzazioni(abbreviazione):
+def lettura_specializzazioni(id):
     c = Connection()
     conn = c.get_conn()
     query = f'''
-    select * from ospedale.specializzazione where abbreviazione='{abbreviazione}'
+    select * from ospedale.specializzazione where id='{id}'
     '''
-    cursor = conn.cursor()
-    cursor.execute(query)
-    results = cursor.fetchall()
-    cursor.close()
-    return results
+    try:
+        cursor = conn.cursor()
+        cursor.execute(query)
+        results = cursor.fetchall()[0]
+        if results is None:
+            return "non esiste"
+        specializzazione_dict = {
+        "id": results[0],
+        "abbreviazione": results[1],
+        "nome_completo": results[2]
+    }
+        cursor.close()
+        return Specializzazione(**specializzazione_dict)
+    except Exception as e:
+        print(e)
+        return "errore"

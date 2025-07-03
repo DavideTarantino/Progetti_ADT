@@ -82,7 +82,7 @@ def get_reparto(id):
     if return_value == []:
         return JSONResponse(status_code=404, content={"error": f"risorsa con id {id} non trovata"})
     else:
-        return JSONResponse(status_code=200, content=return_value)
+        return JSONResponse(status_code=200, content=return_value.dict())
 
 @app.post("/reparto")
 def post_reparto(item: Reparto):
@@ -103,7 +103,7 @@ def get_specializzazione(abbreviazione):
     if return_value == []:
         return JSONResponse(status_code=404, content={"error": f"risorsa con abbreviazione {abbreviazione} non trovata"})
     else:
-        return JSONResponse(status_code=200, content=return_value)
+        return JSONResponse(status_code=200, content=return_value.dict())
 
 @app.post("/specializzazione")
 def post_specializzazione(item: Specializzazione):
