@@ -1,10 +1,10 @@
-from pydantic import BaseModel,Field
+from pydantic import BaseModel, Field
 from typing import Optional, Literal
 
 class Medico(BaseModel):
-    id : Optional[int] = Field(default=None)
-    nome : Optional[str] = Field(default=None)
-    cognome : Optional[str] = Field(default=None)
-    matricola : Optional[str] = Field(default=None)
-    ruolo: Optional[Literal["MEDICO", "SPECIALIZZANDO", "PRIMARIO"]] = Field(default=None)
-    id_specializzazione : Optional[int] = Field(default=None)
+    id: Optional[int] = None
+    nome: Optional[str] = None
+    cognome: Optional[str] = None
+    matricola: Optional[str] = None
+    ruolo: Optional[Literal["MEDICO", "SPECIALIZZANDO", "PRIMARIO"]] = None
+    id_specializzazione: Optional[int] = None
