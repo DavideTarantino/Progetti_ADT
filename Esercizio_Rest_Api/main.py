@@ -13,6 +13,7 @@ from service.insert_medico import inserimento_medico
 from models.referente import Referente
 from service.read_referente import lettura_referente
 from service.insert_referente import inserimento_referente
+from service.update_referente import modifica_referente
 
 #IMPORT DI REPARTO
 from models.reparto import Reparto
@@ -71,7 +72,13 @@ def post_referente(item: Referente):
     else:
         return JSONResponse(status_code=200, content={"message": f"dati inseriti correttamente, risorsa con id: {return_value}"})
 
-
+@app.put("/referente/{id}")
+def put_referente(item:Referente,id):
+    return_value = modifica_referente(item,id)
+    if return_value is None:
+        return JSONResponse(status_code=200, content={"message": f"dati modificati correttamente, risorsa con id: {id}"})
+    else:
+        return JSONResponse(status_code=500, content={"error": "il server non è raggiungibile"})
 
 #SEZIONE REPARTO
 

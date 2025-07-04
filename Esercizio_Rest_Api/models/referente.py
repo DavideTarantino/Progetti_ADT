@@ -1,7 +1,7 @@
-from pydantic import BaseModel
-
+from pydantic import BaseModel,Field
+from typing import Optional
 
 class Referente(BaseModel):
-    id: int
-    mat_medico: str
-    mat_referente: str
+    id: Optional[int] = Field(default= None)
+    mat_medico: Optional[str] = Field(default= None)
+    mat_referente: Optional[str] = Field(default= None)
