@@ -19,6 +19,7 @@ from service.update_referente import modifica_referente
 from models.reparto import Reparto
 from service.read_reparto import lettura_reparto
 from service.insert_reparto import inserimento_reparto
+from service.update_reparto import modifica_reparto
 
 #IMPORT DI SPECIALIZZAZIONE
 from models.specializzazione import Specializzazione
@@ -90,7 +91,7 @@ def get_reparto(id):
     elif return_value == 'errore':
         return JSONResponse(status_code=500, content={'error':'Errore'})
     else:
-        return JSONResponse(status_code=200, content=return_value.dict())
+        return JSONResponse(status_code=200, content=return_value.model_dump())
 
 @app.post("/reparto")
 def post_reparto(item: Reparto):
@@ -99,6 +100,15 @@ def post_reparto(item: Reparto):
         return JSONResponse(status_code=500, content={"error": "il server non è raggiungibile"})
     else:
         return JSONResponse(status_code=200, content={"message": f"dati inseriti correttamente, risorsa con id: {return_value}"})
+    
+@app.put("/reparto/{id}")
+def put_reparto(item: Reparto, id):
+    return_value = modifica_reparto(item,id)
+    if return_value is None:
+        return JSONResponse(status_code=200, content={"message": f"dati modificati correttamente, risorsa con id: {id}"})
+    else:
+        return JSONResponse(status_code=500, content={"error": "il server non è raggiungibile"})
+    
 
 
 
