@@ -1,25 +1,29 @@
 from models.specializzazione import Specializzazione
 from db_utilities import Connection
+from service.read_specializzazione import lettura_specializzazioni
 import config
 import psycopg2
 from fastapi.responses import JSONResponse
 
 def modifica_specializzazione(item: Specializzazione,id):
     c = Connection(config.host, config.port, config.database, config.username, config.password)
-    sql1 = f'''select * from ospedale.specializzazione where id= {id}'''
-    ris = c.query_executor(sql1)
+    s = lettura_specializzazioni(id)
+    head = f'update ospedale.specializzazione set'
+    where_condition = f'where id = {id}'
+    termini_da_modificare = []
+    if item.abbreviazione is not None and item.abbreviazione != s.abbreviazione:
+        termini_da_modificare.append(f"abbreviazione = '{item.abbreviazione}'")
+    if item.nome_completo is not None and item.nome_completo != s.nome_completo:
+        termini_da_modificare.append(f"nome_completo = '{item.nome_completo}'")
+    if termini_da_modificare == []:
+        print('Non e stato passato niente')
+        return
+    update_string = ", ".join(termini_da_modificare)
+    head = f"{head} {update_string} {where_condition}"
     params = (item.abbreviazione,item.nome_completo,item.id)
-    print(ris)
-    if item.abbreviazione != ris[1] and item.nome_completo == ris[2]:
-        sql = f'''update ospedale.specializzazione set abbreviazione = '{item.abbreviazione}' where id= {id} RETURNING id
-        '''
-        c.insert_executor(sql,params)
-    elif item.abbreviazione == ris[1] and item.nome_completo != ris[2]:
-        sql = f'''update ospedale.specializzazione set nome_completo = '{item.nome_completo}' where id= {id} RETURNING id
-        '''
-        c.insert_executor(sql,params)
-    elif item.abbreviazione != ris[1] and item.nome_completo != ris[2]:
-        sql = f'''update ospedale.specializzazione set abbreviazione = '{item.abbreviazione}', nome_completo = '{item.nome_completo}' where id= {id} RETURNING id
-        '''
-        c.insert_executor(sql,params)
-
+    try:
+        c.query_executor(head,params)
+        return id
+    except Exception as e:
+        print(e)
+        return None

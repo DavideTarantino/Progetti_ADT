@@ -11,13 +11,13 @@ def lettura_specializzazioni(id):
     select * from ospedale.specializzazione where id='{id}'
     '''
     try:
-        results = c.query_executor(query)
+        results = c.fetch_query(query)
         if results is None:
             return "non esiste"
         specializzazione_dict = {
-            "id": results[0],
-            "abbreviazione": results[1],
-            "nome_completo": results[2]
+            "id": results[0][0],
+            "abbreviazione": results[0][1],
+            "nome_completo": results[0][2]
     }
         return Specializzazione(**specializzazione_dict)
     except Exception as e:

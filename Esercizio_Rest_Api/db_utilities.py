@@ -21,15 +21,18 @@ class Connection():
         if self.conn and not self.conn.closed:
             self.conn.close()
 
-    def query_executor(self, sql: str,fetch_all=False ):
+    def query_executor(self, sql: str, params = None):
         self.connection_creator()
         with self.conn.cursor() as cur:
-            cur.execute(sql)
-            if fetch_all:
-                return cur.fetchall()
-            else:
-                return cur.fetchone()
+            cur.execute(sql, params)
+        self.conn.commit()
     
+    def fetch_query(self, sql, params = None):
+        self.connection_creator()
+        with self.conn.cursor() as cur:
+            cur.execute(sql, params)
+            return cur.fetchall()
+
     def insert_executor(self, sql, params):
         self.connection_creator()
         try:

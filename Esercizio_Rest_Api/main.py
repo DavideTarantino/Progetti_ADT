@@ -145,7 +145,7 @@ def post_specializzazione(item: Specializzazione):
 @app.put("/specializzazione/{id}")
 def put_specializzazione(item:Specializzazione,id):
     return_value = modifica_specializzazione(item,id)
-    if return_value is None:
+    if return_value is not None:
         return JSONResponse(status_code=200, content={"message": f"dati modificati correttamente, risorsa con id: {id}"})
     else:
         return JSONResponse(status_code=500, content={"error": "il server non è raggiungibile"})
