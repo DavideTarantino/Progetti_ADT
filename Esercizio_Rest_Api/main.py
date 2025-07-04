@@ -3,7 +3,7 @@ from fastapi import FastAPI,Response
 from fastapi.responses import JSONResponse
 import config
 import uvicorn
-
+from db_utilities import Connection
 #IMPORT DI MEDICO
 from models.medico import Medico
 from service.read_medico import lettura_medico
@@ -23,6 +23,7 @@ from service.insert_reparto import inserimento_reparto
 from models.specializzazione import Specializzazione
 from service.read_specializzazione import lettura_specializzazioni
 from service.insert_specializzazione import inserimento_specializzazione
+from service.update_specializzazione import modifica_specializzazione
 
 
 app = FastAPI()
@@ -114,6 +115,18 @@ def post_specializzazione(item: Specializzazione):
     else:
         return JSONResponse(status_code=200, content={"message": f"dati inseriti correttamente, risorsa con id: {return_value}"})
         
+
+@app.put("/specializzazione/{id}")
+def put_specializzazione(item:Specializzazione,id):
+    return_value = modifica_specializzazione(item,id)
+    if return_value is None:
+        return JSONResponse(status_code=200, content={"message": f"dati modificati correttamente, risorsa con id: {id}"})
+    else:
+        return JSONResponse(status_code=500, content={"error": "il server non è raggiungibile"})
+    
+
+    
+
 
 if __name__ == '__main__':
     import uvicorn
