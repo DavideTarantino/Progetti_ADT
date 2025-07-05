@@ -27,7 +27,7 @@ from models.specializzazione import Specializzazione
 from service.read_specializzazione import lettura_specializzazioni
 from service.insert_specializzazione import inserimento_specializzazione
 from service.update_specializzazione import modifica_specializzazione
-
+from service.delete_specializzazione import elimina_specializzazione
 
 app = FastAPI()
 
@@ -150,6 +150,14 @@ def put_specializzazione(item:Specializzazione,id):
     else:
         return JSONResponse(status_code=500, content={"error": "il server non è raggiungibile"})
     
+
+@app.delete("/specializzazione/{id}")
+def delete_specializzazione(id):
+    return_value = elimina_specializzazione(id)
+    if return_value is not None:
+        return JSONResponse(status_code=200, content={"message": f"dati eliminati correttamente, risorsa con id: {id}"})
+    else:
+        return JSONResponse(status_code=500, content={"error": "il server non è raggiungibile"})
 
     
 
