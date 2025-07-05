@@ -15,6 +15,7 @@ from models.referente import Referente
 from service.read_referente import lettura_referente
 from service.insert_referente import inserimento_referente
 from service.update_referente import modifica_referente
+from service.delete_referente import delete_referente
 
 #IMPORT DI REPARTO
 from models.reparto import Reparto
@@ -89,6 +90,15 @@ def put_referente(item:Referente,id):
         return JSONResponse(status_code=200, content={"message": f"dati modificati correttamente, risorsa con id: {id}"})
     else:
         return JSONResponse(status_code=500, content={"error": "il server non è raggiungibile"})
+    
+@app.delete("/referente/{id}")
+def del_referente(id):
+    return_value = delete_referente(id)
+    if return_value is not None:
+        return JSONResponse(status_code=200, content={"message": f"risorsa con id: {id} eliminata correttamente"})
+    else:
+        return JSONResponse(status_code=500, content={"error": "il server non è raggiungibile"})
+
 
 #SEZIONE REPARTO
 
