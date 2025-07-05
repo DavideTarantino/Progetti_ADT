@@ -85,7 +85,7 @@ def post_referente(item: Referente):
 @app.put("/referente/{id}")
 def put_referente(item:Referente,id):
     return_value = modifica_referente(item,id)
-    if return_value is None:
+    if return_value is not None:
         return JSONResponse(status_code=200, content={"message": f"dati modificati correttamente, risorsa con id: {id}"})
     else:
         return JSONResponse(status_code=500, content={"error": "il server non è raggiungibile"})

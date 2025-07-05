@@ -9,13 +9,13 @@ def lettura_referente(id):
     select * from ospedale.referente where id='{id}'
     '''
     try:
-        results = c.query_executor(query)
+        results = c.fetch_query(query)
         if results is None:
             return "non esiste"
         referente_dict = {
-            "id": results[0],
-            "mat_medico": results[1],
-            "mat_referente": results[2]
+            "id": results[0][0],
+            "mat_medico": results[0][1],
+            "mat_referente": results[0][2]
             }
         return Referente(**referente_dict)
     except Exception as e:
