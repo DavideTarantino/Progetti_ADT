@@ -9,6 +9,7 @@ from models.medico import Medico
 from service.read_medico import lettura_medico
 from service.insert_medico import inserimento_medico
 from service.update_medico import modifica_medico
+from service.delete_medico import delete_medico
 
 #IMPORT DI REFERENTE
 from models.referente import Referente
@@ -55,12 +56,19 @@ def post_medico(item: Medico):
     else:
         return JSONResponse(status_code=200, content={"message": f"dati inseriti correttamente, risorsa con id: {return_value}"})
 
-
 @app.put("/medico/{id}")
 def put_medico(item:Medico,id):
     return_value = modifica_medico(item,id)
     if return_value is not None:
         return JSONResponse(status_code=200, content={"message": f"dati modificati correttamente, risorsa con id: {id}"})
+    else:
+        return JSONResponse(status_code=500, content={"error": "il server non è raggiungibile"})
+    
+@app.delete("/medico/{id}")
+def del_medico(id):
+    return_value = delete_medico(id)
+    if return_value is not None:
+        return JSONResponse(status_code=200, content={"message": f"risorsa con id: {id} eliminata correttamente"})
     else:
         return JSONResponse(status_code=500, content={"error": "il server non è raggiungibile"})
 
