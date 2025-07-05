@@ -56,7 +56,7 @@ def post_medico(item: Medico):
 @app.put("/medico/{id}")
 def put_medico(item:Medico,id):
     return_value = modifica_medico(item,id)
-    if return_value is None:
+    if return_value is not None:
         return JSONResponse(status_code=200, content={"message": f"dati modificati correttamente, risorsa con id: {id}"})
     else:
         return JSONResponse(status_code=500, content={"error": "il server non è raggiungibile"})
