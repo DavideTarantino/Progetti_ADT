@@ -22,6 +22,8 @@ from models.reparto import Reparto
 from service.read_reparto import lettura_reparto
 from service.insert_reparto import inserimento_reparto
 from service.update_reparto import modifica_reparto
+from service.delete_reparto import elimina_reparto
+
 
 #IMPORT DI SPECIALIZZAZIONE
 from models.specializzazione import Specializzazione
@@ -125,6 +127,15 @@ def put_reparto(item: Reparto, id):
     return_value = modifica_reparto(item,id)
     if return_value is not None:
         return JSONResponse(status_code=200, content={"message": f"dati modificati correttamente, risorsa con id: {id}"})
+    else:
+        return JSONResponse(status_code=500, content={"error": "il server non è raggiungibile"})
+    
+    
+@app.delete("/reparto/{id}")
+def delete_reparto(id):
+    return_value = elimina_reparto(id)
+    if return_value is not None:
+        return JSONResponse(status_code=200, content={"message": f"dati eliminati correttamente, risorsa con id: {id}"})
     else:
         return JSONResponse(status_code=500, content={"error": "il server non è raggiungibile"})
     
