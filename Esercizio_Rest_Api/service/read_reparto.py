@@ -9,16 +9,16 @@ def lettura_reparto(id):
     select * from ospedale.reparto where id='{id}'
     '''
     try:
-        results = c.query_executor(query)
+        results = c.fetch_query(query)
         if results is None:
             return "non esiste"
         reparto_dict = {
-            "id": results[0],
-            "nome": results[1],
-            "posti_letto": results[2],
-            "numero_medici": results[3],
-            "numero_altro_personale": results[4],
-            "id_specializzazione_reparto": results[5]
+            "id": results[0][0],
+            "nome": results[0][1],
+            "posti_letto": results[0][2],
+            "numero_medici": results[0][3],
+            "numero_altro_personale": results[0][4],
+            "id_specializzazione_reparto": results[0][5]
             }
         return Reparto(**reparto_dict)
     except Exception as e:

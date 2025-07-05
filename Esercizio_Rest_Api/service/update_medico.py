@@ -19,7 +19,7 @@ def modifica_medico(item: Medico, id):
     if item.ruolo is not None and item.ruolo != s.ruolo:
         termini_da_modificare.append(f"ruolo = '{item.ruolo}'")
     if item.id_specializzazione is not None and item.id_specializzazione != s.id_specializzazione:
-        termini_da_modificare.append(f"id_specializzazione = '{item.id_specializzazione}'")
+        termini_da_modificare.append(f"id_specializzazione = {item.id_specializzazione}")
     if termini_da_modificare == []:
         print('Non e stato passato niente')
         return
