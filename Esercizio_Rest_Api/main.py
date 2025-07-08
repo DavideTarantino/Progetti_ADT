@@ -33,6 +33,10 @@ from service.insert_specializzazione import inserimento_specializzazione
 from service.update_specializzazione import modifica_specializzazione
 from service.delete_specializzazione import elimina_specializzazione
 
+#IMPORT DI INFERMIERE
+from models.infermiere import Infermiere
+from service.read_infermiere import lettura_infermiere
+
 from service.read_composta import lettura_composta
 
 app = FastAPI()
@@ -156,7 +160,7 @@ def delete_reparto(id):
 
 @app.get("/specializzazione/{id}")
 def get_specializzazione(id):
-    return_value = lettura_specializzazioni(id)
+    return_value = lettura_infermiere(id)
     if return_value == 'non esiste':
         return JSONResponse(status_code=404, content={"error": f"specializzazione con id: {id} non trovata"})
     elif return_value == 'errore':
@@ -190,7 +194,18 @@ def delete_specializzazione(id):
     else:
         return JSONResponse(status_code=500, content={"error": "il server non è raggiungibile"})
     
-    
+#SEZIONE INFERMIERE
+
+@app.get("/infermiere/{id}")
+def get_specializzazione(id):
+    return_value = lettu(id)
+    if return_value == 'non esiste':
+        return JSONResponse(status_code=404, content={"error": f"specializzazione con id: {id} non trovata"})
+    elif return_value == 'errore':
+        return JSONResponse(status_code=500, content={'error':'Errore'})
+    else:
+        return JSONResponse(status_code=200, content=return_value.dict())
+
     
 @app.get("/composta/{nome_completo}")
 def get_composta(nome_completo):
