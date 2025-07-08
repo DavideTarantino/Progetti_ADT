@@ -33,6 +33,8 @@ from service.insert_specializzazione import inserimento_specializzazione
 from service.update_specializzazione import modifica_specializzazione
 from service.delete_specializzazione import elimina_specializzazione
 
+from service.read_composta import lettura_composta
+
 app = FastAPI()
 
 
@@ -187,6 +189,18 @@ def delete_specializzazione(id):
         return JSONResponse(status_code=200, content={"message": f"dati eliminati correttamente, risorsa con id: {id}"})
     else:
         return JSONResponse(status_code=500, content={"error": "il server non è raggiungibile"})
+    
+    
+    
+@app.get("/composta/{nome_completo}")
+def get_composta(nome_completo):
+    return_value = lettura_composta(nome_completo)
+    if return_value == 'non esiste':
+        return JSONResponse(status_code=404, content={"error": f"specializzazione con nome_completo: {nome_completo} non trovata"})
+    elif return_value == 'errore':
+        return JSONResponse(status_code=500, content={'error':'Errore'})
+    else:
+        return JSONResponse(status_code=200, content=return_value.dict())
 
     
 
