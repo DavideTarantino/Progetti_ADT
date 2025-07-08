@@ -198,7 +198,7 @@ def delete_specializzazione(id):
 
 @app.get("/infermiere/{id}")
 def get_specializzazione(id):
-    return_value = lettu(id)
+    return_value = lettura_infermiere(id)
     if return_value == 'non esiste':
         return JSONResponse(status_code=404, content={"error": f"specializzazione con id: {id} non trovata"})
     elif return_value == 'errore':
