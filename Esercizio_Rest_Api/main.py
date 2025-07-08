@@ -36,8 +36,9 @@ from service.delete_specializzazione import elimina_specializzazione
 #IMPORT DI INFERMIERE
 from models.infermiere import Infermiere
 from service.read_infermiere import lettura_infermiere
-
 from service.read_composta import lettura_composta
+from service.update_infermiere import modifica_infermiere
+
 
 app = FastAPI()
 
@@ -205,6 +206,16 @@ def get_specializzazione(id):
         return JSONResponse(status_code=500, content={'error':'Errore'})
     else:
         return JSONResponse(status_code=200, content=return_value.dict())
+
+@app.put("/infermiere/{id}")
+def put_infermiere(item:Infermiere, id):
+    return_value = modifica_infermiere(item,id)
+    if return_value is not None:
+        return JSONResponse(status_code=200, content={"message": f"dati modificati correttamente, risorsa con id: {id}"})
+    else:
+        return JSONResponse(status_code=500, content={"error": "il server non è raggiungibile"})
+    
+
 
     
 @app.get("/composta/{nome_completo}")
