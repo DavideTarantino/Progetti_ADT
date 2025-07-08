@@ -15,18 +15,16 @@ where s.nome_completo = '{nome_completo}'
     try:
         results = c.fetch_query(query)
         lista = {}
-        y = 0
         if results is None:
             return "non esiste"
         for x in results:
-            y = y + 1
             composto_dict = {
                 "nome": x[0],
                 "cognome": x[1],
                 "nome_reparto": x[2],
                 "specializzazione": x[3]
                 }
-            lista[y] = composto_dict
+            lista[composto_dict['nome']] = composto_dict
         return lista
     except Exception as e:
         print(e)
