@@ -1,9 +1,9 @@
-host =  'localhost'
+"""host =  'localhost'
 port = 5432
 username = 'postgres'
 password = 'admin'
 database = 'ifts'
-schema = 'ospedale'
+schema = 'ospedale'"""
 
 """ host =  'localhost'
 port = 5432
@@ -12,12 +12,12 @@ password = 'Rosa15'
 database = 'ifts'
 schema = 'ospedale' """
 
-""" host = "localhost"
+host = "localhost"
 port = 5432
 username = "postgres"
 password = "M.E.042025"
 database = "IFTS"
-schema = "ospedale" """
+schema = "ospedale"
 
 
 """ host = "localhost"

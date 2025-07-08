@@ -14,15 +14,20 @@ where s.nome_completo = '{nome_completo}'
     '''
     try:
         results = c.fetch_query(query)
+        lista = {}
+        y = 0
         if results is None:
             return "non esiste"
-        composto_dict = {
-            "nome": results[0][0],
-            "cognome": results[0][1],
-            "nome_reparto": results[0][2],
-            "specializzazione": results[0][3]
-            }
-        return QComposta(**composto_dict)
+        for x in results:
+            y = y + 1
+            composto_dict = {
+                "nome": x[0],
+                "cognome": x[1],
+                "nome_reparto": x[2],
+                "specializzazione": x[3]
+                }
+            lista[y] = composto_dict
+        return lista
     except Exception as e:
         print(e)
         return "errore"

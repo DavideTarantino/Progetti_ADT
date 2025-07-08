@@ -200,7 +200,7 @@ def get_composta(nome_completo):
     elif return_value == 'errore':
         return JSONResponse(status_code=500, content={'error':'Errore'})
     else:
-        return JSONResponse(status_code=200, content=return_value.dict())
+        return JSONResponse(status_code=200, content=return_value)
 
     
 
