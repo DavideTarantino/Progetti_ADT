@@ -27,7 +27,7 @@ class DBUtility():
         return risultato  
 
     def terza_query(self):
-        self.cur.execute(f"select r.mat_referente, m.nome,m.cognome,m.matricola from ospedale.referente r inner join ospedale.medico m on r.mat_medico = m.matricola order by r.mat_referente")
+        self.cur.execute(f"select r.mat_referente, m.nome,m.cognome,m.matricola from ospedale.referente r inner join ospedale.medico m on r.mat_medico = m.matricola")
         res = self.cur.fetchall()
         resdict = {}
         for x in res:
@@ -43,10 +43,10 @@ class DBUtility():
             else:
                 y.append(value)
 
-            print(resdict)
-            with open("results.json", "w", encoding="utf-8") as res:
-                js.dump(dict(sorted(resdict.items())), res, indent=4)
-            print(js.dumps(resdict, indent=4))
+        print(resdict)
+        with open("python/EserciziCastrese/secondoEsercizioDB/results.json", "w", encoding="utf-8") as res:
+            js.dump(dict(sorted(resdict.items())), res, indent=4)
+            #print(js.dumps(resdict, indent=4))
 
     def __del__(self):
         self.connection.commit()

@@ -1,11 +1,6 @@
 {
     "M001": [
         {
-            "Nome": "Sara",
-            "Cognome": "Azzurri",
-            "Matricola": "M006"
-        },
-        {
             "Nome": "Marco",
             "Cognome": "Verdi",
             "Matricola": "M003"
@@ -24,23 +19,23 @@
             "Nome": "Valentina",
             "Cognome": "Oro",
             "Matricola": "M014"
+        },
+        {
+            "Nome": "Sara",
+            "Cognome": "Azzurri",
+            "Matricola": "M006"
         }
     ],
     "M002": [
-        {
-            "Nome": "Francesco",
-            "Cognome": "Argento",
-            "Matricola": "M015"
-        },
         {
             "Nome": "Anna",
             "Cognome": "Neri",
             "Matricola": "M008"
         },
         {
-            "Nome": "Giorgio",
-            "Cognome": "Blu",
-            "Matricola": "M009"
+            "Nome": "Francesco",
+            "Cognome": "Argento",
+            "Matricola": "M015"
         },
         {
             "Nome": "Simone",
@@ -48,14 +43,19 @@
             "Matricola": "M019"
         },
         {
+            "Nome": "Giulia",
+            "Cognome": "Bianchi",
+            "Matricola": "M004"
+        },
+        {
             "Nome": "Martina",
             "Cognome": "Grigi",
             "Matricola": "M012"
         },
         {
-            "Nome": "Giulia",
-            "Cognome": "Bianchi",
-            "Matricola": "M004"
+            "Nome": "Giorgio",
+            "Cognome": "Blu",
+            "Matricola": "M009"
         }
     ],
     "M004": [
@@ -67,14 +67,14 @@
     ],
     "M006": [
         {
-            "Nome": "Claudia",
-            "Cognome": "Delfini",
-            "Matricola": "M018"
-        },
-        {
             "Nome": "Davide",
             "Cognome": "Marroni",
             "Matricola": "M007"
+        },
+        {
+            "Nome": "Claudia",
+            "Cognome": "Delfini",
+            "Matricola": "M018"
         }
     ],
     "M008": [
