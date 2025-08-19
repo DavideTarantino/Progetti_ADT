@@ -3,6 +3,6 @@ from typing import Optional, Literal
 from datetime import datetime
 
 
-class avvisi(BaseModel):
+class Avvisi(BaseModel):
     ts: Optional[datetime] = None
     messaggio: Optional[str] = None

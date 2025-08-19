@@ -13,13 +13,16 @@ def lettura_prodotti():
         results = c.fetch_query(query)
         if results is None:
             return "errore"
-        valori_dict = {
-                "codice_articolo": results[0][0],
-                "nome": results[0][1],
-                "prezzo_cent": results[0][2],
-                "quantita" : results[0][3]
-            }
-        return Prodotti_All(**valori_dict)
+        prodotti = []
+        for x in results:
+            valori_dict = {
+                    "codice_articolo": x[0],
+                    "nome": x[1],
+                    "prezzo_cent": x[2],
+                    "quantita" : x[3]
+                }
+            prodotti.append(Prodotti_All(**valori_dict))
+        return prodotti
     except Exception as e:
         print(e)
         return "errore"

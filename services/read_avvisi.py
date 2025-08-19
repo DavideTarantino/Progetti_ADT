@@ -1,6 +1,6 @@
 from db_utilities import Connection
 import config
-from models.avvisi import avvisi
+from models.avvisi import Avvisi
 
 
 def lettura_avvisi(data):
@@ -16,7 +16,7 @@ def lettura_avvisi(data):
                 "ts": results[0][0],
                 "messaggio": results[0][1]
             }
-        return avvisi(**valori_dict)
+        return Avvisi(**valori_dict)
     except Exception as e:
         print(e)
         return "errore"

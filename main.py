@@ -21,7 +21,7 @@ def get_prodotti_all():
     if return_value == 'errore':
         return JSONResponse(status_code=404, content={"error": "risorse non trovate"})
     else:
-        return JSONResponse(status_code=200, content=return_value.dict())
+        return return_value
     
 
 @app.get("/prodotti/{id}")
