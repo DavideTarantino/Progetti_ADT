@@ -3,12 +3,12 @@ import config
 from models.prodotti_per_id import Prodotto_per_id
 
 
-def lettura_prodotti_id(id):
+def lettura_prodotti_id(codice_articolo):
     c = Connection(config.host, config.port, config.database, config.username, config.password)
     query = f'''
     select p.codice_articolo,p.nome,p.prezzo_cent,g.quantita,p.attivo from prodotti p
     join giacenze g on g.prodotto_id = p.id
-    where p.id = {id}
+    where p.codice_articolo = '{codice_articolo}'
     '''
     try:
         results = c.fetch_query(query)

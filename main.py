@@ -24,9 +24,9 @@ def get_prodotti_all():
         return return_value
     
 
-@app.get("/prodotti/{id}")
-def get_prodotti_id(id):
-    return_value = lettura_prodotti_id(id)
+@app.get("/prodotti/{codice_articolo}")
+def get_prodotti_id(codice_articolo):
+    return_value = lettura_prodotti_id(codice_articolo)
     if return_value == 'errore':
         return JSONResponse(status_code=404, content={"error": f"risorsa con id {id} non trovata"})
     else:
