@@ -33,7 +33,6 @@ class Connection():
             cur.execute(sql, params)
             return cur.fetchall()
         
-        
     def insert_executor(self, sql, params):
         self.connection_creator()
         try:
@@ -42,23 +41,6 @@ class Connection():
                 id_creato = cur.fetchone()[0]
             self.conn.commit()
             return id_creato
-        except Exception as e:
-            print(e)
-            return None
-        finally:
-            self.connection_destructor()
-
-    def insert_executor2(self, sql):
-        self.connection_creator()
-        try:
-            with self.conn.cursor() as cur:
-                cur.execute(sql)
-                risultato = cur.fetchone()
-            self.conn.commit()
-            if risultato is None:
-                return {'message': 'timbratura già effettuata'}
-            else:
-                return {'message': 'timbratura effettuata con successo'}
         except Exception as e:
             print(e)
             return None
