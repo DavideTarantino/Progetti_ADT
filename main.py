@@ -5,10 +5,13 @@ import config
 import uvicorn
 from db_utilities import Connection
 
-#IMPORT PRODOTTI GENERALE
+#IMPORT PRODOTTI
 from services.read_prodotti_generale import lettura_prodotti
 from services.read_prodotto_id import lettura_prodotti_id
 
+#IMPORT AVVISI
+from services.read_avvisi import lettura_avvisi
+from datetime import datetime
 
 app = FastAPI()
 
@@ -28,6 +31,14 @@ def get_prodotti_id(id):
         return JSONResponse(status_code=404, content={"error": f"risorsa con id {id} non trovata"})
     else:
         return JSONResponse(status_code=200, content=return_value.dict())
+
+@app.get("/avvisi")
+def get_avvisi(data: datetime):
+    return_value = lettura_avvisi(data)
+    if return_value == 'errore':
+        return JSONResponse(status_code=404, content={"error": f"errori con data successiva/uguale al: {data} non trovata"})
+    else:
+        return return_value.dict()
 
 
 
