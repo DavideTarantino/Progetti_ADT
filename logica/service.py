@@ -14,14 +14,26 @@ class Richieste():
         return '\n'.join([f"{codice_articolo}, {nome_sigarette}" for codice_articolo,nome_sigarette in content])
 
     def get_disponibilita(self,codice_articolo):
-        x = requests.get(f"http://127.0.0.1:8888/disponibilita?codice_articolo={codice_articolo}")
-        return x.json()['quantita']
+        try:
+            if not codice_articolo:
+                return 'Nessuna scelta effettuata'
+            x = requests.get(f"http://127.0.0.1:8888/disponibilita?codice_articolo={codice_articolo}")
+            return x.json()['quantita']
+        except Exception:
+            return "Inserisci un codice valido!"
+    
+    
     
     def get_prezzo(self,codice_articolo, pezzi):
-        x = requests.get(f"http://127.0.0.1:8888/disponibilita?codice_articolo={codice_articolo}")
-        risultato = int(x.json()['prezzo'])
-        pezzi_int = int(pezzi)
-        return risultato * pezzi_int
+        try:
+            if not pezzi:
+                return "Inserisci un numero!"
+            x = requests.get(f"http://127.0.0.1:8888/disponibilita?codice_articolo={codice_articolo}")
+            risultato = int(x.json()['prezzo'])
+            pezzi_int = int(pezzi)
+            return risultato * pezzi_int
+        except Exception:
+            return "Inserisci una quantità valida"
     
     def put_acquisto(self,codice_articolo,quantita):
         body = {
@@ -66,4 +78,3 @@ class Richieste():
             print(Fore.GREEN+f"Grazie per averci scelto, il tuo resto è: {(credito - costo)/100}€")
             return "success"
         
-    
