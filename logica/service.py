@@ -1,5 +1,8 @@
 import requests
 import json
+import colorama
+from colorama import Fore
+colorama.init(autoreset=True)
 
 class Richieste():
     def __init__(self):
@@ -13,11 +16,50 @@ class Richieste():
     def get_disponibilita(self,codice_articolo):
         x = requests.get(f"http://127.0.0.1:8888/disponibilita?codice_articolo={codice_articolo}")
         return x.json()['quantita']
-
+    
     def get_prezzo(self,codice_articolo, pezzi):
         x = requests.get(f"http://127.0.0.1:8888/disponibilita?codice_articolo={codice_articolo}")
         risultato = int(x.json()['prezzo'])
         pezzi_int = int(pezzi)
         return risultato * pezzi_int
     
+    def put_acquisto(self,codice_articolo,quantita):
+        body = {
+        "codice_articolo": f"{codice_articolo}",
+        "quantita": quantita
+        }
+        x = requests.put(f"http://127.0.0.1:8888/magazzino/vendita", json=body)
+        return x.status_code
+    
+    monete = {
+
+        1: 100,
+
+        2: 200,
+
+        0.50: 50,
+
+        0.20: 20,
+
+        0.10: 10
+
+    }
+        
+            
+    def acquisto(self,monete,costo):
+        credito = 0
+        while credito < costo:
+            f = float(input(Fore.GREEN+"inserisci monete: "))
+            if monete.get(f) is None:
+                print(Fore.LIGHTRED_EX+"Credito non accettato, Inserire credito valido")
+            else:
+                credito = credito + monete.get(f)
+                print(Fore.LIGHTRED_EX+f"Credito: {credito/100}€")
+        if credito - costo == 0:
+            print(Fore.GREEN+"Grazie per averci scelto")
+            return "success"
+        else:
+            print(Fore.GREEN+f"Grazie per averci scelto, il tuo resto è: {(credito - costo)/100}€")
+            return "success"
+        
     

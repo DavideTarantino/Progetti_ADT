@@ -14,7 +14,8 @@ from services.read_avvisi import lettura_avvisi
 from datetime import datetime
 
 #IMPORT GIACENZE
-from services.update_giacenze import update_giacenze
+from services.update_giacenze import update_giacenze_ricarica
+from services.update_giacenze import update_giacenze_vendita
 from models.giacenze import Giacenze
 
 #IMPORT DISPONIBILITA
@@ -52,7 +53,7 @@ def get_avvisi(data: datetime,messaggio,codice_articolo):
 
 @app.put("/magazzino/carico")
 def put_giacenze(item:Giacenze):
-    return_value = update_giacenze(item,item.codice_articolo,item.quantita)
+    return_value = update_giacenze_ricarica(item,item.codice_articolo,item.quantita)
     if return_value == "UPDATE 1":
         return JSONResponse(status_code=200, content={"message": f"dati modificati correttamente, risorsa con codice: {item.codice_articolo} aggiunti {item.quantita} pezzi"})
     else:
@@ -66,6 +67,16 @@ def get_disponibilita(codice_articolo):
         return JSONResponse(status_code=404, content={"error": f"risorsa con codice_articolo {codice_articolo} non trovata"})
     else:
         return JSONResponse(status_code=200, content=return_value.dict())
+
+    
+@app.put("/magazzino/vendita")
+def put_giacenze_vendita(item:Giacenze):
+    return_value = update_giacenze_vendita(item,item.codice_articolo,item.quantita)
+    if return_value == "UPDATE 1":
+        return JSONResponse(status_code=200, content={"message": f"dati modificati correttamente, risorsa con codice: {item.codice_articolo} aggiunti {item.quantita} pezzi"})
+    else:
+        return JSONResponse(status_code=500, content={"error": f"Il prodotto che stai provando ad aggiungere con codice {item.codice_articolo} non esiste"})
+
 
 
 if __name__ == '__main__':
