@@ -3,10 +3,10 @@ import config
 from models.avvisi import Avvisi
 
 
-def lettura_avvisi(data):
+def lettura_avvisi(data,messaggio,codice_articolo):
     c = Connection(config.host, config.port, config.database, config.username, config.password)
     query = f'''
-        select ts, messaggio from avvisi where ts::date >= '{data}'
+        select ts, messaggio from avvisi where ts::date >= '{data}' and messaggio = '{messaggio}' and prodotto_id = (select p.id from prodotti p where p.codice_articolo = '{codice_articolo}')
     '''
     try:
         results = c.fetch_query(query)

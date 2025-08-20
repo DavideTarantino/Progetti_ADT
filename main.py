@@ -38,8 +38,8 @@ def get_prodotti_id(codice_articolo):
         return JSONResponse(status_code=200, content=return_value.dict())
 
 @app.get("/avvisi")
-def get_avvisi(data: datetime):
-    return_value = lettura_avvisi(data)
+def get_avvisi(data: datetime,messaggio,codice_articolo):
+    return_value = lettura_avvisi(data,messaggio,codice_articolo)
     if return_value == 'errore':
         return JSONResponse(status_code=404, content={"error": f"errori con data successiva/uguale al: {data} non trovata"})
     else:
