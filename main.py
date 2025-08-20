@@ -17,6 +17,10 @@ from datetime import datetime
 from services.update_giacenze import update_giacenze
 from models.giacenze import Giacenze
 
+#IMPORT DISPONIBILITA
+from services.verifica_disponibilità import verifica_disponibilita
+from models.disponibilita import Disponibilita
+
 
 app = FastAPI()
 
@@ -55,6 +59,13 @@ def put_giacenze(item:Giacenze):
         return JSONResponse(status_code=500, content={"error": f"Il prodotto che stai provando ad aggiungere con codice {item.codice_articolo} non esiste"})
 
 
+@app.get("/disponibilita")
+def get_disponibilita(codice_articolo):
+    return_value = verifica_disponibilita(codice_articolo)
+    if return_value == 'errore':
+        return JSONResponse(status_code=404, content={"error": f"risorsa con codice_articolo {codice_articolo} non trovata"})
+    else:
+        return JSONResponse(status_code=200, content=return_value.dict())
 
 
 if __name__ == '__main__':
