@@ -46,7 +46,7 @@ def get_avvisi(data: datetime):
         return return_value
     
 
-@app.put("/giacenza")
+@app.put("/magazzino/carico")
 def put_giacenze(item:Giacenze):
     return_value = update_giacenze(item,item.codice_articolo,item.quantita)
     if return_value == "UPDATE 1":
