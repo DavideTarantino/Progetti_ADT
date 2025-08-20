@@ -26,6 +26,14 @@ class Connection():
         with self.conn.cursor() as cur:
             cur.execute(sql, params)
         self.conn.commit()
+
+    def query_executor2(self, sql: str, params=None):
+        self.connection_creator()
+        with self.conn.cursor() as cur:
+            cur.execute(sql, params)
+            status = cur.statusmessage
+        self.conn.commit()
+        return status
     
     def fetch_query(self, sql, params = None):
         self.connection_creator()

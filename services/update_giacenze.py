@@ -8,7 +8,7 @@ def update_giacenze(item: Giacenze, codice_articolo,quantita):
                 set quantita = quantita + {quantita} 
                 where prodotto_id = (select p.id from prodotti p where p.codice_articolo = '{codice_articolo}' )"""
     try:
-        c.query_executor(head)
-        return id
+        messaggio = c.query_executor2(head)
+        return messaggio
     except Exception as e:
         print(e)
