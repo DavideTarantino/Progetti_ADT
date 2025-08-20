@@ -30,4 +30,18 @@ def compra_sigarette():
     
 compra_sigarette()
     
+
+monete = {
+
+    1: 100,
+
+    2: 200,
+
+    0.50: 50,
+
+    0.20: 20,
+
+    0.10: 10
+
+}
     
