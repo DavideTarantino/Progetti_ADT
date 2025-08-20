@@ -12,11 +12,14 @@ def lettura_avvisi(data):
         results = c.fetch_query(query)
         if results is None:
             return "errore"
-        valori_dict = {
-                "ts": results[0][0],
-                "messaggio": results[0][1]
-            }
-        return Avvisi(**valori_dict)
+        avvisi = []
+        for x in results:
+            valori_dict = {
+                    "ts": x[0],
+                    "messaggio": x[1]
+                }
+            avvisi.append(Avvisi(**valori_dict))
+        return avvisi
     except Exception as e:
         print(e)
         return "errore"

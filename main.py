@@ -13,6 +13,11 @@ from services.read_prodotto_id import lettura_prodotti_id
 from services.read_avvisi import lettura_avvisi
 from datetime import datetime
 
+#IMPORT GIACENZE
+from services.update_giacenze import update_giacenze
+from models.giacenze import Giacenze
+
+
 app = FastAPI()
 
 @app.get("/prodotti")
@@ -38,7 +43,17 @@ def get_avvisi(data: datetime):
     if return_value == 'errore':
         return JSONResponse(status_code=404, content={"error": f"errori con data successiva/uguale al: {data} non trovata"})
     else:
-        return return_value.dict()
+        return return_value
+    
+
+@app.put("/giacenza")
+def put_giacenze(item:Giacenze):
+    return_value = update_giacenze(item,item.codice_articolo,item.quantita)
+    if return_value is not None:
+        return JSONResponse(status_code=200, content={"message": f"dati modificati correttamente, risorsa con codice: {item.codice_articolo} aggiunti {item.quantita} pezzi"})
+    else:
+        return JSONResponse(status_code=500, content={"error": "il server non è raggiungibile"})
+
 
 
 
