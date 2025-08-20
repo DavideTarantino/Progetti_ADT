@@ -13,5 +13,11 @@ class Richieste():
     def get_disponibilita(self,codice_articolo):
         x = requests.get(f"http://127.0.0.1:8888/disponibilita?codice_articolo={codice_articolo}")
         return x.json()['quantita']
+
+    def get_prezzo(self,codice_articolo, pezzi):
+        x = requests.get(f"http://127.0.0.1:8888/disponibilita?codice_articolo={codice_articolo}")
+        risultato = int(x.json()['prezzo'])
+        pezzi_int = int(pezzi)
+        return risultato * pezzi_int
     
     
