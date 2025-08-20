@@ -1,0 +1,14 @@
+from models.giacenze import Giacenze
+from db_utilities import Connection
+import config
+
+def update_giacenze(item: Giacenze, codice_articolo,quantita):
+    c = Connection(config.host, config.port, config.database, config.username, config.password)
+    head = f"""update giacenze 
+                set quantita = quantita + {quantita} 
+                where prodotto_id = (select p.id from prodotti p where p.codice_articolo = '{codice_articolo}' )"""
+    try:
+        messaggio = c.query_executor2(head)
+        return messaggio
+    except Exception as e:
+        print(e)
