@@ -49,7 +49,11 @@ class Richieste():
     def acquisto(self,monete,costo):
         credito = 0
         while credito < costo:
-            f = float(input(Fore.GREEN+"inserisci monete: "))
+            f = (input(Fore.GREEN+"inserisci monete: "))
+            if f == "":
+                print(Fore.LIGHTRED_EX + "Nessuna moneta inserita, riprova")
+                continue
+            f = float(f)
             if monete.get(f) is None:
                 print(Fore.LIGHTRED_EX+"Credito non accettato, Inserire credito valido")
             else:
