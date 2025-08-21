@@ -45,9 +45,9 @@ class Richieste():
     
     monete = {
 
-        1: 100,
+        1.0: 100,
 
-        2: 200,
+        2.0: 200,
 
         0.50: 50,
 
@@ -65,7 +65,11 @@ class Richieste():
             if f == "":
                 print(Fore.LIGHTRED_EX + "Nessuna moneta inserita, riprova")
                 continue
-            f = float(f)
+            try:
+                f = float(f)
+            except ValueError:
+                print(Fore.LIGHTRED_EX + "Valore non valido, inserire un numero")
+                continue
             if monete.get(f) is None:
                 print(Fore.LIGHTRED_EX+"Credito non accettato, Inserire credito valido")
             else:
