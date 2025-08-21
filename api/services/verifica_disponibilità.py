@@ -1,15 +1,17 @@
-from db_utilities import Connection
-import config
-from models.disponibilita import Disponibilita
+from api.db_utilities import Connection
+from api import config
+from api.models.disponibilita import Disponibilita
 
 
-def verifica_disponibilita(codice_articolo):
+def verifica_disponibilita(id,codice_macchinetta):
     c = Connection(config.host, config.port, config.database, config.username, config.password)
     query = f'''
-    select p.codice_articolo, g.quantita, p.prezzo_cent
+    select m.id,p.id,p.codice_articolo, g.quantita, p.prezzo_cent
     from prodotti p
     inner join giacenze g on p.id = g.prodotto_id
-    where codice_articolo = '{codice_articolo}'
+    inner join macchinette m on m.id = g.id_macchinetta
+    where p.id = {id}
+    and m.id = {codice_macchinetta}
     '''
     try:
         results = c.fetch_query(query)
@@ -17,11 +19,13 @@ def verifica_disponibilita(codice_articolo):
             return "errore"
         results
         valori_dict = {
-                "codice_articolo": results[0][0],
-                "quantita": results[0][1],
-                "prezzo": results[0][2]
+                "codice_macchinetta": results[0][0],
+                "id": results[0][1],
+                "codice_articolo": results[0][2],
+                "quantita": results[0][3],
+                "prezzo": results[0][4]
                 }
         return Disponibilita(**valori_dict)
-    except Exception as e:
+    except SyntaxError as e:
         print(e)
         return "errore"

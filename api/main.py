@@ -26,8 +26,8 @@ from models.disponibilita import Disponibilita
 app = FastAPI()
 
 @app.get("/prodotti")
-def get_prodotti_all():
-    return_value = lettura_prodotti()
+def get_prodotti_all(codice_macchinetta):
+    return_value = lettura_prodotti(codice_macchinetta)
     if return_value == 'errore':
         return JSONResponse(status_code=404, content={"error": "risorse non trovate"})
     else:
@@ -35,16 +35,16 @@ def get_prodotti_all():
     
 
 @app.get("/prodotti/{codice_articolo}")
-def get_prodotti_id(codice_articolo):
-    return_value = lettura_prodotti_id(codice_articolo)
+def get_prodotti_id(codice_macchinetta,codice_articolo):
+    return_value = lettura_prodotti_id(codice_macchinetta,codice_articolo)
     if return_value == 'errore':
         return JSONResponse(status_code=404, content={"error": f"risorsa con codice:({codice_articolo}) non trovata"})
     else:
         return JSONResponse(status_code=200, content=return_value.dict())
 
 @app.get("/avvisi")
-def get_avvisi(data: datetime,messaggio,codice_articolo):
-    return_value = lettura_avvisi(data,messaggio,codice_articolo)
+def get_avvisi(codice_macchinetta: int,data: datetime,messaggio: str,codice_articolo: str):
+    return_value = lettura_avvisi(codice_macchinetta,data,messaggio,codice_articolo)
     if return_value == 'errore':
         return JSONResponse(status_code=404, content={"error": f"errori con data successiva/uguale al: {data} non trovati"})
     else:
@@ -53,7 +53,7 @@ def get_avvisi(data: datetime,messaggio,codice_articolo):
 
 @app.put("/magazzino/carico")
 def put_giacenze(item:Giacenze):
-    return_value = update_giacenze_ricarica(item,item.codice_articolo,item.quantita)
+    return_value = update_giacenze_ricarica(item,item.codice_macchinetta,item.codice_articolo,item.quantita)
     if return_value == "UPDATE 1":
         return JSONResponse(status_code=200, content={"message": f"dati modificati correttamente, risorsa con codice:({item.codice_articolo}) aggiunti {item.quantita} pezzi"})
     else:

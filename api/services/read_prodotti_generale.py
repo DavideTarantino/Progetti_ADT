@@ -1,13 +1,16 @@
-from db_utilities import Connection
-import config
-from models.prodotti_generale import Prodotti_All
+from api.db_utilities import Connection
+from api import config
+from api.models.prodotti_generale import Prodotti_All
 
 
-def lettura_prodotti():
+def lettura_prodotti(codice_macchinetta):
     c = Connection(config.host, config.port, config.database, config.username, config.password)
     query = f'''
-    select p.codice_articolo,p.nome,p.prezzo_cent,g.quantita from prodotti p
+    select m.id,p.id,p.codice_articolo,p.nome,p.prezzo_cent,g.quantita from prodotti p
     join giacenze g on g.prodotto_id = p.id
+    join macchinette m on m.id = g.id_macchinetta
+    where m.id = {codice_macchinetta}
+    order by p.id
     '''
     try:
         results = c.fetch_query(query)
@@ -16,10 +19,12 @@ def lettura_prodotti():
         prodotti = []
         for x in results:
             valori_dict = {
-                    "codice_articolo": x[0],
-                    "nome": x[1],
-                    "prezzo_cent": x[2],
-                    "quantita" : x[3]
+                    "codice_macchinetta": x[0],
+                    "id": x[1],
+                    "codice_articolo": x[2],
+                    "nome": x[3],
+                    "prezzo_cent": x[4],
+                    "quantita" : x[5]
                 }
             prodotti.append(Prodotti_All(**valori_dict))
         return prodotti

@@ -2,38 +2,56 @@ import requests
 import json
 import colorama
 from colorama import Fore
+from api.services.read_prodotti_generale import lettura_prodotti
+from api.services.verifica_disponibilità import verifica_disponibilita
+from api.services.macchinetta import lettura_macchinette
 colorama.init(autoreset=True)
 
 class Richieste():
     def __init__(self):
         pass
     
-    def get_prodotti(self):
-        x = requests.get(f"http://127.0.0.1:8888/prodotti")
-        content = [(item['codice_articolo'],item['nome']) for item in x.json()]
-        return '\n'.join([f"{codice_articolo}, {nome_sigarette}" for codice_articolo,nome_sigarette in content])
 
-    def get_disponibilita(self,codice_articolo):
+    def get_macchinette(self):
+        x = lettura_macchinette()
+        if x == "errore":
+            return "Errore nella ricerca delle macchinette"
+        else:
+            content = [(item.id,item.indirizzo) for item in x]
+            vuoto = [(int(item.id)) for item in x]
+            return '\n'.join([f"{id}, {indirizzo}" for id,indirizzo in content]),vuoto
+
+    def get_prodotti(self,codice_macchinetta):
         try:
-            if not codice_articolo:
-                return 'Nessuna scelta effettuata'
-            x = requests.get(f"http://127.0.0.1:8888/disponibilita?codice_articolo={codice_articolo}")
-            return x.json()['quantita']
+            x = lettura_prodotti(codice_macchinetta)
+            if x == "errore":
+                return "Prodotti non recuperati"
+            content = [(item.id,item.nome,item.prezzo_cent) for item in x]
+            return '\n'.join([f"{id}, {nome}, €{prezzo_cent/100}" for id,nome,prezzo_cent in content])
         except Exception:
-            return "Inserisci un codice valido!"
-    
-    
-    
-    def get_prezzo(self,codice_articolo, pezzi):
+            return "errore"
+
+    def get_disponibilita(self,id,codice_macchinetta):
+        try:
+            if id is None:
+                return 'Nessuna scelta effettuata'
+            x = verifica_disponibilita(id,codice_macchinetta)
+            return x.quantita
+        except Exception as e:
+            return f"Inserisci un codice valido! {e}"
+
+
+    def get_prezzo(self,id: int,codice_macchinetta: int, pezzi: int):
         try:
             if not pezzi:
                 return "Inserisci un numero!"
-            x = requests.get(f"http://127.0.0.1:8888/disponibilita?codice_articolo={codice_articolo}")
-            risultato = int(x.json()['prezzo'])
+            x = verifica_disponibilita(id,codice_macchinetta)
+            risultato = int(x.prezzo)
             pezzi_int = int(pezzi)
             return risultato * pezzi_int
-        except Exception:
-            return "Inserisci una quantità valida"
+        except Exception as e:
+            print(f"Inserisci una quantità valida {e}")
+            return "inserisci una quantità valida"
     
     def put_acquisto(self,codice_articolo,quantita):
         body = {
