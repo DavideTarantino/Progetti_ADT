@@ -61,7 +61,7 @@ class Richieste():
     def acquisto(self,monete,costo):
         credito = 0
         while credito < costo:
-            f = (input(Fore.GREEN+"inserisci monete: "))
+            f = (input(Fore.GREEN+"inserisci monete, accettiamo monete da 1€, 2€, 0.50€, 0.20€, 0.10€: "))
             if f == "":
                 print(Fore.LIGHTRED_EX + "Nessuna moneta inserita, riprova")
                 continue
