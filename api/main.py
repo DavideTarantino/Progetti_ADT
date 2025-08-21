@@ -38,7 +38,7 @@ def get_prodotti_all():
 def get_prodotti_id(codice_articolo):
     return_value = lettura_prodotti_id(codice_articolo)
     if return_value == 'errore':
-        return JSONResponse(status_code=404, content={"error": f"risorsa con id {id} non trovata"})
+        return JSONResponse(status_code=404, content={"error": f"risorsa con codice:({codice_articolo}) non trovata"})
     else:
         return JSONResponse(status_code=200, content=return_value.dict())
 
@@ -46,7 +46,7 @@ def get_prodotti_id(codice_articolo):
 def get_avvisi(data: datetime,messaggio,codice_articolo):
     return_value = lettura_avvisi(data,messaggio,codice_articolo)
     if return_value == 'errore':
-        return JSONResponse(status_code=404, content={"error": f"errori con data successiva/uguale al: {data} non trovata"})
+        return JSONResponse(status_code=404, content={"error": f"errori con data successiva/uguale al: {data} non trovati"})
     else:
         return return_value
     
@@ -55,16 +55,16 @@ def get_avvisi(data: datetime,messaggio,codice_articolo):
 def put_giacenze(item:Giacenze):
     return_value = update_giacenze_ricarica(item,item.codice_articolo,item.quantita)
     if return_value == "UPDATE 1":
-        return JSONResponse(status_code=200, content={"message": f"dati modificati correttamente, risorsa con codice: {item.codice_articolo} aggiunti {item.quantita} pezzi"})
+        return JSONResponse(status_code=200, content={"message": f"dati modificati correttamente, risorsa con codice:({item.codice_articolo}) aggiunti {item.quantita} pezzi"})
     else:
-        return JSONResponse(status_code=500, content={"error": f"Il prodotto che stai provando ad aggiungere con codice {item.codice_articolo} non esiste"})
+        return JSONResponse(status_code=500, content={"error": f"Il prodotto che stai provando ad aggiungere con codice:({item.codice_articolo}) non esiste"})
 
 
 @app.get("/disponibilita")
 def get_disponibilita(codice_articolo):
     return_value = verifica_disponibilita(codice_articolo)
     if return_value == 'errore':
-        return JSONResponse(status_code=404, content={"error": f"risorsa con codice_articolo {codice_articolo} non trovata"})
+        return JSONResponse(status_code=404, content={"error": f"risorsa con codice_articolo:({codice_articolo}) non trovata"})
     else:
         return JSONResponse(status_code=200, content=return_value.dict())
 
@@ -73,9 +73,9 @@ def get_disponibilita(codice_articolo):
 def put_giacenze_vendita(item:Giacenze):
     return_value = update_giacenze_vendita(item,item.codice_articolo,item.quantita)
     if return_value == "UPDATE 1":
-        return JSONResponse(status_code=200, content={"message": f"dati modificati correttamente, risorsa con codice: {item.codice_articolo} aggiunti {item.quantita} pezzi"})
+        return JSONResponse(status_code=200, content={"message": f"dati modificati correttamente, risorsa con codice:({item.codice_articolo}), venduti {item.quantita} pezzi"})
     else:
-        return JSONResponse(status_code=500, content={"error": f"Il prodotto che stai provando ad aggiungere con codice {item.codice_articolo} non esiste"})
+        return JSONResponse(status_code=500, content={"error": f"Il prodotto che stai provando ad modificare con codice:({item.codice_articolo}) non esiste"})
 
 
 

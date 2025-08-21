@@ -10,7 +10,7 @@ def lettura_avvisi(data,messaggio,codice_articolo):
     '''
     try:
         results = c.fetch_query(query)
-        if results is None:
+        if results == []:
             return "errore"
         avvisi = []
         for x in results:
