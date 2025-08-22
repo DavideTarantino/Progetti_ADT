@@ -27,7 +27,8 @@ class Richieste():
             if x == "errore":
                 return "Prodotti non recuperati"
             content = [(item.id,item.nome,item.prezzo_cent) for item in x]
-            return '\n'.join([f"{id}, {nome}, €{prezzo_cent/100}" for id,nome,prezzo_cent in content])
+            content_id = [(int(item.id)) for item in x]
+            return '\n'.join([f"{id}, {nome}, €{prezzo_cent/100}" for id,nome,prezzo_cent in content]), content_id
         except Exception:
             return "errore"
 
@@ -53,42 +54,76 @@ class Richieste():
             print(f"Inserisci una quantità valida {e}")
             return "inserisci una quantità valida"
     
-    def put_acquisto(self,codice_articolo,quantita):
-        body = {
-        "codice_articolo": f"{codice_articolo}",
-        "quantita": quantita
-        }
-        x = requests.put(f"http://127.0.0.1:8888/magazzino/vendita", json=body)
-        return x.status_code
-    
-    monete = {
 
-        1.0: 100,
-
-        2.0: 200,
-
-        0.50: 50,
-
-        0.20: 20,
-
-        0.10: 10
-
-    }
         
 
-    def acquisto(self,monete,costo):
-        print("1. 2€\n2. 1€\n3. 0.50€\n4. 0.20€\n5. 0.10€\n6. Conferma Transazione\n7. Annulla Transazione")
-        credito = 0
+    def acquisto(self,credito,costo):
+        cred = credito
         lista_monete = []
         while True:
-            f = int(input("Inserisci le monete: "))
+            f = input(Fore.WHITE+"1. 2€\n2. 1€\n3. 0.50€\n4. 0.20€\n5. 0.10€\n6. Conferma Transazione\n7. Annulla Transazione \n  Inserisci le monete: ")
+            try:
+                f = int(f)
+            except:
+                print(Fore.RED+"Inserisci un numero!")
+                continue
+            if (f < 1) or (f > 7):
+                print(Fore.RED+'Il numero inserito non è disponibile nella selezione, inserire un numero valido')
+                continue
+            if (f == 7) and (cred > 0):
+                print(Fore.GREEN+f"abbiamo emesso il resto di €{cred/100} arrivederci")
+                return "stop"
             if f == 7:
-                print('Grazie e arrivederci')
-"""                 break
+                print(Fore.GREEN+'Grazie e arrivederci')
+                return "stop"
             if f == 6:
-                if credito >= costo:
-                    if credito - costo > 0:
-                        credito = credito - costo
-                        print(f"Pacchetto acquistato, il tuo credito è di €{credito}, vuoi procedere ad un altro acquisto? clicca 6 sennò clicca 7 per ricevere il resto")
-                    else 
-                else """
+                if cred > costo:
+                    if cred - costo > 0:
+                        cred = cred - costo
+                        scelta = int(input(Fore.GREEN+f"Pacchetto acquistato! \n Il tuo credito residuo è pari a: €{cred/100}. \n Vuoi procedere ad un altro acquisto? \n  6. Procedi ad un nuovo acquiato \n  7. esci e ricevi il resto: "))
+                        if scelta == 6:
+                            return cred
+                        if scelta == 7:
+                            print(Fore.WHITE+f"Grazie per averci scelto, il resto e: €{cred/100}")
+                            return "stop"
+                if cred == costo:
+                    cred = cred - costo
+                    scelta =int(input(Fore.GREEN+f"Pacchetto acquistato! \n Il tuo credito residuo è pari a: €{cred/100}. \n Vuoi procedere ad un altro acquisto? \n  6. Procedi ad un nuovo acquiato \n  7. esci e ricevi il resto: "))
+                    if scelta == 6:
+                        break
+                    if scelta == 7:
+                        print(Fore.GREEN+f"Grazie per averci scelto")
+                        return "stop"
+                    
+                else:
+                    print(Fore.RED+"credito non sufficiente")
+                    continue
+            if f == 5:
+                cred = cred + 10
+                lista_monete.append(f)
+                print(Fore.WHITE+f"il tuo credito è €{cred/100}")
+                continue
+
+            if f == 4:
+                cred = cred + 20
+                lista_monete.append(f)
+                print(Fore.WHITE+f"il tuo credito è €{cred/100}")
+                continue
+
+            if f == 3:
+                cred = cred + 50
+                lista_monete.append(f)
+                print(Fore.WHITE+f"il tuo credito è €{cred/100}")
+                continue
+
+            if f == 2:
+                cred = cred + 100
+                lista_monete.append(f)
+                print(Fore.WHITE+f"il tuo credito è €{cred/100}")
+                continue
+            
+            if f == 1:
+                cred = cred + 200
+                lista_monete.append(f)
+                print(Fore.WHITE+f"il tuo credito è €{cred/100}")
+                continue

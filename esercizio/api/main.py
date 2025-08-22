@@ -56,27 +56,10 @@ def put_giacenze(item:Giacenze):
     return_value = update_giacenze_ricarica(item,item.codice_macchinetta,item.codice_articolo,item.quantita)
     if return_value == "UPDATE 1":
         return JSONResponse(status_code=200, content={"message": f"dati modificati correttamente, risorsa con codice:({item.codice_articolo}) aggiunti {item.quantita} pezzi"})
+    if return_value == "errore negativo":
+        return JSONResponse(status_code=400, content={"error": f"Castrese noi non accettiamo numeri negativi, per favore smettiamola"})
     else:
-        return JSONResponse(status_code=500, content={"error": f"Il prodotto che stai provando ad aggiungere con codice:({item.codice_articolo}) non esiste"})
-
-
-@app.get("/disponibilita")
-def get_disponibilita(codice_articolo):
-    return_value = verifica_disponibilita(codice_articolo)
-    if return_value == 'errore':
-        return JSONResponse(status_code=404, content={"error": f"risorsa con codice_articolo:({codice_articolo}) non trovata"})
-    else:
-        return JSONResponse(status_code=200, content=return_value.dict())
-
-    
-@app.put("/magazzino/vendita")
-def put_giacenze_vendita(item:Giacenze):
-    return_value = update_giacenze_vendita(item,item.codice_articolo,item.quantita)
-    if return_value == "UPDATE 1":
-        return JSONResponse(status_code=200, content={"message": f"dati modificati correttamente, risorsa con codice:({item.codice_articolo}), venduti {item.quantita} pezzi"})
-    else:
-        return JSONResponse(status_code=500, content={"error": f"Il prodotto che stai provando ad modificare con codice:({item.codice_articolo}) non esiste"})
-
+        return JSONResponse(status_code=404, content={"error": f"Il prodotto che stai provando ad aggiungere con codice:({item.codice_articolo}) non è stato trovato, controlla di aver compilato i campi correttamente"})
 
 
 if __name__ == '__main__':

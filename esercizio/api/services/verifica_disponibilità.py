@@ -1,6 +1,6 @@
-from api.db_utilities import Connection
-from api import config
-from api.models.disponibilita import Disponibilita
+from db_utilities import Connection
+import config
+from models.disponibilita import Disponibilita
 
 
 def verifica_disponibilita(id,codice_macchinetta):

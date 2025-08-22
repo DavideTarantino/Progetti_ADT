@@ -9,6 +9,8 @@ def update_giacenze_ricarica(item: Giacenze,codice_macchinetta, codice_articolo,
                 where prodotto_id = (select p.id from prodotti p where p.codice_articolo = '{codice_articolo}')
                 and id_macchinetta = {codice_macchinetta}    
             """
+    if codice_macchinetta < 0:
+        return "errore negativo"
     try:
         messaggio = c.query_executor2(head)
         return messaggio

@@ -1,6 +1,6 @@
-from api.db_utilities import Connection
-from api import config
-from api.models.prodotti_generale import Prodotti_All
+from db_utilities import Connection
+import config
+from models.prodotti_generale import Prodotti_All
 
 
 def lettura_prodotti(codice_macchinetta):
@@ -14,7 +14,7 @@ def lettura_prodotti(codice_macchinetta):
     '''
     try:
         results = c.fetch_query(query)
-        if results is None:
+        if results == []:
             return "errore"
         prodotti = []
         for x in results:
