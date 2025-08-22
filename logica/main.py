@@ -61,7 +61,7 @@ while True:
 #CALCOLO PREZZO PER QUANTITA
 pr = []
 while True:
-    pezzi = input(Fore.LIGHTRED_EX+"Quanti pezzi vuoi acquistare?: ").strip()
+    pezzi = input(Fore.LIGHTRED_EX+"Quanti pezzi vuoi acquistare?: ")
     risultato = r.get_prezzo(id_ric[0],cod_macchinetta[0], pezzi)
     disponibili = r.get_disponibilita(id_richiesto,cod_macchinetta[0])
 
