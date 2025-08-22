@@ -1,4 +1,4 @@
-from .service import Richieste
+from service import Richieste
 import uvicorn
 import colorama
 from colorama import Fore

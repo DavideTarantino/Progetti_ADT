@@ -75,28 +75,20 @@ class Richieste():
 
     }
         
-            
+
     def acquisto(self,monete,costo):
+        print("1. 2€\n2. 1€\n3. 0.50€\n4. 0.20€\n5. 0.10€\n6. Conferma Transazione\n7. Annulla Transazione")
         credito = 0
-        while credito < costo:
-            f = (input(Fore.GREEN+"inserisci monete, accettiamo monete da 1€, 2€, 0.50€, 0.20€, 0.10€: "))
-            if f == "":
-                print(Fore.LIGHTRED_EX + "Nessuna moneta inserita, riprova")
-                continue
-            try:
-                f = float(f)
-            except ValueError:
-                print(Fore.LIGHTRED_EX + "Valore non valido, inserire un numero")
-                continue
-            if monete.get(f) is None:
-                print(Fore.LIGHTRED_EX+"Credito non accettato, Inserire credito valido")
-            else:
-                credito = credito + monete.get(f)
-                print(Fore.LIGHTRED_EX+f"Credito: {credito/100}€")
-        if credito - costo == 0:
-            print(Fore.GREEN+"Grazie per averci scelto")
-            return "success"
-        else:
-            print(Fore.GREEN+f"Grazie per averci scelto, il tuo resto è: {(credito - costo)/100}€")
-            return "success"
-        
+        lista_monete = []
+        while True:
+            f = int(input("Inserisci le monete: "))
+            if f == 7:
+                print('Grazie e arrivederci')
+"""                 break
+            if f == 6:
+                if credito >= costo:
+                    if credito - costo > 0:
+                        credito = credito - costo
+                        print(f"Pacchetto acquistato, il tuo credito è di €{credito}, vuoi procedere ad un altro acquisto? clicca 6 sennò clicca 7 per ricevere il resto")
+                    else 
+                else """
