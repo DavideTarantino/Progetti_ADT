@@ -1,6 +1,6 @@
-from models.giacenze import Giacenze
-from db_utilities import Connection
-import config
+from api.db_utilities import Connection
+import api.config as config
+from api.models.giacenze import Giacenze
 
 def update_giacenze_ricarica(item: Giacenze,codice_macchinetta, codice_articolo,quantita):
     c = Connection(config.host, config.port, config.database, config.username, config.password)

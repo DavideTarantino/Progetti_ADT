@@ -1,6 +1,6 @@
-from db_utilities import Connection
-import config
-from models.macchinetta import Macchinetta
+from api.db_utilities import Connection
+import api.config as config
+from api.models.macchinetta import Macchinetta
 
 
 def lettura_macchinette():

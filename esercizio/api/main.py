@@ -1,26 +1,26 @@
 #IMPORT GENERICI
 from fastapi import FastAPI,Response
 from fastapi.responses import JSONResponse
-import config as config
+import api.config as config
 import uvicorn
-from db_utilities import Connection
+from api.db_utilities import Connection
 
 #IMPORT PRODOTTI
-from services.read_prodotti_generale import lettura_prodotti
-from services.read_prodotto_id import lettura_prodotti_id
+from api.services.read_prodotti_generale import lettura_prodotti
+from api.services.read_prodotto_id import lettura_prodotti_id
 
 #IMPORT AVVISI
-from services.read_avvisi import lettura_avvisi
+from api.services.read_avvisi import lettura_avvisi
 from datetime import datetime
 
 #IMPORT GIACENZE
-from services.update_giacenze import update_giacenze_ricarica
-from services.update_giacenze import update_giacenze_vendita
-from models.giacenze import Giacenze
+from api.services.update_giacenze import update_giacenze_ricarica
+from api.services.update_giacenze import update_giacenze_vendita
+from api.models.giacenze import Giacenze
 
 #IMPORT DISPONIBILITA
-from services.verifica_disponibilità import verifica_disponibilita
-from models.disponibilita import Disponibilita
+from api.services.verifica_disponibilità import verifica_disponibilita
+from api.models.disponibilita import Disponibilita
 
 
 app = FastAPI()

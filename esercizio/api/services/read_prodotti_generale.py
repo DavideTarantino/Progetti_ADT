@@ -1,6 +1,6 @@
-from db_utilities import Connection
-import config
-from models.prodotti_generale import Prodotti_All
+from api.db_utilities import Connection
+import api.config as config
+from api.models.prodotti_generale import Prodotti_All
 
 
 def lettura_prodotti(codice_macchinetta):

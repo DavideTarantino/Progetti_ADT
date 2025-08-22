@@ -1,6 +1,6 @@
-from db_utilities import Connection
-import config
-from models.avvisi import Avvisi
+from api.db_utilities import Connection
+import api.config as config
+from api.models.avvisi import Avvisi
 
 
 def lettura_avvisi(codice_macchinetta,data,messaggio,codice_articolo):
