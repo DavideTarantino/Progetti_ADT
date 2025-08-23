@@ -1,4 +1,4 @@
-from service import Richieste
+from esercizio.service import Richieste
 import uvicorn
 import colorama
 from colorama import Fore
@@ -98,7 +98,7 @@ while True:
             break
 
 
-    return_value = r.acquisto(cred,pr[0])
+    return_value = r.acquisto(cod_macchinetta[0],cred,pr[0])
     if type(return_value) == int:
         cred = cred + return_value
     if return_value == 'stop':
