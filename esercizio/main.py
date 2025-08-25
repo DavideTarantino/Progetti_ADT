@@ -27,7 +27,7 @@ while True:
         if codice_macchinetta_integer not in codici:
             print(Fore.RED+"Inserisci un numero valido!")
             continue
-        risultato = (Fore.WHITE+r.get_prodotti(codice_macchinetta)[0])
+        risultato = (r.get_prodotti(codice_macchinetta)[0])
         if risultato == "Prodotti non recuperati":
             print(Fore.RED+risultato)
             continue
@@ -35,7 +35,7 @@ while True:
             print(Fore.RED+risultato)
             continue
         else:
-            print(Fore.GREEN+risultato)
+            r.stampa_griglia(risultato)
             cod_macchinetta.append(codice_macchinetta_integer)
             break
 

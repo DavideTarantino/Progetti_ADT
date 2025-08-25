@@ -33,9 +33,14 @@ class Richieste():
                 return "Prodotti non recuperati"
             content = [(item.id,item.nome,item.prezzo_cent) for item in x]
             content_id = [(int(item.id)) for item in x]
-            return '\n'.join([f"{id}, {nome}, €{prezzo_cent/100}" for id,nome,prezzo_cent in content]), content_id
+            return ([f"{id}, {nome}, €{prezzo_cent/100}" for id,nome,prezzo_cent in content]), content_id
         except Exception:
             return "errore"
+        
+    def stampa_griglia(self,voci, cols=2, width=38):
+        for r in range(0, len(voci), cols):
+            print(" ".join(f"{v:<{width}}" for v in voci[r:r+cols]))
+ 
 
     def get_disponibilita(self,id,codice_macchinetta):
         try:
