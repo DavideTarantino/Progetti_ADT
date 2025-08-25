@@ -146,27 +146,45 @@ class Richieste():
                                 tot_mac = tot_mac + res["0.1€"]*0.1
 
                         update_cassette_dare(Cassette,codice_macchinetta,tot_mac,monete2,monete1,monete050,monete020,monete010)
-
-                        scelta = int(input(Fore.GREEN+f"Pacchetto acquistato! \n Il tuo credito residuo è pari a: {cred/100}0€. \n Vuoi procedere ad un altro acquisto? \n  1. Procedi ad un nuovo acquisto \n  2. Esci e ricevi il resto: "))
-                        if scelta == 1:
-                            update_cassette_ricevuto(Cassette,codice_macchinetta,tot_mac_ins,monete2_ins,monete1_ins,monete050_ins,monete020_ins,monete010_ins)
-                            return cred
-                        if scelta == 2:
-                            if res == 'stop_money':
-                                print(Fore.RED+"Recarsi in tabaccheria con scontrino per ritirare il resto, attualmente la macchinetta non può erogare il resto.")
+                        print(Fore.GREEN+f"Pacchetto acquistato! \n Il tuo credito residuo è pari a: {cred/100}0€. \n Vuoi procedere ad un altro acquisto? \n  1. Procedi ad un nuovo acquisto \n  2. Esci e ricevi il resto: ")
+                        while True:
+                            scelta = input(Fore.GREEN+f"Cosa scegli ? \n")
+                            try:
+                                scelta = int(scelta)
+                            except:
+                                print(Fore.RED+"Inserisci un valore valido")
+                                continue
+                            if scelta == 1:
+                                update_cassette_ricevuto(Cassette,codice_macchinetta,tot_mac_ins,monete2_ins,monete1_ins,monete050_ins,monete020_ins,monete010_ins)
+                                return cred
+                            if scelta == 2:
+                                if res == 'stop_money':
+                                    print(Fore.RED+"Recarsi in tabaccheria con scontrino per ritirare il resto, attualmente la macchinetta non può erogare il resto.")
+                                else:
+                                    print(Fore.WHITE+f"Grazie per averci scelto, il resto e: €{cred/100}0")
+                                update_cassette_ricevuto(Cassette,codice_macchinetta,tot_mac_ins,monete2_ins,monete1_ins,monete050_ins,monete020_ins,monete010_ins)
+                                return "stop_post_acquisto"
                             else:
-                                print(Fore.WHITE+f"Grazie per averci scelto, il resto e: €{cred/100}0")
-                            update_cassette_ricevuto(Cassette,codice_macchinetta,tot_mac_ins,monete2_ins,monete1_ins,monete050_ins,monete020_ins,monete010_ins)
-                            return "stop_post_acquisto"
+                                print(Fore.RED+"Seleziona una delle due opzioni !")
+                                continue
                 if cred == costo:
                     cred = cred - costo
-                    scelta =int(input(Fore.GREEN+f"Pacchetto acquistato! \n Il tuo credito residuo è pari a: €{cred/100}. \n Vuoi procedere ad un altro acquisto? \n  6. Procedi ad un nuovo acquisto \n  7. esci e ricevi il resto: "))
-                    if scelta == 6:
-                        break
-                    if scelta == 7:
-                        print(Fore.GREEN+f"Grazie per averci scelto")
-                        return "stop"
-                    
+                    print(Fore.GREEN+f"Pacchetto acquistato! \n Il tuo credito residuo è pari a: {cred/100}0€. \n Vuoi procedere ad un altro acquisto? \n  1. Procedi ad un nuovo acquisto \n  2. Esci e ricevi il resto: ")
+                    while True:
+                        scelta = input(Fore.GREEN+f"Cosa scegli ? \n")
+                        try:
+                            scelta = int(scelta)
+                        except:
+                            print(Fore.RED+"Inserisci un valore valido")
+                            continue
+                        if scelta == 1:
+                            break
+                        if scelta == 2:
+                            print(Fore.GREEN+f"Grazie per averci scelto")
+                            return "stop"
+                        else:
+                            print(Fore.RED+"Seleziona una delle due opzioni !")
+                            continue
                 else:
                     print(Fore.RED+"credito non sufficiente")
                     continue
