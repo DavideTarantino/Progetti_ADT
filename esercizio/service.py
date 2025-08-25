@@ -134,6 +134,7 @@ class Richieste():
 
                         scelta = int(input(Fore.GREEN+f"Pacchetto acquistato! \n Il tuo credito residuo è pari a: €{cred/100}. \n Vuoi procedere ad un altro acquisto? \n  6. Procedi ad un nuovo acquiato \n  7. esci e ricevi il resto: "))
                         if scelta == 6:
+                            update_cassette_ricevuto(Cassette,codice_macchinetta,tot_mac_ins,monete2_ins,monete1_ins,monete050_ins,monete020_ins,monete010_ins)
                             return cred
                         if scelta == 7:
                             print(Fore.WHITE+f"Grazie per averci scelto, il resto e: €{cred/100}")
@@ -155,7 +156,7 @@ class Richieste():
                 cred = cred + 10
                 lista_monete["0.1€"] += +1
                 monete010_ins = lista_monete["0.1€"]
-                tot_mac_ins = tot_mac_ins + lista_monete["0.1€"]*0.1
+                tot_mac_ins += 0.1
                 print(Fore.WHITE+f"il tuo credito è €{cred/100}")
                 continue
 
@@ -163,7 +164,7 @@ class Richieste():
                 cred = cred + 20
                 lista_monete["0.2€"] += +1
                 monete020_ins = lista_monete["0.2€"]
-                tot_mac_ins = tot_mac_ins + lista_monete["0.2€"]*0.2
+                tot_mac_ins += 0.2
                 print(Fore.WHITE+f"il tuo credito è €{cred/100}")
                 continue
 
@@ -171,7 +172,7 @@ class Richieste():
                 cred = cred + 50
                 lista_monete["0.5€"] += +1
                 monete050_ins = lista_monete["0.5€"]
-                tot_mac_ins = tot_mac_ins + lista_monete["0.5€"]*0.5
+                tot_mac_ins += 0.5
                 print(Fore.WHITE+f"il tuo credito è €{cred/100}")
                 continue
 
@@ -179,7 +180,7 @@ class Richieste():
                 cred = cred + 100
                 lista_monete["1.0€"] += +1
                 monete1_ins = lista_monete["1.0€"]
-                tot_mac_ins = tot_mac_ins + lista_monete["1.0€"]
+                tot_mac_ins += 1
                 print(Fore.WHITE+f"il tuo credito è €{cred/100}")
                 continue
             
@@ -187,6 +188,6 @@ class Richieste():
                 cred = cred + 200
                 lista_monete["2.0€"] += +1
                 monete2_ins = lista_monete["2.0€"]
-                tot_mac_ins = tot_mac_ins + lista_monete["2.0€"]*2
+                tot_mac_ins += 2
                 print(Fore.WHITE+f"il tuo credito è €{cred/100}")
                 continue
