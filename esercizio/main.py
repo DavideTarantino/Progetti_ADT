@@ -71,14 +71,18 @@ while True:
 
     #CALCOLO PREZZO PER QUANTITA
     pr = []
+    pez = []
     while True:
         pezzi = input(Fore.GREEN+"Quanti pezzi vuoi acquistare?: ")
         disponibili = r.get_disponibilita(id_richiesto,cod_macchinetta[0])
-
         try:
             pezzi = int(pezzi)
         except:
-            print(Fore.RED+"Inserisci una quantita valida!")            
+            print(Fore.RED+"Inserisci una quantita valida!")
+            continue            
+        if not pezzi:
+            print("Inserisci qualcosa")
+            continue
         if pezzi < 1:
             print(Fore.RED+"Castrese noi non accettiamo numeri negativi, per favore paga le sigarette non come mario")
             continue
@@ -95,22 +99,18 @@ while True:
         else:
             print(Fore.WHITE+f"Il prezzo è: {int(risultato)/100}€")
             pr.append(risultato)
+            pez.append(pezzi)
             break
 
 
     return_value = r.acquisto(cod_macchinetta[0],cred,pr[0])
     if type(return_value) == int:
         cred = cred + return_value
+        r.update_giacenza(cod_macchinetta[0],id_ric[0],pez[0]) 
     if return_value == 'stop':
+        r.update_giacenza(cod_macchinetta[0],id_ric[0],pez[0]) 
         break
 
-
-
-
-
-
-    """     if return_value == "success":
-        r.put_acquisto(cod_richiesto,pezzi) """
 
 
 

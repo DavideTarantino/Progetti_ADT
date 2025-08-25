@@ -9,6 +9,7 @@ from api.services.read_cassette import lettura_cassetta
 from api.services.calcolo_resto import calcola_resto
 from api.services.update_cassette import update_cassette_dare,update_cassette_ricevuto
 from api.models.cassette import Cassette
+from api.services.update_giacenze import update_giacenze_vendita
 colorama.init(autoreset=True)
 
 
@@ -60,7 +61,6 @@ class Richieste():
     
 
         
-
     def acquisto(self,codice_macchinetta,credito,costo):
         cred = credito
         lista_monete = {
@@ -191,3 +191,6 @@ class Richieste():
                 tot_mac_ins += 2
                 print(Fore.WHITE+f"il tuo credito è €{cred/100}")
                 continue
+
+    def update_giacenza(self,id_macchinetta,id_prodotto,pezzi):
+        update_giacenze_vendita(self,id_macchinetta,id_prodotto,pezzi)
