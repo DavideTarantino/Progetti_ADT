@@ -90,7 +90,7 @@ while True:
             print(Fore.RED+"La quantità richiesta è maggiore della disponibilità")
             continue
         else:
-            print(Fore.WHITE+f"Il prezzo è: {int(risultato)/100}€")
+            print(Fore.WHITE+f"Il prezzo è: {int(risultato)/100}0€")
             pr.append(risultato)
             pez.append(pezzi)
             break
@@ -105,7 +105,6 @@ while True:
         break
     if return_value == 'stop':
         break
-
 
 
 

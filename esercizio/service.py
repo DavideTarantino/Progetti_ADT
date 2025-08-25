@@ -88,7 +88,7 @@ class Richieste():
         monete020_ins = 0
         monete010_ins = 0                 
         while True:
-            f = input(Fore.WHITE+"1. 2€\n2. 1€\n3. 0.50€\n4. 0.20€\n5. 0.10€\n6. Conferma Transazione\n7. Annulla Transazione \n  Inserisci le monete: ")
+            f = input(Fore.WHITE+f"Credito = €{cred/100}0 \n1. 2€\n2. 1€\n3. 0.50€\n4. 0.20€\n5. 0.10€\n6. Conferma Transazione\n7. Annulla Transazione \n  Inserisci le monete: ")
             try:
                 f = int(f)
             except:
@@ -97,12 +97,22 @@ class Richieste():
             if (f < 1) or (f > 7):
                 print(Fore.RED+'Il numero inserito non è disponibile nella selezione, inserire un numero valido')
                 continue
-            if (f == 7) and (cred > 0):
-                print(Fore.GREEN+f"abbiamo emesso il resto di €{cred/100} arrivederci")
-                return "stop"
             if f == 7:
-                print(Fore.GREEN+'Grazie e arrivederci')
-                return "stop"
+                print("Sei sicuro di voler uscire ? \n 1. Si \n 2. No")
+                while True:
+                    try:
+                        inp = int(input("Cosa scegli ? \n"))
+                    except:
+                        print("Hai inserito un carattere non valido, inserisci uno dei due numeri")
+                        continue
+                    if inp == 1:
+                        print(Fore.GREEN+f"Il resto di {cred/100}0€, Arrivederci")
+                        return "stop"
+                    if inp == 2:
+                        break
+                    else:
+                        print("inserisci uno dei due numeri")
+                        continue
             if f == 6:
                 if cred > costo:
                     if cred - costo > 0:
@@ -137,7 +147,7 @@ class Richieste():
 
                         update_cassette_dare(Cassette,codice_macchinetta,tot_mac,monete2,monete1,monete050,monete020,monete010)
 
-                        scelta = int(input(Fore.GREEN+f"Pacchetto acquistato! \n Il tuo credito residuo è pari a: €{cred/100}. \n Vuoi procedere ad un altro acquisto? \n  1. Procedi ad un nuovo acquisto \n  2. Esci e ricevi il resto: "))
+                        scelta = int(input(Fore.GREEN+f"Pacchetto acquistato! \n Il tuo credito residuo è pari a: {cred/100}0€. \n Vuoi procedere ad un altro acquisto? \n  1. Procedi ad un nuovo acquisto \n  2. Esci e ricevi il resto: "))
                         if scelta == 1:
                             update_cassette_ricevuto(Cassette,codice_macchinetta,tot_mac_ins,monete2_ins,monete1_ins,monete050_ins,monete020_ins,monete010_ins)
                             return cred
@@ -145,7 +155,7 @@ class Richieste():
                             if res == 'stop_money':
                                 print(Fore.RED+"Recarsi in tabaccheria con scontrino per ritirare il resto, attualmente la macchinetta non può erogare il resto.")
                             else:
-                                print(Fore.WHITE+f"Grazie per averci scelto, il resto e: €{cred/100}")
+                                print(Fore.WHITE+f"Grazie per averci scelto, il resto e: €{cred/100}0")
                             update_cassette_ricevuto(Cassette,codice_macchinetta,tot_mac_ins,monete2_ins,monete1_ins,monete050_ins,monete020_ins,monete010_ins)
                             return "stop_post_acquisto"
                 if cred == costo:
@@ -165,7 +175,7 @@ class Richieste():
                 lista_monete["0.1€"] += +1
                 monete010_ins = lista_monete["0.1€"]
                 tot_mac_ins += 0.1
-                print(Fore.WHITE+f"il tuo credito è €{cred/100}")
+                print(Fore.WHITE+f"il tuo credito è €{cred/100}0")
                 continue
 
             if f == 4:
@@ -173,7 +183,7 @@ class Richieste():
                 lista_monete["0.2€"] += +1
                 monete020_ins = lista_monete["0.2€"]
                 tot_mac_ins += 0.2
-                print(Fore.WHITE+f"il tuo credito è €{cred/100}")
+                print(Fore.WHITE+f"il tuo credito è €{cred/100}0")
                 continue
 
             if f == 3:
@@ -181,7 +191,7 @@ class Richieste():
                 lista_monete["0.5€"] += +1
                 monete050_ins = lista_monete["0.5€"]
                 tot_mac_ins += 0.5
-                print(Fore.WHITE+f"il tuo credito è €{cred/100}")
+                print(Fore.WHITE+f"il tuo credito è €{cred/100}0")
                 continue
 
             if f == 2:
@@ -189,7 +199,7 @@ class Richieste():
                 lista_monete["1.0€"] += +1
                 monete1_ins = lista_monete["1.0€"]
                 tot_mac_ins += 1
-                print(Fore.WHITE+f"il tuo credito è €{cred/100}")
+                print(Fore.WHITE+f"il tuo credito è €{cred/100}0")
                 continue
             
             if f == 1:
@@ -197,7 +207,7 @@ class Richieste():
                 lista_monete["2.0€"] += +1
                 monete2_ins = lista_monete["2.0€"]
                 tot_mac_ins += 2
-                print(Fore.WHITE+f"il tuo credito è €{cred/100}")
+                print(Fore.WHITE+f"il tuo credito è €{cred/100}0")
                 continue
 
     def update_giacenza(self,id_macchinetta,id_prodotto,pezzi):
