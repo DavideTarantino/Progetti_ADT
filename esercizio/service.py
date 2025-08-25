@@ -125,10 +125,10 @@ class Richieste():
                                 tot_mac = tot_mac + res["0.5€"]*0.5
                             if x == '0.2€':
                                 monete020 = res["0.2€"]
-                                tot_mac = tot_mac + res["0.5€"]*0.2
+                                tot_mac = tot_mac + res["0.2€"]*0.2
                             if x == '0.1€':
                                 monete010 = res["0.1€"]
-                                tot_mac = tot_mac + res["0.5€"]*0.1
+                                tot_mac = tot_mac + res["0.1€"]*0.1
 
                         update_cassette_dare(Cassette,codice_macchinetta,tot_mac,monete2,monete1,monete050,monete020,monete010)
 
