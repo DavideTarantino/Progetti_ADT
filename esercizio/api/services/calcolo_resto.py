@@ -22,6 +22,6 @@ def calcola_resto(importo_da_restituire, monete_disponibili):
                 monete_disponibili[nome_moneta] -= num_monete
 
     if importo_centesimi > 0:
-        raise ValueError(f"Impossibile dare il resto completo. Mancano {float(importo_centesimi/100)}€")
+        return "stop_money"
 
     return resto

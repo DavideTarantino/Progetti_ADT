@@ -2,31 +2,24 @@ from service import Richieste
 import uvicorn
 import colorama
 from colorama import Fore
+import random
+
 colorama.init(autoreset=True)
 
 r = Richieste()
 cred = 0
+a = [1, 2, 3]
+cod_macchinetta = []
+codice_macchinetta = random.choice(a)
+
 
 while True:
 
-    cod_macchinetta = []
-    print(Fore.WHITE+r.get_macchinette()[0])
     codici = r.get_macchinette()[1]
 
     #PRINT DELLA LISTA PRODOTTI
     while True:
-        codice_macchinetta = input("Inserisci il codice della macchinetta: ")
-        if not codice_macchinetta:
-            print(Fore.RED+"inserisci un numero!")
-            continue
-        try:
-            codice_macchinetta_integer = int(codice_macchinetta)
-        except ValueError:
-            print(Fore.RED+"Hai inserito una lettera, inserisci un numero valido!")
-            continue
-        if codice_macchinetta_integer not in codici:
-            print(Fore.RED+"Inserisci un numero valido!")
-            continue
+        print(Fore.GREEN+f"Sei nella macchinetta N.{codice_macchinetta}")
         risultato = (r.get_prodotti(codice_macchinetta)[0])
         if risultato == "Prodotti non recuperati":
             print(Fore.RED+risultato)
@@ -36,7 +29,7 @@ while True:
             continue
         else:
             r.stampa_griglia(risultato)
-            cod_macchinetta.append(codice_macchinetta_integer)
+            cod_macchinetta.append(codice_macchinetta)
             break
 
 
@@ -106,9 +99,11 @@ while True:
     return_value = r.acquisto(cod_macchinetta[0],cred,pr[0])
     if type(return_value) == int:
         cred = cred + return_value
-        r.update_giacenza(cod_macchinetta[0],id_ric[0],pez[0]) 
+        r.update_giacenza(cod_macchinetta[0],id_ric[0],pez[0])
+    if return_value == 'stop_post_acquisto':
+        r.update_giacenza(cod_macchinetta[0],id_ric[0],pez[0])
+        break
     if return_value == 'stop':
-        r.update_giacenza(cod_macchinetta[0],id_ric[0],pez[0]) 
         break
 
 
