@@ -88,7 +88,11 @@ class Richieste():
         monete020_ins = 0
         monete010_ins = 0                 
         while True:
-            f = input(Fore.WHITE+f"Credito = €{cred/100}0 \n1. 2€\n2. 1€\n3. 0.50€\n4. 0.20€\n5. 0.10€\n6. Conferma Transazione\n7. Annulla Transazione \n  Inserisci le monete: ")
+            print(f'Credito = €{cred/100}0')
+            prnt = ['1. 2€', '5. 0.10€','2. 1€','6. Conferma Transazione', '3. 0.50€','7. Annulla Transazione','4. 0,20€']
+            for r in range(0, len(prnt), 2):
+                print(" ".join(f"{v:<{38}}" for v in prnt[r:r+2]))
+            f = input(Fore.WHITE+f"Inserisci le monete: ")
             try:
                 f = int(f)
             except:
@@ -193,7 +197,6 @@ class Richieste():
                 lista_monete["0.1€"] += +1
                 monete010_ins = lista_monete["0.1€"]
                 tot_mac_ins += 0.1
-                print(Fore.WHITE+f"il tuo credito è €{cred/100}0")
                 continue
 
             if f == 4:
@@ -201,7 +204,6 @@ class Richieste():
                 lista_monete["0.2€"] += +1
                 monete020_ins = lista_monete["0.2€"]
                 tot_mac_ins += 0.2
-                print(Fore.WHITE+f"il tuo credito è €{cred/100}0")
                 continue
 
             if f == 3:
@@ -209,7 +211,6 @@ class Richieste():
                 lista_monete["0.5€"] += +1
                 monete050_ins = lista_monete["0.5€"]
                 tot_mac_ins += 0.5
-                print(Fore.WHITE+f"il tuo credito è €{cred/100}0")
                 continue
 
             if f == 2:
@@ -217,7 +218,6 @@ class Richieste():
                 lista_monete["1.0€"] += +1
                 monete1_ins = lista_monete["1.0€"]
                 tot_mac_ins += 1
-                print(Fore.WHITE+f"il tuo credito è €{cred/100}0")
                 continue
             
             if f == 1:
@@ -225,7 +225,6 @@ class Richieste():
                 lista_monete["2.0€"] += +1
                 monete2_ins = lista_monete["2.0€"]
                 tot_mac_ins += 2
-                print(Fore.WHITE+f"il tuo credito è €{cred/100}0")
                 continue
 
     def update_giacenza(self,id_macchinetta,id_prodotto,pezzi):
