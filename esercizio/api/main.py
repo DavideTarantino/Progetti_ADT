@@ -6,8 +6,12 @@ import uvicorn
 from api.db_utilities import Connection
 
 #IMPORT PRODOTTI
+from api.models.prodotti_per_id import Prodotto_per_id
 from api.services.read_prodotti_generale import lettura_prodotti
 from api.services.read_prodotto_id import lettura_prodotti_id
+from api.services.post_prodotti import insert_prodotto,insert_giacenza
+from api.services.update_prodotto import modifica_prodotto
+from api.models.prodotti_per_id import Prodotto_per_solo_id
 
 #IMPORT AVVISI
 from api.services.read_avvisi import lettura_avvisi
@@ -22,6 +26,10 @@ from api.models.giacenze import Giacenze
 from api.services.verifica_disponibilità import verifica_disponibilita
 from api.models.disponibilita import Disponibilita
 
+#IMPORT CASSETTE
+from api.services.read_cassette import lettura_monete
+from api.models.cassette import Cassette_monete_update
+from api.services.update_cassette import update_cassette_agg_monete,update_cassette_rm_monete
 
 app = FastAPI()
 
@@ -42,13 +50,42 @@ def get_prodotti_id(codice_macchinetta,codice_articolo):
     else:
         return JSONResponse(status_code=200, content=return_value.dict())
 
-@app.get("/avvisi")
-def get_avvisi(codice_macchinetta: int,data: datetime,messaggio: str,codice_articolo: str):
-    return_value = lettura_avvisi(codice_macchinetta,data,messaggio,codice_articolo)
+
+@app.get("/cassetta/{id_macchinetta}")
+def get_monete_disponibili(id_macchinetta):
+    return_value = lettura_monete(id_macchinetta)
     if return_value == 'errore':
-        return JSONResponse(status_code=404, content={"error": f"errori con data successiva/uguale al: {data} non trovati"})
+        return JSONResponse(status_code=404, content={"error": f"risorsa con codice:({id_macchinetta}) non trovata"})
+    else:
+        return JSONResponse(status_code=200, content=return_value.dict())
+    
+
+@app.get("/avvisi")
+def get_avvisi(codice_macchinetta: int=None,data: datetime=None,messaggio: str=None):
+    return_value = lettura_avvisi(codice_macchinetta,data,messaggio)
+    if return_value== 'errore':
+        return JSONResponse(status_code=404, content={"error": f"errori con data successiva/uguale al: {data} non trovati,"})
     else:
         return return_value
+    
+@app.post("/prodotto")
+def post_prodotti(item: Prodotto_per_id):
+    return_value = insert_prodotto(item)
+    if return_value is None:
+        return JSONResponse(status_code=500, content={"error": "il server non è raggiungibile"})
+    else:
+        insert_giacenza(return_value,item)
+        return JSONResponse(status_code=200, content={"message": f"dati inseriti correttamente, risorsa con id: {return_value}"})
+    
+
+@app.put("/prodotto/{id}")
+def put_prodotto(item:Prodotto_per_solo_id, id):
+    return_value = modifica_prodotto(item, id)
+    if return_value is not None:
+        return JSONResponse(status_code=200, content={"message": f"dati modificati correttamente"})
+    else:
+        return JSONResponse(status_code=404, content={"error": f"Il prodotto che stai provando ad aggiungere non è stato trovato, controlla di aver compilato i campi correttamente"})
+
     
 
 @app.put("/magazzino/carico")
@@ -60,6 +97,32 @@ def put_giacenze(item:Giacenze):
         return JSONResponse(status_code=400, content={"error": f"Castrese noi non accettiamo numeri negativi, per favore smettiamola"})
     else:
         return JSONResponse(status_code=404, content={"error": f"Il prodotto che stai provando ad aggiungere con codice:({item.codice_articolo}) non è stato trovato, controlla di aver compilato i campi correttamente"})
+    
+
+@app.put("/cassetta/carico")
+def put_cassetta_carico(id_macchinetta: int,quantita_moneta_2: int=0,quantita_moneta_1: int=0,quantita_moneta_050: int=0,quantita_moneta_020: int=0,quantita_moneta_010: int=0):
+    if quantita_moneta_2 < 0 or quantita_moneta_1 < 0 or  quantita_moneta_050 < 0 or quantita_moneta_020 < 0 or quantita_moneta_020 < 0:
+        return {"error": f"Numeri negativi come input non accettati"}
+    return_value = update_cassette_agg_monete(id_macchinetta,quantita_moneta_2,quantita_moneta_1,quantita_moneta_050,quantita_moneta_020,quantita_moneta_010)
+    if return_value == "UPDATE 1":
+        return JSONResponse(status_code=200, content={"message": f"Monete aggiunte correttamente"})
+    if return_value == "errore negativo":
+        return JSONResponse(status_code=400, content={"error": f"Castrese noi non accettiamo numeri negativi, per favore smettiamola"})
+    else:
+        return JSONResponse(status_code=404, content={"error": f"Macchinetta di riferimento non trovata"})
+    
+    
+@app.put("/cassetta/scarico")
+def put_cassetta_carico(id_macchinetta: int,quantita_moneta_2: int=0,quantita_moneta_1: int=0,quantita_moneta_050: int=0,quantita_moneta_020: int=0,quantita_moneta_010: int=0):
+    if quantita_moneta_2 < 0 or quantita_moneta_1 < 0 or  quantita_moneta_050 < 0 or quantita_moneta_020 < 0 or quantita_moneta_020 < 0:
+        return {"error": f"Numeri negativi come input non accettati"}
+    return_value = update_cassette_rm_monete(id_macchinetta,quantita_moneta_2,quantita_moneta_1,quantita_moneta_050,quantita_moneta_020,quantita_moneta_010)
+    if return_value == "UPDATE 1":
+        return JSONResponse(status_code=200, content={"message": f"Monete prelevate correttamente"})
+    if return_value == "errore negativo":
+        return JSONResponse(status_code=400, content={"error": f"Castrese noi non accettiamo numeri negativi, per favore smettiamola"})
+    else:
+        return JSONResponse(status_code=404, content={"error": f"Macchinetta di riferimento non trovata"})
 
 
 if __name__ == '__main__':

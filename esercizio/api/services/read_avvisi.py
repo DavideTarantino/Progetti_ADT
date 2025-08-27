@@ -1,19 +1,33 @@
 from api.db_utilities import Connection
 import api.config as config
 from api.models.avvisi import Avvisi
+from datetime import datetime
 
 
-def lettura_avvisi(codice_macchinetta,data,messaggio,codice_articolo):
+
+def lettura_avvisi(codice_macchinetta,data,messaggio):
     c = Connection(config.host, config.port, config.database, config.username, config.password)
-    query = f'''
-        select m.id,a.ts, a.messaggio 
-        from avvisi a
-        join macchinette m on m.id = a.id_macchinetta
-        where ts::date >= '{data}' 
-        and messaggio = '{messaggio}' 
-        and prodotto_id = (select p.id from prodotti p where p.codice_articolo = '{codice_articolo}' )
-        and m.id = {codice_macchinetta}
-    '''
+    if codice_macchinetta is not None:
+        p1 = f'''and a.id_macchinetta = '{codice_macchinetta}'''
+    else:
+        p1 = '--'
+    if data is not None and messaggio is not None:
+        query = f'''select * from avvisi a
+        where a.ts = '{data}' and a.messaggio = '{messaggio}' {p1} '''
+    if data is None and messaggio is not None:
+        query = f'''select * from avvisi a
+        where a.messaggio = '{messaggio}' {p1} '''
+    if data is not None and messaggio is None:
+        query = f'''select * from avvisi a
+        where a.ts >= '{data}' {p1} '''
+
+    if data is None and messaggio is None:
+        query = f'select * from avvisi'
+        
+    if codice_macchinetta is not None and data is None and messaggio is None:
+        query = f'''select * from avvisi a
+        where a.id_macchinetta = {codice_macchinetta}'''
+    
     try:
         results = c.fetch_query(query)
         if results == []:
@@ -21,12 +35,12 @@ def lettura_avvisi(codice_macchinetta,data,messaggio,codice_articolo):
         avvisi = []
         for x in results:
             valori_dict = {
-                    "codice_macchinetta": x[0],
-                    "ts": x[1],
-                    "messaggio": x[2]
+                    "codice_macchinetta": x[1],
+                    "ts": x[4],
+                    "messaggio": x[3]
                 }
             avvisi.append(Avvisi(**valori_dict))
         return avvisi
     except Exception as e:
         print(e)
-        return "errore"
+        return "errore",e

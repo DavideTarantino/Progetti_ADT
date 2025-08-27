@@ -5,106 +5,127 @@ from colorama import Fore
 import random
 
 colorama.init(autoreset=True)
-
+a = [1,2,3]
 r = Richieste()
 cred = 0
-a = [1, 2, 3]
 cod_macchinetta = []
-codice_macchinetta = random.choice(a)
-
-
 while True:
+    ir = []
+    d = [1,2]
+    scelt = input("Vuoi scegliere una macchinetta specifica oppure scegliere una a caso?\n1) Scegli\n2) Casuale\nInserisic la tua preferenza: ")
+    try:
+        scelt = int(scelt)
+    except:
+        print("inserire un valore valido")
+        continue
+    if scelt == 1:
+        print(Fore.WHITE+r.get_macchinette()[0])
+        codice_macchinetta = input("Inserisci l'id della macchinetta che vuoi utilizzare: ")
+    if scelt == 2:
+        codice_macchinetta = random.choice(a)
+    if scelt not in d:
+        print("inserisci una scelta presente nella lista")
+        continue
 
-    codici = r.get_macchinette()[1]
-
-    #PRINT DELLA LISTA PRODOTTI
-    while True:
-        print(Fore.GREEN+f"Sei nella macchinetta N.{codice_macchinetta}")
-        risultato = (r.get_prodotti(codice_macchinetta)[0])
-        if risultato == "Prodotti non recuperati":
-            print(Fore.RED+risultato)
-            continue
-        if risultato == "errore":
-            print(Fore.RED+risultato)
-            continue
-        else:
-            r.stampa_griglia(risultato)
-            cod_macchinetta.append(codice_macchinetta)
-            break
-
-
-    #VERIFICA DELLA DISPONIBILITA
-    id_ric = []
-    while True:
-        identificativi = r.get_prodotti(cod_macchinetta[0])[1]
-        id_richiesto = input(Fore.GREEN+"inserisci il numero abbinato all'articolo interessato: ")
-        risultato = r.get_disponibilita(id_richiesto,cod_macchinetta[0])
-        if not id_richiesto:
-            print(Fore.RED+"inserisci un numero!")
-            continue
-        if risultato == "Nessuna scelta effettuata":
-            print(Fore.RED+risultato)
-            continue
-        if risultato == "Inserisci un codice valido!":
-            print(Fore.RED+risultato)
-            continue
-        try:
-            id_richiesto = int(id_richiesto)
-        except:
-            print(Fore.RED+"Hai inserito una lettera, inserisci un numero!")
-            continue
-        if id_richiesto not in identificativi:
-            print(Fore.RED+"prodotto non esistente")
-            continue
-        else:
-            print(Fore.WHITE+f"Ci sono {risultato} pacchetti disponibili")
-            id_ric.append(id_richiesto)
-            break
+    while 99 not in ir:
+        while True:
 
 
-    #CALCOLO PREZZO PER QUANTITA
-    pr = []
-    pez = []
-    while True:
-        pezzi = input(Fore.GREEN+"Quanti pezzi vuoi acquistare?: ")
-        disponibili = r.get_disponibilita(id_richiesto,cod_macchinetta[0])
-        try:
-            pezzi = int(pezzi)
-        except:
-            print(Fore.RED+"Inserisci una quantita valida!")
-            continue            
-        if not pezzi:
-            print("Inserisci qualcosa")
-            continue
-        if pezzi < 1:
-            print(Fore.RED+"Castrese noi non accettiamo numeri negativi, per favore paga le sigarette non come mario")
-            continue
-        risultato = r.get_prezzo(id_ric[0],cod_macchinetta[0], pezzi)
-        if risultato == "Inserisci un numero!":
-            print(Fore.RED+risultato)
-            continue
-        if risultato == "Inserisci una quantità valida":
-            print(Fore.RED+risultato)
-            continue
-        if int(pezzi) > int(disponibili):
-            print(Fore.RED+"La quantità richiesta è maggiore della disponibilità")
-            continue
-        else:
-            print(Fore.WHITE+f"Il prezzo è: {int(risultato)/100}0€")
-            pr.append(risultato)
-            pez.append(pezzi)
-            break
+            #PRINT DELLA LISTA PRODOTTI
+            while True:
+                print(Fore.GREEN+f"Sei nella macchinetta N.{codice_macchinetta}")
+                risultato = (r.get_prodotti(codice_macchinetta)[0])
+                if risultato == "Prodotti non recuperati":
+                    print(Fore.RED+risultato)
+                    continue
+                if risultato == "errore":
+                    print(Fore.RED+risultato)
+                    continue
+                else:
+                    r.stampa_griglia(risultato)
+                    cod_macchinetta.append(codice_macchinetta)
+                    break
 
 
-    return_value = r.acquisto(cod_macchinetta[0],cred,pr[0])
-    if type(return_value) == int:
-        cred = cred + return_value
-        r.update_giacenza(cod_macchinetta[0],id_ric[0],pez[0])
-    if return_value == 'stop_post_acquisto':
-        r.update_giacenza(cod_macchinetta[0],id_ric[0],pez[0])
-        break
-    if return_value == 'stop':
-        break
+            #VERIFICA DELLA DISPONIBILITA
+            id_ric = []
+            while True:
+                identificativi = r.get_prodotti(cod_macchinetta[0])[1]
+                id_richiesto = input(Fore.GREEN+"inserisci il numero abbinato all'articolo interessato:\nSe vuoi uscire dalla fase di acquisto seleziona 99\nInserisci scelta: ")
+                if int(id_richiesto) == 99:
+                    print("arrivederci")
+                    break
+                risultato = r.get_disponibilita(id_richiesto,cod_macchinetta[0])
+                if not id_richiesto:
+                    print(Fore.RED+"inserisci un numero!")
+                    continue
+                if risultato == "Nessuna scelta effettuata":
+                    print(Fore.RED+risultato)
+                    continue
+                if risultato == "Inserisci un codice valido!":
+                    print(Fore.RED+risultato)
+                    continue
+                try:
+                    id_richiesto = int(id_richiesto)
+                except:
+                    print(Fore.RED+"Hai inserito una lettera, inserisci un numero!")
+                    continue
+                if id_richiesto not in identificativi:
+                    print(Fore.RED+"prodotto non esistente")
+                    continue
+                else:
+                    print(Fore.WHITE+f"Ci sono {risultato} pacchetti disponibili")
+                    id_ric.append(id_richiesto)
+                    break
+
+
+            #CALCOLO PREZZO PER QUANTITA
+            pr = []
+            pez = []
+            while True:
+                if int(id_richiesto) == 99:
+                    break
+                pezzi = input(Fore.GREEN+"Quanti pezzi vuoi acquistare?: ")
+                disponibili = r.get_disponibilita(id_richiesto,cod_macchinetta[0])
+                try:
+                    pezzi = int(pezzi)
+                except:
+                    print(Fore.RED+"Inserisci una quantita valida!")
+                    continue            
+                if not pezzi:
+                    print("Inserisci qualcosa")
+                    continue
+                if pezzi < 1:
+                    print(Fore.RED+"Castrese noi non accettiamo numeri negativi, per favore paga le sigarette non come mario")
+                    continue
+                risultato = r.get_prezzo(id_ric[0],cod_macchinetta[0], pezzi)
+                if risultato == "Inserisci un numero!":
+                    print(Fore.RED+risultato)
+                    continue
+                if risultato == "Inserisci una quantità valida":
+                    print(Fore.RED+risultato)
+                    continue
+                if int(pezzi) > int(disponibili):
+                    print(Fore.RED+"La quantità richiesta è maggiore della disponibilità")
+                    continue
+                else:
+                    print(Fore.WHITE+f"Il prezzo è: {int(risultato)/100}0€")
+                    pr.append(risultato)
+                    pez.append(pezzi)
+                    break
+
+            if int(id_richiesto) == 99:
+                ir.append(99)
+                break
+            return_value = r.acquisto(cod_macchinetta[0],cred,pr[0])
+            if type(return_value) == int:
+                cred = cred + return_value
+                r.update_giacenza(cod_macchinetta[0],id_ric[0],pez[0])
+            if return_value == 'stop_post_acquisto':
+                r.update_giacenza(cod_macchinetta[0],id_ric[0],pez[0])
+                break
+            if return_value == 'stop':
+                break
 
 
 

@@ -24,7 +24,7 @@ class Richieste():
         else:
             content = [(item.id,item.indirizzo) for item in x]
             vuoto = [(int(item.id)) for item in x]
-            return '\n'.join([f"{id} {indirizzo}" for id,indirizzo in content]),vuoto
+            return '\n'.join([f"{id}. {indirizzo}" for id,indirizzo in content]),vuoto
 
     def get_prodotti(self,codice_macchinetta):
         try:
@@ -39,7 +39,7 @@ class Richieste():
         
     def stampa_griglia(self,voci, cols=2, width=38):
         for r in range(0, len(voci), cols):
-            print(" ".join(f"{v:<{width}}" for v in voci[r:r+cols]))
+            print(Fore.WHITE+" ".join(f"{v:<{width}}" for v in voci[r:r+cols]))
  
 
     def get_disponibilita(self,id,codice_macchinetta):
@@ -88,10 +88,10 @@ class Richieste():
         monete020_ins = 0
         monete010_ins = 0                 
         while True:
-            print(f'Credito = €{cred/100}0')
+            print(Fore.WHITE+f'Credito = €{cred/100}0')
             prnt = ['1. 2€', '5. 0.10€','2. 1€','6. Conferma Transazione', '3. 0.50€','7. Annulla Transazione','4. 0,20€']
             for r in range(0, len(prnt), 2):
-                print(" ".join(f"{v:<{38}}" for v in prnt[r:r+2]))
+                print(Fore.WHITE+" ".join(f"{v:<{38}}" for v in prnt[r:r+2]))
             f = input(Fore.WHITE+f"Inserisci le monete: ")
             try:
                 f = int(f)
