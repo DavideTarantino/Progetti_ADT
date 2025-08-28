@@ -8,7 +8,7 @@ from api.db_utilities import Connection
 #IMPORT PRODOTTI
 from api.models.prodotti_per_id import Prodotto_per_id
 from api.services.read_prodotti_generale import lettura_prodotti
-from api.services.read_prodotto_id import lettura_prodotti_id
+from api.services.read_prodotto_id import lettura_prodotti_id, lettura_prodotti_id_simile
 from api.services.post_prodotti import insert_prodotto,insert_giacenza
 from api.services.update_prodotto import modifica_prodotto
 from api.models.prodotti_per_id import Prodotto_per_solo_id
@@ -30,6 +30,7 @@ from api.models.disponibilita import Disponibilita
 from api.services.read_cassette import lettura_monete
 from api.models.cassette import Cassette_monete_update
 from api.services.update_cassette import update_cassette_agg_monete,update_cassette_rm_monete
+from api.services.macchinetta import lettura_macchinette_per_indirizzo
 
 app = FastAPI()
 
@@ -50,6 +51,23 @@ def get_prodotti_id(codice_macchinetta,codice_articolo):
     else:
         return JSONResponse(status_code=200, content=return_value.dict())
 
+@app.get("/prodotti_like/{nome}")
+def get_prodotti_id_like(nome,codice_macchinetta: int=None):
+    return_value = lettura_prodotti_id_simile(codice_macchinetta,nome)
+    if return_value == 'errore':
+        return JSONResponse(status_code=404, content={"error": f"risorsa con nome:({nome}) non trovata"})
+    else:
+        return return_value
+
+
+@app.get("/macchinetta/{indirizzo}")
+def get_macchinetta_ind(indirizzo):
+    return_value = lettura_macchinette_per_indirizzo(indirizzo)
+    if return_value == 'errore':
+        return JSONResponse(status_code=404, content={"error": f"risorsa con indirizzo:({indirizzo}) non trovata"})
+    else:
+        return JSONResponse(status_code=200, content=return_value.dict())
+
 
 @app.get("/cassetta/{id_macchinetta}")
 def get_monete_disponibili(id_macchinetta):
@@ -64,7 +82,7 @@ def get_monete_disponibili(id_macchinetta):
 def get_avvisi(codice_macchinetta: int=None,data: datetime=None,messaggio: str=None):
     return_value = lettura_avvisi(codice_macchinetta,data,messaggio)
     if return_value== 'errore':
-        return JSONResponse(status_code=404, content={"error": f"errori con data successiva/uguale al: {data} non trovati,"})
+        return JSONResponse(status_code=404, content={"error": f"Nessun risultato trovato! Controllare che i dati inseriti siano corretti"})
     else:
         return return_value
     
@@ -72,7 +90,7 @@ def get_avvisi(codice_macchinetta: int=None,data: datetime=None,messaggio: str=N
 def post_prodotti(item: Prodotto_per_id):
     return_value = insert_prodotto(item)
     if return_value is None:
-        return JSONResponse(status_code=500, content={"error": "il server non è raggiungibile"})
+        return JSONResponse(status_code=400, content={"error": "I parametri che stai cercando di inserire non sono validi"})
     else:
         insert_giacenza(return_value,item)
         return JSONResponse(status_code=200, content={"message": f"dati inseriti correttamente, risorsa con id: {return_value}"})

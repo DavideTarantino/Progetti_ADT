@@ -133,12 +133,24 @@ class Richieste():
                         
                         if res == 'stop_money':
                             while True:
+                                dat = [1,2]
                                 print(Fore.RED+"Il credito presente nella cassa non è sufficiente ad erogare il resto! \n 1. Desidero continuare la transazione e prelevare il resto in tabaccheria \n 2. Desidero annullare la transazione")
-                                inpu = int(input("Cosa scegli ? \n")) 
+                                inpu = input("Cosa scegli ? \n")
+                                if inpu is None:
+                                    print("Inserisci un valore")
+                                    continue 
+                                try:
+                                    inpu = int(inpu)
+                                except:
+                                    print('inserire un numero')
+                                    continue
+                                if inpu not in dat:
+                                    print("Inserire una scelta tra quelle presenti")
+                                    continue
                                 if inpu == 1:
                                     break
                                 if inpu == 2:
-                                    print(Fore.RED+f"Transazione annulla resto credito restituito {cred}")
+                                    print(Fore.RED+f"Transazione annulla resto credito restituito {cred/100}0€")
                                     return 'stop'
 
         

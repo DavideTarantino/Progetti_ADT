@@ -19,14 +19,31 @@ while True:
     except:
         print("inserire un valore valido")
         continue
-    if scelt == 1:
-        print(Fore.WHITE+r.get_macchinette()[0])
-        codice_macchinetta = input("Inserisci l'id della macchinetta che vuoi utilizzare: ")
-    if scelt == 2:
-        codice_macchinetta = random.choice(a)
-    if scelt not in d:
-        print("inserisci una scelta presente nella lista")
-        continue
+    while True:  
+        if scelt == 1:
+            print(Fore.WHITE+r.get_macchinette()[0])
+            codice_macchinetta = input("Inserisci l'id della macchinetta che vuoi utilizzare: ")
+            if codice_macchinetta is None:
+                print('inserisci un valore')
+                continue
+            try:
+                codice_macchinetta = int(codice_macchinetta)
+            except:
+                print('inserisci un valore valido')
+                continue
+            if codice_macchinetta != 1 and codice_macchinetta != 2 and codice_macchinetta != 1:
+                print('inserire un numero tra quelli mostrati')
+                continue
+            if codice_macchinetta < 0:
+                print('non accettiamo numeri negativi')
+                continue
+            else:
+                break
+        if scelt == 2:
+            codice_macchinetta = random.choice(a)
+        if scelt not in d:
+            print("inserisci una scelta presente nella lista")
+            continue
 
     while 99 not in ir:
         while True:
@@ -53,23 +70,23 @@ while True:
             while True:
                 identificativi = r.get_prodotti(cod_macchinetta[0])[1]
                 id_richiesto = input(Fore.GREEN+"inserisci il numero abbinato all'articolo interessato:\nSe vuoi uscire dalla fase di acquisto seleziona 99\nInserisci scelta: ")
-                if int(id_richiesto) == 99:
-                    print("arrivederci")
-                    break
-                risultato = r.get_disponibilita(id_richiesto,cod_macchinetta[0])
                 if not id_richiesto:
                     print(Fore.RED+"inserisci un numero!")
-                    continue
-                if risultato == "Nessuna scelta effettuata":
-                    print(Fore.RED+risultato)
-                    continue
-                if risultato == "Inserisci un codice valido!":
-                    print(Fore.RED+risultato)
                     continue
                 try:
                     id_richiesto = int(id_richiesto)
                 except:
                     print(Fore.RED+"Hai inserito una lettera, inserisci un numero!")
+                    continue
+                if int(id_richiesto) == 99:
+                    print("arrivederci")
+                    break
+                risultato = r.get_disponibilita(id_richiesto,cod_macchinetta[0])
+                if risultato == "Nessuna scelta effettuata":
+                    print(Fore.RED+risultato)
+                    continue
+                if risultato == "Inserisci un codice valido!":
+                    print(Fore.RED+risultato)
                     continue
                 if id_richiesto not in identificativi:
                     print(Fore.RED+"prodotto non esistente")
