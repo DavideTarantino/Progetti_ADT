@@ -4,6 +4,7 @@ import colorama
 from colorama import Fore
 import random
 
+
 colorama.init(autoreset=True)
 a = [1,2,3]
 r = Richieste()

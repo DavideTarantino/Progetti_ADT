@@ -130,8 +130,19 @@ class Richieste():
                             }                 
                         da_restituire = (cred -costo) / 100
                         res = calcola_resto(da_restituire,monete_in_cassa)
-                        cred = cred - costo
+                        
+                        if res == 'stop_money':
+                            while True:
+                                print(Fore.RED+"Il credito presente nella cassa non è sufficiente ad erogare il resto! \n 1. Desidero continuare la transazione e prelevare il resto in tabaccheria \n 2. Desidero annullare la transazione")
+                                inpu = int(input("Cosa scegli ? \n")) 
+                                if inpu == 1:
+                                    break
+                                if inpu == 2:
+                                    print(Fore.RED+f"Transazione annulla resto credito restituito {cred}")
+                                    return 'stop'
 
+        
+                        cred = cred - costo
                         for x in res:
                             if x == '2.0€':
                                 monete2 = res["2.0€"]
