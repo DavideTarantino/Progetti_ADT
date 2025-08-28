@@ -111,6 +111,7 @@ class Richieste():
                         continue
                     if inp == 1:
                         print(Fore.GREEN+f"Il resto di {cred/100}0€, Arrivederci")
+                        cred = 0
                         return "stop"
                     if inp == 2:
                         break

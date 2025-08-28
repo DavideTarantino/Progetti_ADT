@@ -142,7 +142,6 @@ def put_cassetta_carico(id_macchinetta: int,quantita_moneta_2: int=0,quantita_mo
     else:
         return JSONResponse(status_code=404, content={"error": f"Macchinetta di riferimento non trovata"})
 
-
 if __name__ == '__main__':
     import uvicorn
     uvicorn.run(app,host=config.API_HOST,port=config.API_PORT)
