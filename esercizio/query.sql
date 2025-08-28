@@ -1,23 +1,23 @@
-create database magazzino;
- 
+-- Create tabelle
+
 create table macchinette (
 	id serial primary key,
 	indirizzo varchar(255),
 	coordinate varchar(255)
 );
- 
+
 create table cassette (
 	id serial primary key,
 	id_macchinetta int not null,
-	totale_euro numeric not null,
-	quantita_monete_2 int not null,
-	quantita_monete_1 int not null,
-	quantita_monete_050 int not null,
-	quantita_monete_020 int not null,
-	quantita_monete_010 int not null,
+	totale_euro numeric not null check (totale_euro >= 0),
+	quantita_monete_2 int not null check (quantita_monete_2 >= 0),
+	quantita_monete_1 int not null check (quantita_monete_1 >= 0),
+	quantita_monete_050 int not null check (quantita_monete_050 >= 0),
+	quantita_monete_020 int not null check (quantita_monete_020 >= 0),
+	quantita_monete_010 int not null check (quantita_monete_010 >= 0),
 	foreign key (id_macchinetta) references macchinette(id)
 );
- 
+
 create table prodotti (
     id serial primary key,
     codice_articolo text not null unique,
@@ -26,16 +26,16 @@ create table prodotti (
     attivo int not null default 1,
     creato_il timestamp not null default CURRENT_TIMESTAMP
 );
- 
+
 create table giacenze (
 	id serial primary key,
     prodotto_id int,
-    id_macchinetta int,
-    quantita int not null check (quantita >= 0),
+    id_macchinetta int, 
+    quantita int not null default 0 check (quantita >= 0),
     foreign key (prodotto_id) references prodotti(id),
     foreign key (id_macchinetta) references macchinette(id)
 );
- 
+
 create table avvisi (
     id serial primary key,
     id_macchinetta integer,
@@ -46,6 +46,7 @@ create table avvisi (
     foreign key (id_macchinetta) references macchinette(id)
 );
 
+-- Triggers and Functions
 
 create or replace function pippo_baudo()
 returns trigger as $$
@@ -53,8 +54,8 @@ begin
 	if new.prodotto_id is not null then
 		if TG_OP = 'UPDATE' then
 				insert into avvisi (id_macchinetta, prodotto_id, messaggio)
-				values (new.id_macchinetta, new.prodotto_id,
-						case
+				values (new.id_macchinetta, new.prodotto_id, 
+						case 
 							when new.quantita > old.quantita
 							then 'RICARICA'
 							when new.quantita < old.quantita
@@ -64,8 +65,8 @@ begin
 					);
 				if new.quantita = 0 or new.quantita = 1 then
 					insert into avvisi (id_macchinetta, prodotto_id, messaggio)
-					values (new.id_macchinetta, new.prodotto_id,
-							case
+					values (new.id_macchinetta, new.prodotto_id, 
+							case 
 								when new.quantita = 0
 								then 'PRODOTTO ESAURITO'
 								when new.quantita = 1
@@ -83,18 +84,48 @@ begin
 end;
 $$ language plpgsql;
 
-
-create trigger pippo
+create or replace trigger pippo
 after update or insert
 on giacenze
 for each row
 execute function pippo_baudo();
 
+create or replace function controllo_cassa()
+returns trigger as $$
+declare
+    totale_cassa numeric;
+begin
+    totale_cassa := (new.quantita_monete_2 * 2)
+        + (new.quantita_monete_1)
+        + (new.quantita_monete_050 * 0.50)
+        + (new.quantita_monete_020 * 0.20)
+        + (new.quantita_monete_010 * 0.10);
+ 
+    new.totale_euro := totale_cassa;
+ 
+    if totale_cassa <= 10 and totale_cassa != 0 then
+        insert into avvisi (id_macchinetta, messaggio)
+        values (new.id_macchinetta, 'CASSA IN ESAURIMENTO');
+    elsif totale_cassa = 0 then
+        insert into avvisi (id_macchinetta, messaggio)
+        values (new.id_macchinetta, 'CASSA ESAURITA');
+    end if;
+ 
+    return new;
+end;
+$$ language plpgsql;
+ 
+create or replace trigger trg_cassa
+before update
+on cassette
+for each row
+execute function controllo_cassa();
 
+-- Insert tabelle
 
 insert into macchinette (indirizzo,coordinate) values
 ('Via Giacomo Leopardi', '40°50′09″N 14°14′55″E40°50′09″N'),
-('Via Monte Napoleone', '45°28′01″N 9°11′24″E45°28′01″N, 9°11′24″E﻿'),
+('Via Monte Napoleone', '45°28′01″N 9°11′24″E45°28′01″N, 9°11′24″E'),
 ('Via Dei Condotti', '41°53′35″N 12°28′58″E41°53′35″N');
  
 insert into cassette (id_macchinetta, totale_euro, quantita_monete_2, quantita_monete_1,quantita_monete_050,quantita_monete_020,quantita_monete_010)
