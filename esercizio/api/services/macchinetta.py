@@ -29,18 +29,21 @@ def lettura_macchinette_per_indirizzo(indirizzo):
     c = Connection(config.host, config.port, config.database, config.username, config.password)
     query = f'''
         select id,indirizzo,coordinate from macchinette
-        where lower(indirizzo) = lower('{indirizzo}')
+        where lower(indirizzo) like lower('%{indirizzo}%')
     '''
     try:
         results = c.fetch_query(query)
-        if results is None:
+        if results == []:
             return "errore"
-        valori_dict = {
-                "id": results[0][0],
-                "indirizzo": results[0][1],
-                "coordinate": results[0][2]
-            }
-        return MacchinettaIndirizzo(**valori_dict)
+        macchinette = []
+        for x in results:
+            valori_dict = {
+                    "id": x[0],
+                    "indirizzo": x[1],
+                    "coordinate": x[2]
+                }
+            macchinette.append(valori_dict)
+        return macchinette
     except Exception as e:
         print(e)
         return "errore"

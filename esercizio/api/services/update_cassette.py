@@ -21,11 +21,11 @@ def update_cassette_dare(item: Cassette,id_macchinetta,totale_euro,quantita_mone
         print(e)
 
 
-def update_cassette_ricevuto(item: Cassette,id_macchinetta,totale_euro,quantita_moneta_2,quantita_moneta_1,quantita_moneta_050,quantita_moneta_020,quantita_moneta_010):
+def update_cassette_ricevuto(id_macchinetta: int,quantita_moneta_2: int=0,quantita_moneta_1: int=0,quantita_moneta_050: int=0,quantita_moneta_020: int=0,quantita_moneta_010: int=0):
     c = Connection(config.host, config.port, config.database, config.username, config.password)
     head = f"""
         update cassette
-            set totale_euro = totale_euro + {totale_euro},
+            set
                 quantita_monete_2 = quantita_monete_2 + {quantita_moneta_2},
                 quantita_monete_1 = quantita_monete_1 + {quantita_moneta_1},
                 quantita_monete_050 = quantita_monete_050 + {quantita_moneta_050},

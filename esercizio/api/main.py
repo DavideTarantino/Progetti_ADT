@@ -60,13 +60,13 @@ def get_prodotti_id_like(nome,codice_macchinetta: int=None):
         return return_value
 
 
-@app.get("/macchinetta/{indirizzo}")
+@app.get("/macchinetta_like/{indirizzo}")
 def get_macchinetta_ind(indirizzo):
     return_value = lettura_macchinette_per_indirizzo(indirizzo)
     if return_value == 'errore':
         return JSONResponse(status_code=404, content={"error": f"risorsa con indirizzo:({indirizzo}) non trovata"})
     else:
-        return JSONResponse(status_code=200, content=return_value.dict())
+        return return_value
 
 
 @app.get("/cassetta/{id_macchinetta}")

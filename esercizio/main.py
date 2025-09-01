@@ -3,10 +3,10 @@ import uvicorn
 import colorama
 from colorama import Fore
 import random
-
+from api.services.read_cassette import lettura_cassetta_somma
 
 colorama.init(autoreset=True)
-a = [1,2,3]
+a = random.randrange(1,3)
 r = Richieste()
 cred = 0
 cod_macchinetta = []
@@ -40,7 +40,8 @@ while True:
             else:
                 break
         if scelt == 2:
-            codice_macchinetta = random.choice(a)
+            codice_macchinetta = a
+            break
         if scelt not in d:
             print("inserisci una scelta presente nella lista")
             continue
@@ -79,7 +80,9 @@ while True:
                     print(Fore.RED+"Hai inserito una lettera, inserisci un numero!")
                     continue
                 if int(id_richiesto) == 99:
-                    print("arrivederci")
+                    # Azzerare il credito e gestione del resto
+                    print(Fore.GREEN+f"Il resto di {cred/100}0€, Arrivederci")
+                    cred = 0
                     break
                 risultato = r.get_disponibilita(id_richiesto,cod_macchinetta[0])
                 if risultato == "Nessuna scelta effettuata":

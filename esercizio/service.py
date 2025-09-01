@@ -5,10 +5,10 @@ from colorama import Fore
 from api.services.read_prodotti_generale import lettura_prodotti
 from api.services.verifica_disponibilità import verifica_disponibilita
 from api.services.macchinetta import lettura_macchinette
-from api.services.read_cassette import lettura_cassetta
-from api.services.calcolo_resto import calcola_resto
+from api.services.read_cassette import lettura_cassetta,lettura_cassetta_somma,c_perc
+from api.services.test_calcola_resto import calcola_resto
 from api.services.update_cassette import update_cassette_dare,update_cassette_ricevuto
-from api.models.cassette import Cassette
+from api.models.cassette import Cassette,CassetteMonetePercentuale
 from api.services.update_giacenze import update_giacenze_vendita
 colorama.init(autoreset=True)
 
@@ -68,25 +68,12 @@ class Richieste():
         
     def acquisto(self,codice_macchinetta,credito,costo):
         cred = credito
-        lista_monete = {
-                            "2.0€": 0,
-                            "1.0€": 0,
-                            "0.5€": 0,
-                            "0.2€": 0,
-                            "0.1€": 0
-                        }
         tot_mac = 0
-        tot_mac_ins = 0
         monete2 = 0
         monete1 = 0
         monete050 = 0
         monete020 = 0
-        monete010 = 0
-        monete2_ins = 0
-        monete1_ins = 0
-        monete050_ins = 0
-        monete020_ins = 0
-        monete010_ins = 0                 
+        monete010 = 0              
         while True:
             print(Fore.WHITE+f'Credito = €{cred/100}0')
             prnt = ['1. 2€', '5. 0.10€','2. 1€','6. Conferma Transazione', '3. 0.50€','7. Annulla Transazione','4. 0,20€']
@@ -130,7 +117,7 @@ class Richieste():
                                 "0.1€": cassetta["quantita_monete_010"]
                             }                 
                         da_restituire = (cred -costo) / 100
-                        res = calcola_resto(da_restituire,monete_in_cassa)
+                        res = calcola_resto(da_restituire,monete_in_cassa,codice_macchinetta)
                         
                         if res == 'stop_money':
                             while True:
@@ -183,14 +170,12 @@ class Richieste():
                                 print(Fore.RED+"Inserisci un valore valido")
                                 continue
                             if scelta == 1:
-                                update_cassette_ricevuto(Cassette,codice_macchinetta,tot_mac_ins,monete2_ins,monete1_ins,monete050_ins,monete020_ins,monete010_ins)
                                 return cred
                             if scelta == 2:
                                 if res == 'stop_money':
                                     print(Fore.RED+"Recarsi in tabaccheria con scontrino per ritirare il resto, attualmente la macchinetta non può erogare il resto.")
                                 else:
                                     print(Fore.WHITE+f"Grazie per averci scelto, il resto e: €{cred/100}0")
-                                update_cassette_ricevuto(Cassette,codice_macchinetta,tot_mac_ins,monete2_ins,monete1_ins,monete050_ins,monete020_ins,monete010_ins)
                                 return "stop_post_acquisto"
                             else:
                                 print(Fore.RED+"Seleziona una delle due opzioni !")
@@ -218,37 +203,32 @@ class Richieste():
                     continue
             if f == 5:
                 cred = cred + 10
-                lista_monete["0.1€"] += +1
-                monete010_ins = lista_monete["0.1€"]
-                tot_mac_ins += 0.1
+                monete010_ins = 1
+                update_cassette_ricevuto(codice_macchinetta,quantita_moneta_010= monete010_ins)
                 continue
 
             if f == 4:
                 cred = cred + 20
-                lista_monete["0.2€"] += +1
-                monete020_ins = lista_monete["0.2€"]
-                tot_mac_ins += 0.2
+                moneta020_ins = 1
+                update_cassette_ricevuto(codice_macchinetta,quantita_moneta_020 = moneta020_ins)
                 continue
 
             if f == 3:
                 cred = cred + 50
-                lista_monete["0.5€"] += +1
-                monete050_ins = lista_monete["0.5€"]
-                tot_mac_ins += 0.5
+                moneta050_ins = 1
+                update_cassette_ricevuto(codice_macchinetta,quantita_moneta_050 = moneta050_ins)
                 continue
 
             if f == 2:
                 cred = cred + 100
-                lista_monete["1.0€"] += +1
-                monete1_ins = lista_monete["1.0€"]
-                tot_mac_ins += 1
+                moneta1_ins = 1
+                update_cassette_ricevuto(codice_macchinetta,quantita_moneta_1 = moneta1_ins)
                 continue
             
             if f == 1:
                 cred = cred + 200
-                lista_monete["2.0€"] += +1
-                monete2_ins = lista_monete["2.0€"]
-                tot_mac_ins += 2
+                moneta2_ins = 1
+                update_cassette_ricevuto(codice_macchinetta,quantita_moneta_2=moneta2_ins)
                 continue
 
     def update_giacenza(self,id_macchinetta,id_prodotto,pezzi):

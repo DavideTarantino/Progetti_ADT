@@ -27,6 +27,16 @@ class Cassette_monete_update(BaseModel):
     quantita_monete_050: Optional[int] = None
     quantita_monete_020: Optional[int] = None
     quantita_monete_010: Optional[int] = None
- 
+
+
+class CassetteMonetePercentuale(BaseModel):
+    totale: Optional[int] = None
+    quantita_monete_2: Optional[int] = None
+    quantita_monete_1: Optional[int] = None
+    quantita_monete_050: Optional[int] = None
+    quantita_monete_020: Optional[int] = None
+    quantita_monete_010: Optional[int] = None
+
+
  
  
