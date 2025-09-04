@@ -1,8 +1,8 @@
-host =  'localhost'
+""" host =  'localhost'
 port = 5432
 username = 'postgres'
 password = 'admin'
-database = 'magazzino'
+database = 'magazzino' """
 
 """ host =  'localhost'
 port = 5432
@@ -17,11 +17,11 @@ password = "M.E.042025"
 database = "magazzino" """
 
 
-""" host = "localhost"
+host = "localhost"
 port = 8000
 username = "postgres"
 password = "Minecraft.5"
-database = "magazzino" """
+database = "magazzino"
 
 
 """ host =  'localhost'

@@ -6,7 +6,9 @@ from api.models.macchinetta import Macchinetta,MacchinettaIndirizzo
 def lettura_macchinette():
     c = Connection(config.host, config.port, config.database, config.username, config.password)
     query = f'''
-select id,indirizzo from macchinette
+        select m.id, s.long_name
+        from macchinette m
+        inner join nyc_subway_stations s on m.id = s.gid
     '''
     try:
         results = c.fetch_query(query)

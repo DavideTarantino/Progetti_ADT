@@ -6,13 +6,13 @@ import random
 from api.services.read_cassette import lettura_cassetta_somma
 
 colorama.init(autoreset=True)
-a = random.randrange(1,3)
+a = random.randrange(1,8)
 r = Richieste()
 cred = 0
 cod_macchinetta = []
 while True:
     ir = []
-    d = [1,2]
+    d = [1,2,3,4,5,6,7,8]
     scelt = input("Vuoi scegliere una macchinetta specifica oppure scegliere una a caso?\n1) Scegli\n2) Casuale\nInserisic la tua preferenza: ")
     try:
         scelt = int(scelt)
@@ -31,7 +31,7 @@ while True:
             except:
                 print('inserisci un valore valido')
                 continue
-            if codice_macchinetta != 1 and codice_macchinetta != 2 and codice_macchinetta != 1:
+            if codice_macchinetta < 1 or codice_macchinetta > 8:
                 print('inserire un numero tra quelli mostrati')
                 continue
             if codice_macchinetta < 0:
