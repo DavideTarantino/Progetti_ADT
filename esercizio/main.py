@@ -6,8 +6,8 @@ import random
 from api.services.read_cassette import lettura_cassetta_somma
 
 colorama.init(autoreset=True)
-a = random.randrange(1,8)
 r = Richieste()
+a = random.choice(r.get_macchinette()[1])
 cred = 0
 cod_macchinetta = []
 while True:
@@ -30,6 +30,9 @@ while True:
                 codice_macchinetta = int(codice_macchinetta)
             except:
                 print('inserisci un valore valido')
+                continue
+            if codice_macchinetta not in d:
+                print('inserisci una scelta valida')
                 continue
             if codice_macchinetta < 0:
                 print('non accettiamo numeri negativi')

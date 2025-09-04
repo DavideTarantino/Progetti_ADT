@@ -29,9 +29,15 @@ def lettura_macchinette():
 
 def lettura_macchinette_per_indirizzo(indirizzo):
     c = Connection(config.host, config.port, config.database, config.username, config.password)
+    if indirizzo is not None:
+        bas = f'''where lower(s.long_name) like lower('%{indirizzo}%')'''
+    else:
+        bas = '--'
     query = f'''
-        select id,indirizzo,coordinate from macchinette
-        where lower(indirizzo) like lower('%{indirizzo}%')
+        select m.id, s.long_name 
+        from macchinette m
+        inner join nyc_subway_stations s on m.id = s.gid
+        {bas}
     '''
     try:
         results = c.fetch_query(query)
@@ -41,8 +47,7 @@ def lettura_macchinette_per_indirizzo(indirizzo):
         for x in results:
             valori_dict = {
                     "id": x[0],
-                    "indirizzo": x[1],
-                    "coordinate": x[2]
+                    "long_name": x[1]
                 }
             macchinette.append(valori_dict)
         return macchinette

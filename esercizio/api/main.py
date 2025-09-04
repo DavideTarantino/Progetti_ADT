@@ -21,6 +21,7 @@ from datetime import datetime
 from api.services.update_giacenze import update_giacenze_ricarica
 from api.services.update_giacenze import update_giacenze_vendita
 from api.models.giacenze import Giacenze
+from api.services.delete_giacenza import delete_prodotto
 
 #IMPORT DISPONIBILITA
 from api.services.verifica_disponibilità import verifica_disponibilita
@@ -60,8 +61,8 @@ def get_prodotti_id_like(nome,codice_macchinetta: int=None):
         return return_value
 
 
-@app.get("/macchinetta_like/{indirizzo}")
-def get_macchinetta_ind(indirizzo):
+@app.get("/macchinetta_like")
+def get_macchinetta_ind(indirizzo: str=None):
     return_value = lettura_macchinette_per_indirizzo(indirizzo)
     if return_value == 'errore':
         return JSONResponse(status_code=404, content={"error": f"risorsa con indirizzo:({indirizzo}) non trovata"})
@@ -141,6 +142,17 @@ def put_cassetta_carico(id_macchinetta: int,quantita_moneta_2: int=0,quantita_mo
         return JSONResponse(status_code=400, content={"error": f"Castrese noi non accettiamo numeri negativi, per favore smettiamola"})
     else:
         return JSONResponse(status_code=404, content={"error": f"Macchinetta di riferimento non trovata"})
+    
+    
+@app.delete("/giacenza/{id}")
+def del_prodotto(prodotto_id,macchinetta_id: int=None):
+    return_value = delete_prodotto(prodotto_id,macchinetta_id)
+    if return_value == 'DELETE 0':
+        return JSONResponse(status_code=400, content={"message": f"Errore! Il prodotto che stai cercando di eliminare non esiste!"})
+    if return_value is not None and return_value != 'DELETE 0':
+        return JSONResponse(status_code=200, content={"message": f"Prodotto/i eliminato/i correttamente !"})
+    else:
+        return JSONResponse(status_code=500, content={"error": "il server non è raggiungibile"})
 
 if __name__ == '__main__':
     import uvicorn

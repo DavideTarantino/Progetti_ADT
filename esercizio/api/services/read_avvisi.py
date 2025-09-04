@@ -8,7 +8,7 @@ from datetime import datetime
 def lettura_avvisi(codice_macchinetta,data,messaggio):
     c = Connection(config.host, config.port, config.database, config.username, config.password)
     if codice_macchinetta is not None:
-        p1 = f'''and a.id_macchinetta = '{codice_macchinetta}'''
+        p1 = f'''and a.id_macchinetta = {codice_macchinetta}'''
     else:
         p1 = '--'
     if data is not None and messaggio is not None:
@@ -27,6 +27,7 @@ def lettura_avvisi(codice_macchinetta,data,messaggio):
     if codice_macchinetta is not None and data is None and messaggio is None:
         query = f'''select * from avvisi a
         where a.id_macchinetta = {codice_macchinetta}'''
+    print(query)
     
     try:
         results = c.fetch_query(query)
