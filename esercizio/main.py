@@ -12,7 +12,7 @@ cred = 0
 cod_macchinetta = []
 while True:
     ir = []
-    d = [1,2,3,4,5,6,7,8]
+    d = r.get_macchinette()[1]
     scelt = input("Vuoi scegliere una macchinetta specifica oppure scegliere una a caso?\n1) Scegli\n2) Casuale\nInserisic la tua preferenza: ")
     try:
         scelt = int(scelt)
@@ -30,9 +30,6 @@ while True:
                 codice_macchinetta = int(codice_macchinetta)
             except:
                 print('inserisci un valore valido')
-                continue
-            if codice_macchinetta < 1 or codice_macchinetta > 8:
-                print('inserire un numero tra quelli mostrati')
                 continue
             if codice_macchinetta < 0:
                 print('non accettiamo numeri negativi')
@@ -130,7 +127,6 @@ while True:
                     print(Fore.RED+"La quantità richiesta è maggiore della disponibilità")
                     continue
                 else:
-                    print(Fore.WHITE+f"Il prezzo è: {int(risultato)/100}0€")
                     pr.append(risultato)
                     pez.append(pezzi)
                     break
@@ -144,8 +140,10 @@ while True:
                 r.update_giacenza(cod_macchinetta[0],id_ric[0],pez[0])
             if return_value == 'stop_post_acquisto':
                 r.update_giacenza(cod_macchinetta[0],id_ric[0],pez[0])
+                cred = 0 
                 break
             if return_value == 'stop':
+                cred = 0
                 break
 
 

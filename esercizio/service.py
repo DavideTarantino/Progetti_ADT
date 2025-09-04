@@ -67,15 +67,25 @@ class Richieste():
 
         
     def acquisto(self,codice_macchinetta,credito,costo):
-        cred = credito
+        cred = 0+credito
         tot_mac = 0
         monete2 = 0
         monete1 = 0
         monete050 = 0
         monete020 = 0
-        monete010 = 0              
+        monete010 = 0
+        cassetta = lettura_cassetta(codice_macchinetta)                  
+        monete_in_cassa = {
+        "2.0€": cassetta["quantita_monete_2"],
+        "1.0€": cassetta["quantita_monete_1"],
+        "0.5€": cassetta["quantita_monete_050"],
+        "0.2€": cassetta["quantita_monete_020"],
+        "0.1€": cassetta["quantita_monete_010"]
+    }   
+
         while True:
-            print(Fore.WHITE+f'Credito = €{cred/100}0')
+            print(Fore.GREEN+f'Prezzo prodotto = €{costo/100}0')
+            print(Fore.GREEN+f'Credito = €{cred/100}0')
             prnt = ['1. 2€', '5. 0.10€','2. 1€','6. Conferma Transazione', '3. 0.50€','7. Annulla Transazione','4. 0,20€']
             for r in range(0, len(prnt), 2):
                 print(Fore.WHITE+" ".join(f"{v:<{38}}" for v in prnt[r:r+2]))
@@ -97,9 +107,34 @@ class Richieste():
                         print("Hai inserito un carattere non valido, inserisci uno dei due numeri")
                         continue
                     if inp == 1:
-                        print(Fore.GREEN+f"Il resto di {cred/100}0€, Arrivederci")
-                        cred = 0
-                        return "stop"
+                        if cred > 0:
+                            cassetta = lettura_cassetta(codice_macchinetta)                  
+                            da_restituire = cred / 100
+                            res = calcola_resto(da_restituire,monete_in_cassa,codice_macchinetta)
+
+                            for x in res:
+                                if x == '2.0€':
+                                    monete2 = res["2.0€"]
+                                    tot_mac = tot_mac + res["2.0€"]*2
+                                if x == '1.0€':
+                                    monete1 = res["1.0€"]
+                                    tot_mac = tot_mac + res["1.0€"]
+                                if x == '0.5€':
+                                    monete050 = res["0.5€"]
+                                    tot_mac = tot_mac + res["0.5€"]*0.5
+                                if x == '0.2€':
+                                    monete020 = res["0.2€"]
+                                    tot_mac = tot_mac + res["0.2€"]*0.2
+                                if x == '0.1€':
+                                    monete010 = res["0.1€"]
+                                    tot_mac = tot_mac + res["0.1€"]*0.1
+                                
+                            update_cassette_dare(Cassette,codice_macchinetta,tot_mac,monete2,monete1,monete050,monete020,monete010)
+
+
+                            print(Fore.GREEN+f"Il resto è di {cred/100}0€, Arrivederci")
+                            cred = 0
+                            return "stop"
                     if inp == 2:
                         break
                     else:
@@ -108,14 +143,7 @@ class Richieste():
             if f == 6:
                 if cred > costo:
                     if cred - costo > 0:
-                        cassetta = lettura_cassetta(codice_macchinetta)   
-                        monete_in_cassa = {
-                                "2.0€": cassetta["quantita_monete_2"],
-                                "1.0€": cassetta["quantita_monete_1"],
-                                "0.5€": cassetta["quantita_monete_050"],
-                                "0.2€": cassetta["quantita_monete_020"],
-                                "0.1€": cassetta["quantita_monete_010"]
-                            }                 
+                        cassetta = lettura_cassetta(codice_macchinetta)                 
                         da_restituire = (cred -costo) / 100
                         res = calcola_resto(da_restituire,monete_in_cassa,codice_macchinetta)
                         
@@ -160,7 +188,6 @@ class Richieste():
                                 monete010 = res["0.1€"]
                                 tot_mac = tot_mac + res["0.1€"]*0.1
 
-                        update_cassette_dare(Cassette,codice_macchinetta,tot_mac,monete2,monete1,monete050,monete020,monete010)
                         print(Fore.GREEN+f"Pacchetto acquistato! \n Il tuo credito residuo è pari a: {cred/100}0€. \n Vuoi procedere ad un altro acquisto? \n  1. Procedi ad un nuovo acquisto \n  2. Esci e ricevi il resto: ")
                         while True:
                             scelta = input(Fore.GREEN+f"Cosa scegli ? \n")
@@ -176,6 +203,7 @@ class Richieste():
                                     print(Fore.RED+"Recarsi in tabaccheria con scontrino per ritirare il resto, attualmente la macchinetta non può erogare il resto.")
                                 else:
                                     print(Fore.WHITE+f"Grazie per averci scelto, il resto e: €{cred/100}0")
+                                    update_cassette_dare(Cassette,codice_macchinetta,tot_mac,monete2,monete1,monete050,monete020,monete010)
                                 return "stop_post_acquisto"
                             else:
                                 print(Fore.RED+"Seleziona una delle due opzioni !")
