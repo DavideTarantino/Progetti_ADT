@@ -1,0 +1,22 @@
+# Python
+esercizio/__pycache__
+esercizio/api/service/__pycache__/
+esercizio/api/model/__pycache__/
+esercizio/api/__pycache__/
+*.py[cod]
+*.egg
+*.egg-info/
+*__pycache__/
+dist/
+build/
+Lib
+Scripts
+
+# Virtual environment
+.venv/
+
+# VSCode
+.vscode/
+
+# Environment variables
+.env
