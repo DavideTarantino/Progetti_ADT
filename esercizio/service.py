@@ -1,5 +1,6 @@
 import requests
 import json
+import logging
 import colorama
 from colorama import Fore
 from api.services.read_prodotti_generale import lettura_prodotti
@@ -12,6 +13,13 @@ from api.models.cassette import Cassette,CassetteMonetePercentuale
 from api.services.update_giacenze import update_giacenze_vendita
 colorama.init(autoreset=True)
 
+
+logging.basicConfig(filename="newfile.log",
+                    format='%(asctime)s %(message)s',
+                    filemode='w')
+
+logger = logging.getLogger()
+logger.setLevel(logging.DEBUG)
 
 class Richieste():
     def __init__(self):
@@ -146,6 +154,7 @@ class Richieste():
                         cassetta = lettura_cassetta(codice_macchinetta)                 
                         da_restituire = (cred -costo) / 100
                         res = calcola_resto(da_restituire,monete_in_cassa,codice_macchinetta)
+                        res = {x.replace("€"," euro"): y for x, y in res.items()}
                         
                         if res == 'stop_money':
                             while True:
@@ -202,7 +211,8 @@ class Richieste():
                                 if res == 'stop_money':
                                     print(Fore.RED+"Recarsi in tabaccheria con scontrino per ritirare il resto, attualmente la macchinetta non può erogare il resto.")
                                 else:
-                                    print(Fore.WHITE+f"Grazie per averci scelto, il resto e: €{cred/100}0")
+                                    print(Fore.WHITE+f"Grazie per averci scelto, il resto e: €{cred/100}0, in monete: {res}")
+                                    logger.debug(f"resto erogato: {res}")
                                     update_cassette_dare(Cassette,codice_macchinetta,tot_mac,monete2,monete1,monete050,monete020,monete010)
                                 return "stop_post_acquisto"
                             else:
