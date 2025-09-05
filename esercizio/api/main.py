@@ -14,7 +14,7 @@ from api.services.update_prodotto import modifica_prodotto
 from api.models.prodotti_per_id import Prodotto_per_solo_id
 
 #IMPORT AVVISI
-from api.services.read_avvisi import lettura_avvisi
+from api.services.read_eventi import lettura_eventi
 from datetime import datetime
 
 #IMPORT GIACENZE
@@ -79,11 +79,13 @@ def get_monete_disponibili(id_macchinetta):
         return JSONResponse(status_code=200, content=return_value.dict())
     
 
-@app.get("/avvisi")
-def get_avvisi(codice_macchinetta: int=None,data: datetime=None,messaggio: str=None):
-    return_value = lettura_avvisi(codice_macchinetta,data,messaggio)
-    if return_value== 'errore':
+@app.get("/eventi")
+def get_eventi(codice_macchinetta: int,data: datetime=None,inout: str=None):
+    return_value = lettura_eventi(codice_macchinetta,data,inout)
+    if return_value== 'vuoto':
         return JSONResponse(status_code=404, content={"error": f"Nessun risultato trovato! Controllare che i dati inseriti siano corretti"})
+    if return_value == "errore":
+        return JSONResponse(status_code=500, content={"error": f"Server non raggiungibile"})
     else:
         return return_value
     
@@ -120,13 +122,16 @@ def put_giacenze(item:Giacenze):
 
 @app.put("/cassetta/carico")
 def put_cassetta_carico(id_macchinetta: int,quantita_moneta_2: int=0,quantita_moneta_1: int=0,quantita_moneta_050: int=0,quantita_moneta_020: int=0,quantita_moneta_010: int=0):
+    return_value = update_cassette_agg_monete(id_macchinetta,quantita_moneta_2,quantita_moneta_1,quantita_moneta_050,quantita_moneta_020,quantita_moneta_010)
+    print(return_value)
     if quantita_moneta_2 < 0 or quantita_moneta_1 < 0 or  quantita_moneta_050 < 0 or quantita_moneta_020 < 0 or quantita_moneta_020 < 0:
         return {"error": f"Numeri negativi come input non accettati"}
-    return_value = update_cassette_agg_monete(id_macchinetta,quantita_moneta_2,quantita_moneta_1,quantita_moneta_050,quantita_moneta_020,quantita_moneta_010)
     if return_value == "UPDATE 1":
         return JSONResponse(status_code=200, content={"message": f"Monete aggiunte correttamente"})
     if return_value == "errore negativo":
         return JSONResponse(status_code=400, content={"error": f"Castrese noi non accettiamo numeri negativi, per favore smettiamola"})
+    if return_value is None:
+        return 
     else:
         return JSONResponse(status_code=404, content={"error": f"Macchinetta di riferimento non trovata"})
     

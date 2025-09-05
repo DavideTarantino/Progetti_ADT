@@ -51,6 +51,7 @@ def update_cassette_agg_monete(id_macchinetta,quantita_moneta_2,quantita_moneta_
                 quantita_monete_010 = quantita_monete_010 + {quantita_moneta_010}
             where id_macchinetta = {id_macchinetta}; 
             """
+    print(head)
     try:
         messaggio = c.query_executor2(head)
         return messaggio

@@ -3,7 +3,10 @@ from typing import Optional, Literal
 from datetime import datetime
 
 
-class Avvisi(BaseModel):
-    codice_macchinetta: Optional[int] = None
+class Eventi(BaseModel):
+    prodotto_id: Optional[int] = None
+    in_out: Optional[str] = None
+    ita: Optional[str] = None 
+    eng: Optional[str] = None
+    quantita: Optional[int] = None
     ts: Optional[datetime] = None
-    messaggio: Optional[str] = None

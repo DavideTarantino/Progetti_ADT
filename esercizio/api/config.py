@@ -2,7 +2,7 @@ host =  'localhost'
 port = 5432
 username = 'postgres'
 password = 'admin'
-database = 'magazzino'
+database = 'magazzino_test'
 
 """ host =  'localhost'
 port = 5432
