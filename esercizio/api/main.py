@@ -33,6 +33,10 @@ from api.models.cassette import Cassette_monete_update
 from api.services.update_cassette import update_cassette_agg_monete,update_cassette_rm_monete
 from api.services.macchinetta import lettura_macchinette_per_indirizzo
 
+#IMPORT CONFIG
+from api.models.tabella_di_config import tabella_config
+from api.services.update_tabella_config import update_tabella_config
+
 app = FastAPI()
 
 @app.get("/prodotti")
@@ -148,7 +152,15 @@ def put_cassetta_carico(id_macchinetta: int,quantita_moneta_2: int=0,quantita_mo
     else:
         return JSONResponse(status_code=404, content={"error": f"Macchinetta di riferimento non trovata"})
     
-    
+@app.put("/config")
+def put_tabella_config(cassa_in_esaurimento: int = None, prodotto_in_esaurimento: int = None):
+    return_value = update_tabella_config(cassa_in_esaurimento, prodotto_in_esaurimento)
+    if return_value == "UPDATE 1":
+        return JSONResponse(status_code=200, content={"message": f"Dati modificati correttamente"})
+    else:
+        return JSONResponse(status_code=404, content={"error": f"Dati inseriti non validi, riprova con dati validi"})
+
+
 @app.delete("/giacenza/{id}")
 def del_prodotto(prodotto_id,macchinetta_id: int=None):
     return_value = delete_prodotto(prodotto_id,macchinetta_id)
