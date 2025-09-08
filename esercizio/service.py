@@ -11,6 +11,7 @@ from api.services.test_calcola_resto import calcola_resto
 from api.services.update_cassette import update_cassette_dare,update_cassette_ricevuto
 from api.models.cassette import Cassette,CassetteMonetePercentuale
 from api.services.update_giacenze import update_giacenze_vendita
+from api.services.insert_scontrino_eventi import inserimento_scontino
 colorama.init(autoreset=True)
 
 
@@ -154,8 +155,6 @@ class Richieste():
                         cassetta = lettura_cassetta(codice_macchinetta)                 
                         da_restituire = (cred -costo) / 100
                         res = calcola_resto(da_restituire,monete_in_cassa,codice_macchinetta)
-                        res = {x.replace("€"," euro"): y for x, y in res.items()}
-                        
                         if res == 'stop_money':
                             while True:
                                 dat = [1,2]
@@ -209,10 +208,12 @@ class Richieste():
                                 return cred
                             if scelta == 2:
                                 if res == 'stop_money':
+                                    inserimento_scontino(codice_macchinetta)
                                     print(Fore.RED+"Recarsi in tabaccheria con scontrino per ritirare il resto, attualmente la macchinetta non può erogare il resto.")
                                 else:
                                     print(Fore.WHITE+f"Grazie per averci scelto, il resto e: €{cred/100}0, in monete: {res}")
                                     logger.debug(f"resto erogato: {res}")
+                                    res = {x.replace("€"," euro"): y for x, y in res.items()}
                                     update_cassette_dare(Cassette,codice_macchinetta,tot_mac,monete2,monete1,monete050,monete020,monete010)
                                 return "stop_post_acquisto"
                             else:

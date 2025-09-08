@@ -1,8 +1,8 @@
 # Python
-esercizio/__pycache__
-esercizio/api/service/__pycache__/
-esercizio/api/model/__pycache__/
-esercizio/api/__pycache__/
+esercizio\__pycache__
+esercizio\api\__pycache__
+esercizio\api\services\__pycache__
+esercizio\api\models\__pycache__
 *.py[cod]
 *.egg
 *.egg-info/
@@ -16,7 +16,7 @@ Scripts
 .venv/
 
 # VSCode
-.vscode/
+esercizio\.vscode
 
 # Environment variables
 .env
