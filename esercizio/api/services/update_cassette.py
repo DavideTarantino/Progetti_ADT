@@ -51,12 +51,11 @@ def update_cassette_agg_monete(id_macchinetta,quantita_moneta_2,quantita_moneta_
                 quantita_monete_010 = quantita_monete_010 + {quantita_moneta_010}
             where id_macchinetta = {id_macchinetta}; 
             """
-    print(head)
     try:
         messaggio = c.query_executor2(head)
-        return messaggio
+        return str(messaggio)
     except Exception as e:
-        print(e)
+        return "errore_troppo"
         
         
 def update_cassette_rm_monete(id_macchinetta,quantita_moneta_2,quantita_moneta_1,quantita_moneta_050,quantita_moneta_020,quantita_moneta_010):
@@ -72,6 +71,6 @@ def update_cassette_rm_monete(id_macchinetta,quantita_moneta_2,quantita_moneta_1
             """
     try:
         messaggio = c.query_executor2(head)
-        return messaggio
+        return str(messaggio)
     except Exception as e:
-        return e
+        return "errore_troppo"

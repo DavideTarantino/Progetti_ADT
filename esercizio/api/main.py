@@ -134,8 +134,8 @@ def put_cassetta_carico(id_macchinetta: int,quantita_moneta_2: int=0,quantita_mo
         return JSONResponse(status_code=200, content={"message": f"Monete aggiunte correttamente"})
     if return_value == "errore negativo":
         return JSONResponse(status_code=400, content={"error": f"Castrese noi non accettiamo numeri negativi, per favore smettiamola"})
-    if return_value is None:
-        return 
+    if return_value == "errore_troppo":
+        return JSONResponse(status_code=400, content={"error": "Impossibile eseguire l'operazione"})
     else:
         return JSONResponse(status_code=404, content={"error": f"Macchinetta di riferimento non trovata"})
     
@@ -149,7 +149,10 @@ def put_cassetta_carico(id_macchinetta: int,quantita_moneta_2: int=0,quantita_mo
         return JSONResponse(status_code=200, content={"message": f"Monete prelevate correttamente"})
     if return_value == "errore negativo":
         return JSONResponse(status_code=400, content={"error": f"Castrese noi non accettiamo numeri negativi, per favore smettiamola"})
+    if return_value == "errore_troppo":
+        return JSONResponse(status_code=400, content={"error": f"Impossibile eseguire l'operazione"})
     else:
+        print(return_value)
         return JSONResponse(status_code=404, content={"error": f"Macchinetta di riferimento non trovata"})
     
 @app.put("/config")
