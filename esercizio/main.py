@@ -26,19 +26,26 @@ cod_macchinetta = []
 #SCELTA DELLA MACCHINETTA
 while True:
     cfi = input("Inserire il codice fiscale: ")
+    logger.info("Richiesto codice fiscale")
+
 
     if codicefiscale.is_valid(cfi) is True:
         print("codice fiscale valido, verifica in corso")
+        logger.info("Codice fiscale valido, verifica età in corso")
+
     else:
         print("codice fiscale inserito non valido")
+        logger.info("Codice fiscale inserito non valido")
         continue
     cf = codicefiscale.decode(cfi)
     td= datetime.now()-cf['birthdate']
         
     if td.days > 6574.5:
         print("Età verificata con successo, se abilitato alla vendita")
+        logger.info("Utente maggiorenne")
     else:
         print("sei minorenne non puoi utilizzare la macchinette")
+        logger.info("utente minorenne, processo bloccato")
         continue
     logger.info("Script avviato con successo")
     ir = []
