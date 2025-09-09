@@ -1,14 +1,14 @@
-""" host =  'localhost'
-port = 5432
-username = 'postgres'
-password = 'admin'
-database = 'magazzino_test' """
-
 host =  'localhost'
 port = 5432
 username = 'postgres'
+password = 'admin'
+database = 'magazzino_test'
+
+""" host =  'localhost'
+port = 5432
+username = 'postgres'
 password = 'Rosa15'
-database = 'magazzino'
+database = 'magazzino' """
 
 """ host = "localhost"
 port = 5432

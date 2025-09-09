@@ -1,4 +1,5 @@
 #IMPORT
+from datetime import datetime,timedelta
 import logging
 from service import Richieste
 import uvicorn
@@ -6,6 +7,8 @@ import colorama
 from colorama import Fore
 import random
 from api.services.read_cassette import lettura_cassetta_somma
+from codicefiscale import codicefiscale
+
 
 logging.basicConfig(filename="newfile.log",
                     encoding='utf-8',
@@ -22,6 +25,21 @@ cod_macchinetta = []
 
 #SCELTA DELLA MACCHINETTA
 while True:
+    cfi = input("Inserire il codice fiscale: ")
+
+    if codicefiscale.is_valid(cfi) is True:
+        print("codice fiscale valido, verifica in corso")
+    else:
+        print("codice fiscale inserito non valido")
+        continue
+    cf = codicefiscale.decode(cfi)
+    td= datetime.now()-cf['birthdate']
+        
+    if td.days > 6574.5:
+        print("Età verificata con successo, se abilitato alla vendita")
+    else:
+        print("sei minorenne non puoi utilizzare la macchinette")
+        continue
     logger.info("Script avviato con successo")
     ir = []
     d = r.get_macchinette()[1]
