@@ -35,76 +35,36 @@ API_KEY = GOOGLE_API_KEY
 
 #SCELTA DELLA MACCHINETTA
 while True:
-    cap = cv2.VideoCapture(0)
-    print("Posiziona il documento davanti alla webcam, hai 5 secondi di tempo")
-    time.sleep(5)
-    foto = cap.read()[1]
-    cap.release()
-    img64 = base64.b64encode(cv2.imencode(".jpg", foto)[1]).decode()
-    logger.info("Richiesto codice fiscale")
-    url = f"https://vision.googleapis.com/v1/images:annotate?key={API_KEY}"
-    req = {"requests":[{"image":{"content":img64},"features":[{"type":"DOCUMENT_TEXT_DETECTION"}]}]}
-    resp = requests.post(url, json=req).json()
-    logger.info("Invio richiesta a google")
-    testo = resp["responses"][0].get("fullTextAnnotation", {}).get("text", "")
-    logger.info("Estrazione testo risposta google")
-    m = re.search(r"[A-Z0-9]{16}", testo, re.I)
-    logger.info("Estrazione codice fiscale con regex")
-    if m is not None:
-        cfi = m.group().upper()
-    else:
-        print('Presentare il codice fiscale grazie')
-        continue
-
-    if codicefiscale.is_valid(cfi) is True:
-        print("codice fiscale valido, verifica in corso")
-        logger.info("Codice fiscale valido, verifica età in corso")
-
-    else:
-        print("codice fiscale inserito non valido")
-        logger.info("Codice fiscale inserito non valido")
-        continue
-    cf = codicefiscale.decode(cfi)
-    td= datetime.now()-cf['birthdate']
-        
-    if td.days > 6574.5:
-        print("Età verificata con successo, se abilitato alla vendita")
-        logger.info("Utente maggiorenne")
-    else:
-        print("sei minorenne non puoi utilizzare la macchinette")
-        logger.info("utente minorenne, processo bloccato")
-        continue
-    logger.info("Script avviato con successo")
     ir = []
     d = r.get_macchinette()[1]
-    scelt = input("Vuoi scegliere una macchinetta specifica oppure scegliere una a caso?\n1) Scegli\n2) Casuale\nInserisic la tua preferenza: ")
-    try:
-        scelt = int(scelt)
-    except:
-        logger.error(f"Valore inserito non valido, ( {scelt} )")
-        print("inserire un valore valido")
-        continue
     while True:  
+        scelt = input("Vuoi scegliere una macchinetta specifica oppure scegliere una a caso?\n1) Scegli\n2) Casuale\nInserisic la tua preferenza: ")
+        try:
+            scelt = int(scelt)
+        except:
+            logger.error(f"Valore inserito non valido, ( {scelt} )")
+            print(Fore.RED+"inserire un valore valido")
+            continue
         if scelt == 1:
             print(Fore.WHITE+r.get_macchinette()[0])
             codice_macchinetta = input("Inserisci l'id della macchinetta che vuoi utilizzare: ")
             if codice_macchinetta is None:
                 logger.error(f"L'utente non ha inserito valori")
-                print('inserisci un valore')
+                print(Fore.RED+'inserisci un valore')
                 continue
             try:
                 codice_macchinetta = int(codice_macchinetta)
             except:
                 logger.error(f"Valore inserito non valido nella fase di 'inserisci l'id della macchinetta che vuoi utilizzare', ( {codice_macchinetta} )")
-                print('inserisci un valore valido')
+                print(Fore.RED+'inserisci un valore valido')
                 continue
             if codice_macchinetta not in d:
                 logger.error(f"L'utente ha scelto un id macchinetta non esistente")
-                print('inserisci una scelta valida')
+                print(Fore.RED+'inserisci una scelta valida')
                 continue
             if codice_macchinetta < 0:
                 logger.error(f"L'utente ha inserito numeri negativi ({codice_macchinetta})")
-                print('non accettiamo numeri negativi')
+                print(Fore.RED+'non accettiamo numeri negativi')
                 continue
             else:
                 logger.info(f"Macchinetta scelta con successo dal utente, {codice_macchinetta}")
@@ -115,9 +75,8 @@ while True:
             break
         if scelt not in d:
             logger.error(f"Scelta effettuata non presente tra le opzione disponibili, ({scelt})")
-            print("inserisci una scelta presente nella lista")
+            print(Fore.RED+"inserisci una scelta presente nella lista")
             continue
-
     while 99 not in ir:
         while True:
 
@@ -140,6 +99,50 @@ while True:
                     cod_macchinetta.append(codice_macchinetta)
                     logger.info(f"Prodotti recuperati con successo")
                     break
+
+            while True:
+                cap = cv2.VideoCapture(0)
+                print("Posiziona il documento davanti alla webcam, hai 5 secondi di tempo")
+                time.sleep(5)
+                foto = cap.read()[1]
+                cap.release()
+                img64 = base64.b64encode(cv2.imencode(".jpg", foto)[1]).decode()
+                logger.info("Richiesto codice fiscale")
+                url = f"https://vision.googleapis.com/v1/images:annotate?key={API_KEY}"
+                req = {"requests":[{"image":{"content":img64},"features":[{"type":"DOCUMENT_TEXT_DETECTION"}]}]}
+                resp = requests.post(url, json=req).json()
+                logger.info("Invio richiesta a google")
+                testo = resp["responses"][0].get("fullTextAnnotation", {}).get("text", "")
+                logger.info("Estrazione testo risposta google")
+                m = re.search(r"[A-Z0-9]{16}", testo, re.I)
+                logger.info("Estrazione codice fiscale con regex")
+                if m is not None:
+                    cfi = m.group().upper()
+                else:
+                    print('Presentare il codice fiscale grazie')
+                    continue
+
+                if codicefiscale.is_valid(cfi) is True:
+                    print("codice fiscale valido, verifica in corso")
+                    logger.info("Codice fiscale valido, verifica età in corso")
+
+                else:
+                    print("codice fiscale inserito non valido")
+                    logger.info("Codice fiscale inserito non valido")
+                    continue
+                cf = codicefiscale.decode(cfi)
+                td= datetime.now()-cf['birthdate']
+                    
+                if td.days > 6574.5:
+                    print(Fore.GREEN+"Età verificata con successo, se abilitato all'acqisto")
+                    logger.info("Utente maggiorenne")
+                    logger.info("Script avviato con successo")
+                    break
+                else:
+                    print(Fore.RED+"sei minorenne non puoi utilizzare la macchinette")
+                    logger.info("utente minorenne, processo bloccato")
+                    continue
+
 
 
             #VERIFICA DELLA DISPONIBILITA
@@ -164,6 +167,10 @@ while True:
                     cred = 0
                     break
                 risultato = r.get_disponibilita(id_richiesto,cod_macchinetta[0])
+                if risultato == 0:
+                    print(Fore.RED+"Siamo spiacenti ma il prodotto che stai cercando di selezionare non è disponibile, per favore scegliere un altro prodotto.")
+                    logger.error(f"L'utente ha provato a scegliere un prodotto esaurito")
+                    continue
                 if risultato == "Nessuna scelta effettuata":
                     print(Fore.RED+risultato)
                     logger.error(f"Valore non valido inserito: ({id_richiesto})")

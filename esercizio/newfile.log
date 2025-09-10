@@ -1,9 +1,0 @@
-2025-09-10 12:26:23,379 Richiesto codice fiscale
-2025-09-10 12:26:23,382 Starting new HTTPS connection (1): vision.googleapis.com:443
-2025-09-10 12:26:24,526 https://vision.googleapis.com:443 "POST /v1/images:annotate?key=AIzaSyBA_cFAWSKqpR9KpUj0yhHKOUvFwKgzq1k HTTP/1.1" 200 None
-2025-09-10 12:26:24,591 Invio richiesta a google
-2025-09-10 12:26:24,592 Estrazione testo risposta google
-2025-09-10 12:26:24,592 Estrazione codice fiscale con regex
-2025-09-10 12:26:24,596 Codice fiscale valido, verifica età in corso
-2025-09-10 12:26:24,599 Utente maggiorenne
-2025-09-10 12:26:24,599 Script avviato con successo

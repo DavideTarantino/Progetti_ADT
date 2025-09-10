@@ -6,6 +6,7 @@ esercizio\api\models\__pycache__
 *.py[cod]
 *.egg
 *.egg-info/
+*.log
 *__pycache__/
 dist/
 build/

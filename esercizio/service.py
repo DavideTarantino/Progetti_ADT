@@ -144,6 +144,10 @@ class Richieste():
                             print(Fore.GREEN+f"Il resto è di {cred/100}0€, Arrivederci")
                             cred = 0
                             return "stop"
+                        else:
+                            print("Grazie e arrivederci")
+                            cred = 0
+                            return "stop"
                     if inp == 2:
                         break
                     else:
