@@ -8,6 +8,13 @@ from colorama import Fore
 import random
 from api.services.read_cassette import lettura_cassetta_somma
 from codicefiscale import codicefiscale
+from api.config import GOOGLE_API_KEY
+import cv2
+import requests
+import base64
+import re
+import time
+
 
 
 logging.basicConfig(filename="newfile.log",
@@ -23,11 +30,31 @@ a = random.choice(r.get_macchinette()[1])
 cred = 0
 cod_macchinetta = []
 
+
+API_KEY = GOOGLE_API_KEY
+
 #SCELTA DELLA MACCHINETTA
 while True:
-    cfi = input("Inserire il codice fiscale: ")
+    cap = cv2.VideoCapture(0)
+    print("Posiziona il documento davanti alla webcam, hai 5 secondi di tempo")
+    time.sleep(5)
+    foto = cap.read()[1]
+    cap.release()
+    img64 = base64.b64encode(cv2.imencode(".jpg", foto)[1]).decode()
     logger.info("Richiesto codice fiscale")
-
+    url = f"https://vision.googleapis.com/v1/images:annotate?key={API_KEY}"
+    req = {"requests":[{"image":{"content":img64},"features":[{"type":"DOCUMENT_TEXT_DETECTION"}]}]}
+    resp = requests.post(url, json=req).json()
+    logger.info("Invio richiesta a google")
+    testo = resp["responses"][0].get("fullTextAnnotation", {}).get("text", "")
+    logger.info("Estrazione testo risposta google")
+    m = re.search(r"[A-Z0-9]{16}", testo, re.I)
+    logger.info("Estrazione codice fiscale con regex")
+    if m is not None:
+        cfi = m.group().upper()
+    else:
+        print('Presentare il codice fiscale grazie')
+        continue
 
     if codicefiscale.is_valid(cfi) is True:
         print("codice fiscale valido, verifica in corso")
