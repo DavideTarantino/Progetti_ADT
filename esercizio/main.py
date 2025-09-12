@@ -1,12 +1,9 @@
-#IMPORT
+#IMPORT GENERICI
 from datetime import datetime,timedelta
-import logging
 from service import Richieste
-import uvicorn
-import colorama
-from colorama import Fore
 import random
-from api.services.read_cassette import lettura_cassetta_somma
+
+#IMPORT LETTURA CF
 from codicefiscale import codicefiscale
 from api.config import GOOGLE_API_KEY
 import cv2
@@ -15,21 +12,23 @@ import base64
 import re
 import time
 
-
-
-logging.basicConfig(filename="newfile.log",
-                    encoding='utf-8',
-                    format='%(asctime)s %(message)s',
-                    filemode='w')
-
-logger = logging.getLogger()
-logger.setLevel(logging.DEBUG)
+#COLORAMA SETUP
+import colorama
+from colorama import Fore
 colorama.init(autoreset=True)
+
+
+#LOGGER SETUP
+import logger_configuration
+logger = logger_configuration.init_logger()
+
+logger.error("boh")
+
 r = Richieste()
 a = random.choice(r.get_macchinette()[1])
 cred = 0
 cod_macchinetta = []
-
+maggiorenne = 0
 
 API_KEY = GOOGLE_API_KEY
 
@@ -101,6 +100,8 @@ while True:
                     break
 
             while True:
+                if maggiorenne == 1:
+                    break
                 cap = cv2.VideoCapture(0)
                 print("Posiziona il documento davanti alla webcam, hai 5 secondi di tempo")
                 time.sleep(5)
@@ -137,6 +138,7 @@ while True:
                     print(Fore.GREEN+"Età verificata con successo, se abilitato all'acqisto")
                     logger.info("Utente maggiorenne")
                     logger.info("Script avviato con successo")
+                    maggiorenne = 1
                     break
                 else:
                     print(Fore.RED+"sei minorenne non puoi utilizzare la macchinette")
@@ -233,6 +235,7 @@ while True:
 
             if int(id_richiesto) == 99:
                 ir.append(99)
+                maggiorenne = 0
                 break
             
             #FASE DI ACQUISTO
@@ -249,11 +252,13 @@ while True:
                 r.update_giacenza(cod_macchinetta[0],id_ric[0],pez[0])
                 cred = 0 
                 logger.info(f"Acquisto effettuato, processo interrotto.")
+                maggiorenne = 0
                 break
             
             #PROCESSO INTERROTTO
             if return_value == 'stop':
                 cred = 0
+                maggiorenne = 0
                 logger.info(f"processo interrotto")
                 break
 

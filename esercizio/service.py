@@ -14,13 +14,9 @@ from api.services.update_giacenze import update_giacenze_vendita
 from api.services.insert_scontrino_eventi import inserimento_scontino
 colorama.init(autoreset=True)
 
-
-logging.basicConfig(filename="newfile.log",
-                    format='%(asctime)s %(message)s',
-                    filemode='w')
-
-logger = logging.getLogger()
-logger.setLevel(logging.DEBUG)
+#LOGGER SETUP
+import logger_configuration
+logger = logger_configuration.init_logger()
 
 class Richieste():
     def __init__(self):
