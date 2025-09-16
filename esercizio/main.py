@@ -77,6 +77,7 @@ while True:
 
             #PRINT DELLA LISTA PRODOTTI
             while True:
+                print(maggiorenne)
                 print(Fore.GREEN+f"Sei nella macchinetta N.{codice_macchinetta}")
                 logger.info(f"L'utente e entrato nella macchinetta {codice_macchinetta}")
                 risultato = (r.get_prodotti(codice_macchinetta)[0])
@@ -105,11 +106,9 @@ while True:
                 m=p.search(s)
                 if m:
                     cfi = m.group(0)  
-                    cap.release()      
                 else:
                     print('Presentare il codice fiscale grazie')
                     continue
-
                 if codicefiscale.is_valid(cfi) is True:
                     print("codice fiscale valido, verifica in corso")
                     logger.info("Codice fiscale valido, verifica età in corso")
@@ -240,12 +239,14 @@ while True:
                 cred = 0 
                 logger.info(f"Acquisto effettuato, processo interrotto.")
                 maggiorenne = 0
+                t=0
                 break
             
             #PROCESSO INTERROTTO
             if return_value == 'stop':
                 cred = 0
                 maggiorenne = 0
+                t=0
                 logger.info(f"processo interrotto")
                 break
 
