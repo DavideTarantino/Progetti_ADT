@@ -22,8 +22,6 @@ colorama.init(autoreset=True)
 import logger_configuration
 logger = logger_configuration.init_logger()
 
-logger.error("boh")
-
 r = Richieste()
 a = random.choice(r.get_macchinette()[1])
 cred = 0
