@@ -1,6 +1,6 @@
 #IMPORT GENERICI
 from datetime import datetime,timedelta
-from service import Richieste
+from service import Richieste,logger
 import random
 
 #IMPORT LETTURA CF
@@ -15,16 +15,10 @@ ra=RapidOCR()
 p=re.compile(r'(?<![A-Z0-9])[A-Z]{6}\d{2}[A-Z]\d{2}[A-Z]\d{3}[A-Z](?![A-Z0-9])')
 t=0
 
-
 #COLORAMA SETUP
 import colorama
 from colorama import Fore
 colorama.init(autoreset=True)
-
-
-#LOGGER SETUP
-import logger_configuration
-logger = logger_configuration.init_logger()
 
 r = Richieste()
 a = random.choice(r.get_macchinette()[1])
