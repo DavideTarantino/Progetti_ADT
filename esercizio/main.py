@@ -5,12 +5,16 @@ import random
 
 #IMPORT LETTURA CF
 from codicefiscale import codicefiscale
-from api.config import GOOGLE_API_KEY
 import cv2
-import requests
-import base64
 import re
 import time
+from rapidocr_onnxruntime import RapidOCR
+
+cap=cv2.VideoCapture(0)
+ra=RapidOCR()
+p=re.compile(r'(?<![A-Z0-9])[A-Z]{6}\d{2}[A-Z]\d{2}[A-Z]\d{3}[A-Z](?![A-Z0-9])')
+t=0
+
 
 #COLORAMA SETUP
 import colorama
@@ -28,7 +32,6 @@ cred = 0
 cod_macchinetta = []
 maggiorenne = 0
 
-API_KEY = GOOGLE_API_KEY
 
 #SCELTA DELLA MACCHINETTA
 while True:
@@ -100,23 +103,15 @@ while True:
             while True:
                 if maggiorenne == 1:
                     break
-                cap = cv2.VideoCapture(0)
-                print("Posiziona il documento davanti alla webcam, hai 5 secondi di tempo")
-                time.sleep(5)
-                foto = cap.read()[1]
-                cap.release()
-                img64 = base64.b64encode(cv2.imencode(".jpg", foto)[1]).decode()
-                logger.info("Richiesto codice fiscale")
-                url = f"https://vision.googleapis.com/v1/images:annotate?key={API_KEY}"
-                req = {"requests":[{"image":{"content":img64},"features":[{"type":"DOCUMENT_TEXT_DETECTION"}]}]}
-                resp = requests.post(url, json=req).json()
-                logger.info("Invio richiesta a google")
-                testo = resp["responses"][0].get("fullTextAnnotation", {}).get("text", "")
-                logger.info("Estrazione testo risposta google")
-                m = re.search(r"[A-Z0-9]{16}", testo, re.I)
-                logger.info("Estrazione codice fiscale con regex")
-                if m is not None:
-                    cfi = m.group().upper()
+                rf=cap.read()
+                if (not rf[0]) or time.time()-t<2: continue
+                t=time.time()
+                out=ra(rf[1])
+                s=str(out[0]).upper()
+                m=p.search(s)
+                if m:
+                    cfi = m.group(0)  
+                    cap.release()      
                 else:
                     print('Presentare il codice fiscale grazie')
                     continue
