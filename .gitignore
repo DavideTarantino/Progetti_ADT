@@ -3,6 +3,7 @@ esercizio\__pycache__
 esercizio\api\__pycache__
 esercizio\api\services\__pycache__
 esercizio\api\models\__pycache__
+esercizio\api\config.py
 *.py[cod]
 *.egg
 *.egg-info/
