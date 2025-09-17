@@ -10,7 +10,7 @@ from models.utenti import Utenti
 app = FastAPI()
  
 @app.post("/utenti")
-def post_referente(item: Utenti):
+def post_utente(item: Utenti):
     return_value = inserimento_utente(item)
     if return_value is None:
         return JSONResponse(status_code=500, content={"error": "il server non è raggiungibile"})
