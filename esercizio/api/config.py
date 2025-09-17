@@ -1,8 +1,8 @@
 host = ""
 port = 5432
 username = "postgres"
-password = ""
-database = ""
+password = "PostgreSQL"
+database = "gestionale_prenotazione_sale"
  
 API_HOST = 'localhost'
 API_PORT = 8888
