@@ -1,7 +1,7 @@
-host = ""
+host = "localhost"
 port = 5432
 username = "postgres"
-password = "PostgreSQL"
+password = "Rosa15"
 database = "gestionale_prenotazione_sale"
  
 API_HOST = 'localhost'

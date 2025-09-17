@@ -4,10 +4,24 @@ from fastapi.responses import JSONResponse
 import config
 import uvicorn
 from db_utilities import Connection
-from services.insert_utenti import inserimento_utente
+
+#IMPORT UTENTI
 from models.utenti import Utenti
+from services.insert_utenti import inserimento_utente
+from services.read_utenti import lettura_utenti 
+ 
  
 app = FastAPI()
+
+@app.get("/utenti/{cf}")
+def get_utenti(cf: str):
+    return_value = lettura_utenti(cf)
+    if return_value == 'non esiste':
+        return JSONResponse(status_code=404, content={"error": f"risorsa con cf {cf} non trovata"})
+    elif return_value == 'errore':
+        return JSONResponse(status_code=500, content={'error':'Errore'})
+    else:
+        return return_value
  
 @app.post("/utenti")
 def post_utente(item: Utenti):
