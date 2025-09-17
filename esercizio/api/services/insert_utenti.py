@@ -12,5 +12,3 @@ def inserimento_utente(item: Utenti):
     '''
     id_creato = c.insert_executor(sql, dat)
     return id_creato
-
-
