@@ -11,5 +11,5 @@ class Audit(BaseModel):
     codice_prenotazione: Optional[str] = None
     id_utente: Optional[int] = None
     created_at: Optional[datetime] = None
-    
-    
+
+
