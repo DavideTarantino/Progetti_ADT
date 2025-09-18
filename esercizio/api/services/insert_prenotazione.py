@@ -13,11 +13,3 @@ def inserimento_prenotazione(item: Prenotazioni,sala,giorno):
         SELECT s.nome
         FROM sale s
         WHERE cod_sala = '{item.cf}'''
-
-        
-
-      
-
-
-
-  
