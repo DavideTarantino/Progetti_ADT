@@ -21,7 +21,7 @@ def inserimento_utente(item: Utenti):
         if res[0][0] is True:
             return "utente_presente"
         if res[0][0] is False:
-            sql = f'''update utenti set attivo = True where cf = '{item.cf}' '''
+            sql = f'''update utenti set attivo = True, deleted_at = Null where cf = '{item.cf}' '''
             try:
                 c.query_executor(sql)
                 return "utente_riattivato"

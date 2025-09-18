@@ -9,6 +9,7 @@ from db_utilities import Connection
 from models.utenti import Utenti
 from services.insert_utenti import inserimento_utente
 from services.read_utenti import lettura_utenti 
+from services.delete_utenti import cancellazione_utente
 
 #IMPORT SALE
 from models.sale import Sale
@@ -16,15 +17,18 @@ from services.read_sale import lettura_sale
 from models.sale import SaleUpdate
 from services.read_sale import lettura_sale
 from services.update_sale import modifica_sala
+from services.delete_sala import cancellazione_sala
  
 #IMPORT PRENOTAZIONI
 from services.read_prenotazioni import lettura_prenotazioni
 from models.prenotazioni import Prenotazioni
 from services.update_prenotazioni import modifica_prenotazione
+from services.delete_prenotazione import cancellazione_prenotazione
 
 #IMPORT EMAIL
 from models.email import Email
 from services.read_email import lettura_email
+from services.delete_email import cancellazione_email
 
 app = FastAPI()
 
@@ -105,6 +109,47 @@ def put_sale(item:Prenotazioni,cod_prenotazione):
         return JSONResponse(status_code=200, content={"message": f"dati modificati correttamente, risorsa con id: {return_value}"})
     else:
         return JSONResponse(status_code=500, content={"error": "il server non è raggiungibile"})
+
+@app.delete("/sala/{cod_sala}")
+def del_sala(cod_sala):
+    return_value = cancellazione_sala(cod_sala)
+    if return_value == 'DELETE 0':
+        return JSONResponse(status_code=404, content={"message": f"Errore! la sala o sale che stai cercando di eliminare non esiste/esistono!"})
+    if return_value is not None and return_value != 'DELETE 0':
+        return JSONResponse(status_code=200, content={"message": f"Sala/e eliminata/e correttamente!"})
+    else:
+        return JSONResponse(status_code=500, content={"error": "Il server non è raggiungibile"})
+ 
+@app.delete("/prenotazione/{cod_prenotazione}")
+def del_prenotazione(cod_prenotazione):
+    return_value = cancellazione_prenotazione(cod_prenotazione)
+    if return_value == 'DELETE 0':
+        return JSONResponse(status_code=404, content={"message": f"Errore! la prenotazione o prenotazioni che stai cercando di eliminare non esiste/esistono!"})
+    if return_value is not None and return_value != 'DELETE 0':
+        return JSONResponse(status_code=200, content={"message": f"Prenotazione/i eliminata/e correttamente!"})
+    else:
+        return JSONResponse(status_code=500, content={"error": "Il server non è raggiungibile"})
+ 
+@app.delete("/email/{id_email}")
+def del_email(id_email):
+    return_value = cancellazione_email(id_email)
+    if return_value == 'DELETE 0':
+        return JSONResponse(status_code=404, content={"message": f"Errore! la o le email che stai cercando di eliminare non esiste/esistono!"})
+    if return_value is not None and return_value != 'DELETE 0':
+        return JSONResponse(status_code=200, content={"message": f"email eliminata/e correttamente!"})
+    else:
+        return JSONResponse(status_code=500, content={"error": "Il server non è raggiungibile"})
+   
+@app.delete("/utente/{cf}")
+def del_utente(cf):
+    return_value = cancellazione_utente(cf)
+    print(return_value)
+    if return_value == 'UPDATE 0':
+        return JSONResponse(status_code=404, content={"message": f"Errore! la utenza/e che stai cercando di eliminare non esiste/esistono!"})
+    if return_value is not None and return_value != 'UPDATE 0':
+        return JSONResponse(status_code=200, content={"message": f"Utenza/e eliminata/e correttamente!"})
+    else:
+        return JSONResponse(status_code=500, content={"error": "Il server non è raggiungibile"})
  
 
 if __name__ == '__main__':
