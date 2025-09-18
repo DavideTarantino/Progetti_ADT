@@ -12,10 +12,11 @@ from services.read_utenti import lettura_utenti
 
 #IMPORT SALE
 from models.sale import Sale
-from services.read_sale import lettura_sale
  
  
 app = FastAPI()
+
+#API UTENTE
 
 @app.get("/utenti/{cf}")
 def get_utenti(cf: str):
@@ -38,20 +39,6 @@ def post_utente(item: Utenti):
         return JSONResponse(status_code=200, content={"message": f"L'utente è stato riattivato"})
     else:
         return JSONResponse(status_code=200, content={"message": f"dati inseriti correttamente, risorsa con id: {return_value}"})
-
-
-
-@app.get("/sale/{cod_sala}")
-def get_sale(cod_sala):
-    return_value = lettura_sale(cod_sala)
-    if return_value == 'non esiste':
-        return JSONResponse(status_code=404, content={"error": f"risorsa con cod_sala {cod_sala} non trovata"})
-    elif return_value == 'errore':
-        return JSONResponse(status_code=500, content={'error':'Errore'})
-    else:
-        return return_value
- 
- 
  
 
 if __name__ == '__main__':
