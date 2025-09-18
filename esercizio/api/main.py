@@ -12,8 +12,15 @@ from services.read_utenti import lettura_utenti
 
 #IMPORT SALE
 from models.sale import Sale
+from services.read_sale import lettura_sale
  
- 
+#IMPORT PRENOTAZIONI
+from services.read_prenotazioni import lettura_prenotazioni
+
+#IMPORT EMAIL
+from models.email import Email
+from services.read_email import lettura_email
+
 app = FastAPI()
 
 #API UTENTE
@@ -23,6 +30,36 @@ def get_utenti(cf: str):
     return_value = lettura_utenti(cf)
     if return_value == 'non esiste':
         return JSONResponse(status_code=404, content={"error": f"risorsa con cf {cf} non trovata"})
+    elif return_value == 'errore':
+        return JSONResponse(status_code=500, content={'error':'Errore'})
+    else:
+        return return_value
+    
+@app.get("/sale/{cod_sala}")
+def get_sale(cod_sala):
+    return_value = lettura_sale(cod_sala)
+    if return_value == 'non esiste':
+        return JSONResponse(status_code=404, content={"error": f"risorsa con cod_sala {cod_sala} non trovata"})
+    elif return_value == 'errore':
+        return JSONResponse(status_code=500, content={'error':'Errore'})
+    else:
+        return return_value
+
+@app.get("/prenotazioni/{codice_prenotazioni}")
+def get_prenotazioni(codice_prenotazioni):
+    return_value = lettura_prenotazioni(codice_prenotazioni)
+    if return_value == 'non esiste':
+        return JSONResponse(status_code=404, content={"error": f"risorsa con cod_sala {codice_prenotazioni} non trovata"})
+    elif return_value == 'errore':
+        return JSONResponse(status_code=500, content={'error':'Errore'})
+    else:
+        return return_value
+    
+@app.get("/email/{email}")
+def get_email(email):
+    return_value = lettura_email(email)
+    if return_value == 'non esiste':
+        return JSONResponse(status_code=404, content={"error": f"risorsa con cf {email} non trovata"})
     elif return_value == 'errore':
         return JSONResponse(status_code=500, content={'error':'Errore'})
     else:
