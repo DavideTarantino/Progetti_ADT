@@ -11,7 +11,7 @@ def lettura_email(email):
     try:
         results = c.fetch_query(query)
         if results is None:
-            return "errore"
+            return "non esiste"
         valori_dict = {
                 "id_email": results[0][0],
                 "codice_template": results[0][1],

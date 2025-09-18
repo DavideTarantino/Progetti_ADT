@@ -6,12 +6,12 @@ import config
 def lettura_sale(codice_sala):
     c = Connection(config.host, config.port, config.database, config.username, config.password)
     query = f'''
-    Select * from sale where cod_sala = '{codice_sala}'
+    select * from sale where cod_sala = '{codice_sala}'
     '''
     try:
         results = c.fetch_query(query)
         if results is None:
-            return "errore"
+            return "non esiste"
         valori_dict = {
                 "cod_sala": results[0][0],
                 "nome": results[0][1],
