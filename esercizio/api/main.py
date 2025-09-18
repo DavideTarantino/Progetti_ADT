@@ -30,8 +30,12 @@ def get_utenti(cf: str):
 @app.post("/utenti")
 def post_utente(item: Utenti):
     return_value = inserimento_utente(item)
-    if return_value is None:
-        return JSONResponse(status_code=500, content={"error": "il server non è raggiungibile"})
+    if return_value is None or return_value == "errore":
+        return JSONResponse(status_code=500, content={"error": "Il server non è raggiungibile"})
+    if return_value == "utente_presente":
+        return JSONResponse(status_code=409, content={"error": f"L'utente che stai cercando di inserire è gia presente"})
+    if return_value == "utente_riattivato":
+        return JSONResponse(status_code=200, content={"message": f"L'utente è stato riattivato"})
     else:
         return JSONResponse(status_code=200, content={"message": f"dati inseriti correttamente, risorsa con id: {return_value}"})
 
