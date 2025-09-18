@@ -19,6 +19,8 @@ from services.update_sale import modifica_sala
  
 #IMPORT PRENOTAZIONI
 from services.read_prenotazioni import lettura_prenotazioni
+from models.prenotazioni import Prenotazioni
+from services.update_prenotazioni import modifica_prenotazione
 
 #IMPORT EMAIL
 from models.email import Email
@@ -84,6 +86,19 @@ def post_utente(item: Utenti):
 @app.put("/sale/{cod_sale}")
 def put_sale(item:SaleUpdate,cod_sale):
     return_value = modifica_sala(item,cod_sale)
+    if return_value is None:
+        return JSONResponse(status_code=204, content={"message": "nessuna modifica effettuata"})
+    if return_value is not None:
+        return JSONResponse(status_code=200, content={"message": f"dati modificati correttamente, risorsa con id: {return_value}"})
+    else:
+        return JSONResponse(status_code=500, content={"error": "il server non è raggiungibile"})
+    
+    
+    
+    
+@app.put("/prenotazionio/{cod_prenotazione}")
+def put_sale(item:Prenotazioni,cod_prenotazione):
+    return_value = modifica_prenotazione(item,cod_prenotazione)
     if return_value is None:
         return JSONResponse(status_code=204, content={"message": "nessuna modifica effettuata"})
     if return_value is not None:
