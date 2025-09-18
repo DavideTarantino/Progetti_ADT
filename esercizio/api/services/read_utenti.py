@@ -1,6 +1,5 @@
 from models.utenti import Utenti
 from db_utilities import Connection
-from datetime import datetime
 import config
 
 
