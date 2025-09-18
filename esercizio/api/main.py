@@ -13,6 +13,9 @@ from services.read_utenti import lettura_utenti
 #IMPORT SALE
 from models.sale import Sale
 from services.read_sale import lettura_sale
+from models.sale import SaleUpdate
+from services.read_sale import lettura_sale
+from services.update_sale import modifica_sala
  
 #IMPORT PRENOTAZIONI
 from services.read_prenotazioni import lettura_prenotazioni
@@ -76,6 +79,17 @@ def post_utente(item: Utenti):
         return JSONResponse(status_code=200, content={"message": f"L'utente è stato riattivato"})
     else:
         return JSONResponse(status_code=200, content={"message": f"dati inseriti correttamente, risorsa con id: {return_value}"})
+ 
+
+@app.put("/sale/{cod_sale}")
+def put_sale(item:SaleUpdate,cod_sale):
+    return_value = modifica_sala(item,cod_sale)
+    if return_value is None:
+        return JSONResponse(status_code=204, content={"message": "nessuna modifica effettuata"})
+    if return_value is not None:
+        return JSONResponse(status_code=200, content={"message": f"dati modificati correttamente, risorsa con id: {return_value}"})
+    else:
+        return JSONResponse(status_code=500, content={"error": "il server non è raggiungibile"})
  
 
 if __name__ == '__main__':

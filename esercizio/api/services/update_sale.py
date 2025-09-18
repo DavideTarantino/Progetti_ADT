@@ -1,11 +1,11 @@
-from models.sale import Sale
+from models.sale import SaleUpdate
 from services.read_sale import lettura_sale
 from db_utilities import Connection
 import config
 
 
 
-def modifica_sala(item: Sale,cod_sala):
+def modifica_sala(item: SaleUpdate,cod_sala):
     c = Connection(config.host, config.port, config.database, config.username, config.password)
     r = lettura_sale(cod_sala)
     head = f'update sale set'
