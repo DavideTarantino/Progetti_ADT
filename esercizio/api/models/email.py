@@ -11,7 +11,7 @@ class Email(BaseModel):
     
     
 class EmailU(BaseModel):
-    codice_template: Optional[Literal["REMINDER_INIZIO', 'REMINDER_FINE', 'SOLLECITO_CHECKOUT"]] = None
+    codice_template: Optional[Literal["REMINDER_INIZIO", "REMINDER_FINE", "SOLLECITO_CHECKOUT"]] = None
     descrizione: Optional[str] = None
     messaggio: Optional[str] = None
     

@@ -18,6 +18,7 @@ from models.sale import SaleUpdate
 from services.read_sale import lettura_sale
 from services.update_sale import modifica_sala
 from services.delete_sala import cancellazione_sala
+from services.insert_sala import inserimento_sala
  
 #IMPORT PRENOTAZIONI
 from services.read_prenotazioni import lettura_prenotazioni
@@ -30,6 +31,7 @@ from models.email import Email,EmailU
 from services.read_email import lettura_email
 from services.delete_email import cancellazione_email
 from services.update_email import modifica_email
+from services.insert_email import inserimento_email
 
 
 app = FastAPI()
@@ -87,7 +89,22 @@ def post_utente(item: Utenti):
         return JSONResponse(status_code=200, content={"message": f"L'utente è stato riattivato"})
     else:
         return JSONResponse(status_code=200, content={"message": f"dati inseriti correttamente, risorsa con id: {return_value}"})
- 
+    
+@app.post("/sala")
+def post_sala(item:Sale):
+    return_value = inserimento_sala(item)
+    if return_value is None or return_value == "errore":
+        return JSONResponse(status_code=500, content={"error": "Il server non è raggiungibile"})
+    else:
+        return JSONResponse(status_code=200, content={"message": "Sala inserita con successo!"})
+
+@app.post("/email")
+def post_email(item: EmailU):
+    return_value = inserimento_email(item)
+    if return_value is None or return_value == "errore" or return_value== 'errore query':
+        return JSONResponse(status_code=500, content={"error": "Il server non è raggiungibile"})
+    else:
+        return JSONResponse(status_code=200, content={"message": "email aggiunta con successo"})
 
 @app.put("/sale/{cod_sale}")
 def put_sale(item:SaleUpdate,cod_sale):
@@ -109,8 +126,6 @@ def put_sale(item:EmailU,id_email):
         return JSONResponse(status_code=200, content={"message": f"dati modificati correttamente, risorsa con id: {return_value}"})
     else:
         return JSONResponse(status_code=500, content={"error": "il server non è raggiungibile"})
-    
-    
     
     
 @app.put("/prenotazioni/{cod_prenotazione}")
@@ -156,11 +171,12 @@ def del_email(id_email):
 @app.delete("/utente/{cf}")
 def del_utente(cf):
     return_value = cancellazione_utente(cf)
-    print(return_value)
     if return_value == 'UPDATE 0':
         return JSONResponse(status_code=404, content={"message": f"Errore! la utenza/e che stai cercando di eliminare non esiste/esistono!"})
-    if return_value is not None and return_value != 'UPDATE 0':
+    if return_value is not None and return_value != 'UPDATE 0'and return_value != 'Gia Eliminato':
         return JSONResponse(status_code=200, content={"message": f"Utenza/e eliminata/e correttamente!"})
+    if return_value is not None and return_value == 'Gia Eliminato':
+        return JSONResponse(status_code=208, content={"message": f"Utenza/e già eliminata/e!"})
     else:
         return JSONResponse(status_code=500, content={"error": "Il server non è raggiungibile"})
     
