@@ -3,11 +3,11 @@ from typing import Optional, Literal
 from datetime import datetime
 
 class Sale(BaseModel):
-    cod_sala: Optional[int] = None
+    cod_sala: Optional[str] = None
     nome: Optional[str] = None
     capienza: Optional[int] = None
     manutenzione: Optional[bool] = None
-    disponibilita_giorni: Optional[Literal["LUN-VEN', 'WEEKEND', 'ALLWAYS"]] = None
+    disponibilita_giorni: Optional[Literal['LUN-VEN', 'WEEKEND', 'ALLWAYS']] = None
     disponibilita_orari: Optional[Literal['08:00 - 09:00', '08:00 - 10:00', '08:00 - 11:00', '08:00 - 12:00',
 							'08:00 - 13:00', '08:00 - 14:00', '08:00 - 15:00', '08:00 - 16:00',
 							'09:00 - 10:00', '09:00 - 11:00', '09:00 - 12:00', '09:00 - 13:00',
