@@ -1,11 +1,11 @@
-from models.prenotazioni import Prenotazioni
+from models.prenotazioni import PrenotazioniU
 from services.read_prenotazioni import lettura_prenotazioni
 from db_utilities import Connection
 import config
 
 
 
-def modifica_prenotazione(item: Prenotazioni,cod_prenotazione):
+def modifica_prenotazione(item: PrenotazioniU,cod_prenotazione):
     c = Connection(config.host, config.port, config.database, config.username, config.password)
     r = lettura_prenotazioni(cod_prenotazione)
     head = f'update prenotazioni set'

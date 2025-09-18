@@ -21,14 +21,16 @@ from services.delete_sala import cancellazione_sala
  
 #IMPORT PRENOTAZIONI
 from services.read_prenotazioni import lettura_prenotazioni
-from models.prenotazioni import Prenotazioni
+from models.prenotazioni import Prenotazioni,PrenotazioniU
 from services.update_prenotazioni import modifica_prenotazione
 from services.delete_prenotazione import cancellazione_prenotazione
 
 #IMPORT EMAIL
-from models.email import Email
+from models.email import Email,EmailU
 from services.read_email import lettura_email
 from services.delete_email import cancellazione_email
+from services.update_email import modifica_email
+
 
 app = FastAPI()
 
@@ -98,10 +100,21 @@ def put_sale(item:SaleUpdate,cod_sale):
         return JSONResponse(status_code=500, content={"error": "il server non è raggiungibile"})
     
     
+@app.put("/email/{id_email}")
+def put_sale(item:EmailU,id_email):
+    return_value = modifica_email(item,id_email)
+    if return_value is None:
+        return JSONResponse(status_code=204, content={"message": "nessuna modifica effettuata"})
+    if return_value is not None:
+        return JSONResponse(status_code=200, content={"message": f"dati modificati correttamente, risorsa con id: {return_value}"})
+    else:
+        return JSONResponse(status_code=500, content={"error": "il server non è raggiungibile"})
     
     
-@app.put("/prenotazionio/{cod_prenotazione}")
-def put_sale(item:Prenotazioni,cod_prenotazione):
+    
+    
+@app.put("/prenotazioni/{cod_prenotazione}")
+def put_prenotazione(item:PrenotazioniU,cod_prenotazione):
     return_value = modifica_prenotazione(item,cod_prenotazione)
     if return_value is None:
         return JSONResponse(status_code=204, content={"message": "nessuna modifica effettuata"})
@@ -150,6 +163,9 @@ def del_utente(cf):
         return JSONResponse(status_code=200, content={"message": f"Utenza/e eliminata/e correttamente!"})
     else:
         return JSONResponse(status_code=500, content={"error": "Il server non è raggiungibile"})
+    
+    
+    
  
 
 if __name__ == '__main__':
