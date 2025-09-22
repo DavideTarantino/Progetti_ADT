@@ -7,10 +7,10 @@ from db_utilities import Connection
 from datetime import datetime
 
 #IMPORT UTENTI
-from models.utenti import Utenti
-from services.insert_utenti import inserimento_utente
+from models.utenti import Utenti, Utenti_insert
+from services.insert_utenti_host import inserimento_utente
 from services.read_utenti import lettura_utenti 
-from services.delete_utenti import cancellazione_utente
+from services.delete_utenti_host import cancellazione_utente
 
 #IMPORT SALE
 from models.sale import Sale
@@ -95,7 +95,7 @@ def get_email(email):
         return return_value
  
 @app.post("/utenti")
-def post_utente(item: Utenti):
+def post_utente(item: Utenti_insert):
     return_value = inserimento_utente(item)
     if return_value is None or return_value == "errore":
         return JSONResponse(status_code=500, content={"error": "Il server non è raggiungibile"})

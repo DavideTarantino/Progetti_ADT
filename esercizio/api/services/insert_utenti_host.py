@@ -1,7 +1,7 @@
 from models.utenti import Utenti
 from db_utilities import Connection
+from datetime import datetime
 import config
-import psycopg2
 
 def inserimento_utente(item: Utenti):
     c = Connection(config.host, config.port, config.database, config.username, config.password)
@@ -14,16 +14,20 @@ def inserimento_utente(item: Utenti):
         RETURNING id
         '''
         id_creato = c.insert_executor(sql, dat)
+        sql2 = f"""insert into audit (operazione, who_created, id_utente) values
+                ('UTENTE_REGISTRATO', 'SISTEMA', {id_creato})"""
+        c.query_executor(sql2)
         return id_creato
     else:
-        sql = f'''select attivo from utenti where cf = '{item.cf}' '''
-        res = c.fetch_query(sql)
-        if res[0][0] is True:
+        if res[0][5] is True:
             return "utente_presente"
-        if res[0][0] is False:
-            sql = f'''update utenti set attivo = True, deleted_at = Null where cf = '{item.cf}' '''
+        if res[0][5] is False:
+            sql = f'''update utenti set attivo = True, updated_at = {datetime.now()}, deleted_at = Null where cf = '{item.cf}' '''
             try:
                 c.query_executor(sql)
+                sql2 = f"""insert into audit (operazione, who_created, id_utente) values
+                ('UTENTE_MODIFICATO', 'SISTEMA', {res[0][0]})"""
+                c.query_executor(sql2)
                 return "utente_riattivato"
             except:
                 return "errore"

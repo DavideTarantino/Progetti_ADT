@@ -13,3 +13,10 @@ class Utenti(BaseModel):
     created_at: Optional[datetime] = None
     updated_at: Optional[datetime] = None
     deleted_at: Optional[datetime] = None
+
+class Utenti_insert(BaseModel):
+    nome: Optional[str] = None
+    cognome: Optional[str] = None
+    cf: Optional[str] = None 
+    email: Optional[str] = None
+    attivo: Optional[bool] = None

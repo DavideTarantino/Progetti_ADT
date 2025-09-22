@@ -16,6 +16,9 @@ def cancellazione_utente(cf):
             return esec
         else:
             esec = c.query_executor2(sql)
+            sql2 = f"""insert into audit (operazione, who_created, id_utente) values
+            ('UTENTE_RIMOSSO', 'UTENTE', {lettura_utenti(cf).id})"""
+            c.query_executor(sql2)
             return esec
     except Exception as e:
         print(e)
