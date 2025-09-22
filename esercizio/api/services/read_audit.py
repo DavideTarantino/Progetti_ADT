@@ -3,24 +3,36 @@ from db_utilities import Connection
 import config
 
 
-def lettura_audit(id_audit):
+def lettura_audit(operazione,created_at):
     c = Connection(config.host, config.port, config.database, config.username, config.password)
+    
+    if operazione is not None:
+        q1 = f"""where operazione = '{operazione}'"""
+    else:
+        q1 = ' '
+    if created_at is not None:
+        q2 = f""" where created_at = '{created_at}'"""
+    else:
+        q2 = ' '
     query = f'''
-    Select * from sale where cod_sala = '{id_audit}'
+    Select * from audit {q1} {q2}
     '''
     try:
         results = c.fetch_query(query)
-        if results is None:
+        if results == []:
             return "non esiste"
-        valori_dict = {
-                "id_audit": results[0][0],
-                "operazione": results[0][1],
-                "who_created": results[0][2],
-                "codice_prenotazione": results[0][3],
-                "id_utente" : results[0][4],
-                "created_at": results[0][5]
-            }
-        return Audit(**valori_dict)
+        listone = []
+        for x in results:            
+            valori_dict = {
+                    "id_audit": x[0],
+                    "operazione": x[1],
+                    "who_created": x[2],
+                    "cod_prenotazione": x[3],
+                    "id_utente" : x[4],
+                    "created_at": x[5]
+                }
+            listone.append(Audit(**valori_dict))
+        return listone
     except Exception as e:
         print(e)
         return "errore"

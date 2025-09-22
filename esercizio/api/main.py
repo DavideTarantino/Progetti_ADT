@@ -4,6 +4,7 @@ from fastapi.responses import JSONResponse
 import config
 import uvicorn
 from db_utilities import Connection
+from datetime import datetime
 
 #IMPORT UTENTI
 from models.utenti import Utenti
@@ -32,6 +33,10 @@ from services.read_email import lettura_email
 from services.delete_email import cancellazione_email
 from services.update_email import modifica_email
 from services.insert_email import inserimento_email
+
+#IMPORT AUDIT
+from models.audit import Audit
+from services.read_audit import lettura_audit
 
 
 app = FastAPI()
@@ -67,6 +72,17 @@ def get_prenotazioni(codice_prenotazioni):
         return JSONResponse(status_code=500, content={'error':'Errore'})
     else:
         return return_value
+    
+@app.get("/audit")
+def get_eventi(operazione: str = None,created_at: datetime=None):
+    return_value = lettura_audit(operazione,created_at)
+    if return_value== 'non esiste':
+        return JSONResponse(status_code=404, content={"error": f"Nessun risultato trovato! Controllare che i dati inseriti siano corretti"})
+    if return_value == "errore":
+        return JSONResponse(status_code=500, content={"error": f"Server non raggiungibile"})
+    else:
+        return return_value
+
     
 @app.get("/email/{email}")
 def get_email(email):
