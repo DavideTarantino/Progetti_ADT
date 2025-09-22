@@ -74,9 +74,9 @@ def get_prenotazioni(codice_prenotazioni):
         return return_value
     
 @app.get("/audit")
-def get_eventi(operazione: str = None,created_at: datetime=None):
+def get_eventi(operazione: str = None, created_at: datetime=None):
     return_value = lettura_audit(operazione,created_at)
-    if return_value== 'non esiste':
+    if return_value == 'non esiste':
         return JSONResponse(status_code=404, content={"error": f"Nessun risultato trovato! Controllare che i dati inseriti siano corretti"})
     if return_value == "errore":
         return JSONResponse(status_code=500, content={"error": f"Server non raggiungibile"})

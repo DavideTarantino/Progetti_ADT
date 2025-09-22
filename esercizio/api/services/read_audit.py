@@ -7,7 +7,7 @@ def lettura_audit(operazione,created_at):
     c = Connection(config.host, config.port, config.database, config.username, config.password)
     
     if operazione is not None:
-        q1 = f"""where operazione = '{operazione}'"""
+        q1 = f"""where LOWER(operazione::text) like LOWER('%{operazione}%')"""
     else:
         q1 = ' '
     if created_at is not None:
@@ -29,7 +29,7 @@ def lettura_audit(operazione,created_at):
                     "who_created": x[2],
                     "cod_prenotazione": x[3],
                     "id_utente" : x[4],
-                    "created_at": x[5]
+                    "created_at": x[5].strftime("%Y-%m-%d %H:%M:%S")
                 }
             listone.append(Audit(**valori_dict))
         return listone
