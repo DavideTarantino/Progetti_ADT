@@ -157,19 +157,23 @@ def put_prenotazione(item:PrenotazioniU,cod_prenotazione):
 def del_sala(cod_sala):
     return_value = cancellazione_sala(cod_sala)
     if return_value == 'DELETE 0':
-        return JSONResponse(status_code=404, content={"message": f"Errore! la sala o sale che stai cercando di eliminare non esiste/esistono!"})
+        return JSONResponse(status_code=404, content={"message": f"Errore! la sala che stai cercando di eliminare non esiste!"})
     if return_value is not None and return_value != 'DELETE 0':
-        return JSONResponse(status_code=200, content={"message": f"Sala/e eliminata/e correttamente!"})
+        return JSONResponse(status_code=200, content={"message": f"Sala eliminata correttamente!"})
     else:
         return JSONResponse(status_code=500, content={"error": "Il server non è raggiungibile"})
  
 @app.delete("/prenotazione/{cod_prenotazione}")
 def del_prenotazione(cod_prenotazione):
     return_value = cancellazione_prenotazione(cod_prenotazione)
-    if return_value == 'DELETE 0':
-        return JSONResponse(status_code=404, content={"message": f"Errore! la prenotazione o prenotazioni che stai cercando di eliminare non esiste/esistono!"})
-    if return_value is not None and return_value != 'DELETE 0':
-        return JSONResponse(status_code=200, content={"message": f"Prenotazione/i eliminata/e correttamente!"})
+    if return_value == "prenotazione 404":
+        return JSONResponse(status_code=404, content={"message": f"Errore! la prenotazione che stai cercando di annullare non esiste!"})
+    if return_value == "utente 404":
+        return JSONResponse(status_code=404, content={"message": f"Errore! l'Utente che ha prenotato non esiste!"})
+    if return_value == "Gia eliminata":
+        return JSONResponse(status_code=208, content={"message": f"Prenotazione già annullata!"})
+    if return_value == "prenotazione cancellata":
+        return JSONResponse(status_code=200, content={"message": f"Prenotazione annullata correttamente!"})
     else:
         return JSONResponse(status_code=500, content={"error": "Il server non è raggiungibile"})
  
@@ -177,9 +181,9 @@ def del_prenotazione(cod_prenotazione):
 def del_email(id_email):
     return_value = cancellazione_email(id_email)
     if return_value == 'DELETE 0':
-        return JSONResponse(status_code=404, content={"message": f"Errore! la o le email che stai cercando di eliminare non esiste/esistono!"})
+        return JSONResponse(status_code=404, content={"message": f"Errore! l'email che stai cercando di eliminare non esiste!"})
     if return_value is not None and return_value != 'DELETE 0':
-        return JSONResponse(status_code=200, content={"message": f"email eliminata/e correttamente!"})
+        return JSONResponse(status_code=200, content={"message": f"email eliminata correttamente!"})
     else:
         return JSONResponse(status_code=500, content={"error": "Il server non è raggiungibile"})
    
@@ -187,11 +191,11 @@ def del_email(id_email):
 def del_utente(cf):
     return_value = cancellazione_utente(cf)
     if return_value == 'UPDATE 0':
-        return JSONResponse(status_code=404, content={"message": f"Errore! la utenza/e che stai cercando di eliminare non esiste/esistono!"})
+        return JSONResponse(status_code=404, content={"message": f"Errore! l'utenza che stai cercando di disattivare non esiste!"})
     if return_value is not None and return_value != 'UPDATE 0' and return_value != 'Gia Eliminato':
-        return JSONResponse(status_code=200, content={"message": f"Utenza/e eliminata/e correttamente!"})
+        return JSONResponse(status_code=200, content={"message": f"Utenza disattivata correttamente!"})
     if return_value is not None and return_value == 'Gia Eliminato':
-        return JSONResponse(status_code=208, content={"message": f"Utenza/e già eliminata/e!"})
+        return JSONResponse(status_code=208, content={"message": f"Utenza già disattivata!"})
     else:
         return JSONResponse(status_code=500, content={"error": "Il server non è raggiungibile"})
 

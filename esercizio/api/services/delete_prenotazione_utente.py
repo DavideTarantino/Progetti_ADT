@@ -1,30 +1,32 @@
 from db_utilities import Connection
 import config
+from read_prenotazioni import lettura_prenotazioni
+from read_utenti import lettura_utenti
 
 def cancellazione_prenotazione(cod_prenotazione):
     c = Connection(config.host, config.port, config.database, config.username, config.password)
-    sql = f"delete from prenotazioni where cod_prenotazione = '{cod_prenotazione}'"
-    try:
-        sql2 =f"""select id from utenti where cf = (select cf_utente from prenotazioni where cod_prenotazione = '{cod_prenotazione}')"""
-        id_dele = c.fetch_query(sql2)[0][0]
-        esec = c.query_executor2(sql)
-        sql3 = f"""insert into audit (operazione, who_created, cod_prenotazione, id_utente) values
-        ('PRENOTAZIONE_CANCELLATA', 'UTENTE', '{cod_prenotazione}', {id_dele})"""
-        c.query_executor(sql3)
+    prenotazione = lettura_prenotazioni(cod_prenotazione)
+    if prenotazione == "errore":
+        esec = "prenotazione 404"
         return esec
-    except Exception as e:
-        print(e)
-
-def cancellazione_prenotazione_update(cod_prenotazione):
-    c = Connection(config.host, config.port, config.database, config.username, config.password)
-    sql = f"update prenotazioni set prenotazione_cancellata = '1' where cod_prenotazione = '{cod_prenotazione}'"
-    try:
-        sql2 =f"""select id from utenti where cf = (select cf_utente from prenotazioni where cod_prenotazione = '{cod_prenotazione}')"""
-        id_dele = c.fetch_query(sql2)[0][0]
-        esec = c.query_executor2(sql)
-        sql3 = f"""insert into audit (operazione, who_created, cod_prenotazione, id_utente) values
-        ('PRENOTAZIONE_CANCELLATA', 'UTENTE', '{cod_prenotazione}', {id_dele})"""
-        c.query_executor(sql3)
-        return esec
-    except Exception as e:
-        print(e)
+    else:
+        utente = lettura_utenti(prenotazione.cf_utente)
+        if utente == "non esiste" or utente.attivo is False:
+            esec = "utente 404"
+            return esec
+        else:
+            sql = f"""select * from audit 
+            where operazione = 'PRENOTAZIONE_CANCELLATA' and cod_prenotazione = '{prenotazione.cod_prenotazione}' and id_utente = {utente.id}"""
+            select = c.fetch_query(sql)
+            if select == []:
+                sql = f"""insert into audit (operazione, who_created, cod_prenotazione, id_utente) values
+                    ('PRENOTAZIONE_CANCELLATA', 'UTENTE', '{prenotazione.cod_prenotazione}', {utente.id})"""
+                try:
+                    c.query_executor(sql)
+                    esec = "prenotazione cancellata"
+                    return esec
+                except Exception as e:
+                    print(e)
+            else:
+                esec = "Gia eliminata"
+                return esec
