@@ -5,23 +5,33 @@ import config
 
 def lettura_prenotazioni(codice_prenotazioni):
     c = Connection(config.host, config.port, config.database, config.username, config.password)
+    if codice_prenotazioni is not None:
+        q1 = f"""
+        where cod_prenotazione = '{codice_prenotazioni}'
+        """ 
+    else:
+        q1 = ' '
     query = f'''
-    Select * from prenotazioni where cod_prenotazione = '{codice_prenotazioni}'
+    Select * from prenotazioni {q1}
     '''
     try:
         results = c.fetch_query(query)
-        if results is None:
-            return "errore"
-        valori_dict = {
-                "cod_prenotazione": results[0][0],
-                "cod_sala": results[0][1],
-                "cf_utente": results[0][2],
-                "giorno": results[0][3],
-                "fascia_oraria": results[0][4],
-                "partecipanti_previsti": results[0][5],
-                "created_at": results[0][6]
-            }
-        return Prenotazioni(**valori_dict)
+        if not results:
+            return "non esiste"
+        listone = []
+        for x in results:
+            valori_dict = {
+                    "cod_prenotazione": x[0],
+                    "cod_sala": x[1],
+                    "cf_utente": x[2],
+                    "giorno": x[3],
+                    "ora_inizio" : x[4],
+                    "ora_fine": x[5],
+                    "partecipanti_previsti": x[6],
+                    "created_at": x[7]
+                }
+            listone.append(Prenotazioni(**valori_dict))
+        return listone
     except Exception as e:
         print(e)
         return "errore"
