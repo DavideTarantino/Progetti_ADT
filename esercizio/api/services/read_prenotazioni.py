@@ -17,10 +17,9 @@ def lettura_prenotazioni(codice_prenotazioni):
                 "cod_sala": results[0][1],
                 "cf_utente": results[0][2],
                 "giorno": results[0][3],
-                "ora_inizio" : results[0][4],
-                "ora_fine": results[0][5],
-                "partecipanti_previsti": results[0][6],
-                "created_at": results[0][7]
+                "fascia_oraria": results[0][4],
+                "partecipanti_previsti": results[0][5],
+                "created_at": results[0][6]
             }
         return Prenotazioni(**valori_dict)
     except Exception as e:

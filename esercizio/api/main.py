@@ -21,10 +21,13 @@ from services.delete_sala import cancellazione_sala
 from services.insert_sala import inserimento_sala
  
 #IMPORT PRENOTAZIONI
+from services.checkout import checkout_prenotazione
 from services.read_prenotazioni import lettura_prenotazioni
 from services.update_prenotazioni import modifica_prenotazione
 from models.prenotazioni import Prenotazioni,PrenotazioniU,PrenotazioniInsert
 from services.insert_prenotazione import inserimento_prenotazione
+from services.delete_prenotazione_host import cancellazione_prenotazione
+from services.delete_prenotazione_utente import cancellazione_prenotazione_utente
 
 #IMPORT EMAIL
 from models.email import EmailU
@@ -144,6 +147,20 @@ def post_prenotazione(item: PrenotazioniInsert):
         return JSONResponse(status_code=200, content={"message": "Prenotazione registrata con successo!"})
         
 
+@app.put("/checkout/{cod_prenotazione}")
+def checkout_pren(cod_prenotazione):
+    return_value = checkout_prenotazione(cod_prenotazione)
+    if return_value == "prenotazione 404":
+        return JSONResponse(status_code=404, content={"message": f"Errore! Prenotazione insesistente"})
+    if return_value == "utente 404":
+        return JSONResponse(status_code=404, content={"message": f"Errore! Utente insesistente"})
+    if return_value == "checkout gia effettuato":
+        return JSONResponse(status_code=208, content={"message": f"Checkout già effettuato"})
+    if return_value == "checkout effettuato":
+        return JSONResponse(status_code=200, content={"message": f"Checkout effettuato con successo"})
+    else:
+        return JSONResponse(status_code=500, content={"error": "Il server non è raggiungibile"})
+
 @app.put("/sale/{cod_sale}")
 def put_sale(item:SaleUpdate,cod_sale):
     return_value = modifica_sala(item,cod_sale)
@@ -189,6 +206,20 @@ def del_sala(cod_sala):
 @app.delete("/prenotazione/{cod_prenotazione}")
 def del_prenotazione(cod_prenotazione):
     return_value = cancellazione_prenotazione(cod_prenotazione)
+    if return_value == "prenotazione 404":
+        return JSONResponse(status_code=404, content={"message": f"Errore! la prenotazione che stai cercando di annullare non esiste!"})
+    if return_value == "utente 404":
+        return JSONResponse(status_code=404, content={"message": f"Errore! l'Utente che ha prenotato non esiste!"})
+    if return_value == "Gia eliminata":
+        return JSONResponse(status_code=208, content={"message": f"Prenotazione già annullata!"})
+    if return_value == "prenotazione cancellata":
+        return JSONResponse(status_code=200, content={"message": f"Prenotazione annullata correttamente!"})
+    else:
+        return JSONResponse(status_code=500, content={"error": "Il server non è raggiungibile"})
+    
+@app.delete("/prenotazione/{cod_prenotazione}")
+def del_prenotazione(cod_prenotazione):
+    return_value = cancellazione_prenotazione_utente(cod_prenotazione)
     if return_value == "prenotazione 404":
         return JSONResponse(status_code=404, content={"message": f"Errore! la prenotazione che stai cercando di annullare non esiste!"})
     if return_value == "utente 404":

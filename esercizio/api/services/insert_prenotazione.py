@@ -71,7 +71,6 @@ def inserimento_prenotazione(item: PrenotazioniInsert):
                                         '''
                             try:
                                 ris = c.fetch_query(sql)
-                                print(ris)
                             except Exception as e:
                                 print(e)
                                 return "errore_query"
@@ -82,14 +81,21 @@ def inserimento_prenotazione(item: PrenotazioniInsert):
                                 sql = f'''insert into prenotazioni(cod_sala,cf_utente,giorno,fascia_oraria,partecipanti_previsti)
                                             values
                                                 ( (select cod_sala from sale where lower(nome) = lower('{item.nom_sala}')), '{item.cf_utente}', '{item.giorno}', '{item.fascia_oraria}', {item.partecipanti_previsti})
+                                                RETURNING cod_prenotazione;    
                                         '''
+                                sql2 = f'''insert into audit (operazione,who_created,cod_prenotazione,id_utente)
+                                        values ('PRENOTAZIONE_EFFETTUATA',
+                                                'UTENTE',
+                                                '{c.fetch_query(sql)[0][0]}'
+                                                ,(select id from utenti where lower(cf) = lower('{item.cf_utente}'))
+                                                )'''
                                 try:
-                                    q = c.query_executor2(sql)
-                                    print(q)
+                                    w = c.query_executor2(sql2)
+                                    print(w)
                                     return q
                                 except Exception as e:
                                     print(e)
-                                    return "errore_query"
+                                    return "errore_query"                                
                             else:
                                 return "fascia_oraria_non_disponibile"
                         else:

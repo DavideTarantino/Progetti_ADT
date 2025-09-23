@@ -1,7 +1,7 @@
 from db_utilities import Connection
 import config
-from read_prenotazioni import lettura_prenotazioni
-from read_utenti import lettura_utenti
+from services.read_prenotazioni import lettura_prenotazioni
+from services.read_utenti import lettura_utenti
 
 def cancellazione_prenotazione(cod_prenotazione):
     c = Connection(config.host, config.port, config.database, config.username, config.password)
