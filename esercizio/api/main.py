@@ -10,6 +10,7 @@ from models.utenti import Utenti_insert
 from services.insert_utenti_host import inserimento_utente
 from services.read_utenti import lettura_utenti 
 from services.delete_utenti_host import cancellazione_utente
+from services.update_utenti import aggiornamento_utente
 
 #IMPORT SALE
 from models.sale import Sale
@@ -192,6 +193,18 @@ def put_prenotazione(item:PrenotazioniU,cod_prenotazione):
         return JSONResponse(status_code=200, content={"message": f"dati modificati correttamente, risorsa con id: {return_value}"})
     else:
         return JSONResponse(status_code=500, content={"error": "il server non è raggiungibile"})
+    
+@app.put("/utenti/{cf}")
+def put_utenti(item:Utenti_insert, cf):
+    return_value = aggiornamento_utente(item, cf)
+    if return_value == "utente 404":
+        return JSONResponse(status_code=404, content={"message": "Errore! l'utente che stai cercando di modificare non esiste!"})
+    elif return_value == "nessun update":
+        return JSONResponse(status_code=202, content={"message": "Nessuna modifica apportata"})
+    elif return_value == "utente modificato":
+        return JSONResponse(status_code=200, content={"message": f"utente modificato con cf = {item.cf}"})
+    else:
+        return JSONResponse(status_code=500, content={"error": "Il server non è raggiungibile"})
 
 @app.delete("/sala/{cod_sala}")
 def del_sala(cod_sala):
