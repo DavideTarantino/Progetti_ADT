@@ -1,15 +1,101 @@
-from models.prenotazioni import Prenotazioni
+from models.prenotazioni import PrenotazioniInsert
 from db_utilities import Connection
 import config
 import psycopg2
-from datetime import datetime
+from datetime import datetime,date
+from dateutil import parser
 
-def inserimento_prenotazione(item: Prenotazioni,sala,giorno):
+
+lun_ven = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday']
+weekend = ['saturday', 'sunday']
+allways = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday']
+
+
+
+def inserimento_prenotazione(item: PrenotazioniInsert):
     c = Connection(config.host, config.port, config.database, config.username, config.password)
-    dat = (item.cod_prenotazione, item.cod_sala,item.cf_utente,item.giorno,item.ora_inizio,item.ora_fine,item.partecipanti_previsti,item.created_at)
-    tm = datetime.now()
-
-    sql = f'''
-        SELECT s.nome
-        FROM sale s
-        WHERE cod_sala = '{item.cf}'''
+    if item.cf_utente is None or item.nom_sala is None or item.giorno is None or item.fascia_oraria is None or item.partecipanti_previsti is None:
+        return "campi non inseriti"
+    else:
+        sql = f'''select cf from utenti where lower(cf) = lower('{item.cf_utente}') AND attivo = True'''
+        try:
+            q = c.fetch_query(sql)
+        except Exception as e:
+            print(e)
+            return "errore_query"
+        if q == []:
+            return "errore_presenza"
+        else: 
+            if item.giorno < date.today():
+                return "ins_non_valido"
+            else:
+                day_name = item.giorno.strftime("%A").lower()
+                print(day_name)
+                sql = f'''select disponibilita_giorni,capienza from sale where lower(nome) = lower('{item.nom_sala}') '''
+                try:
+                    q = c.fetch_query(sql)[0][0]
+                    f = c.fetch_query(sql)[0][1]
+                    print(q)
+                except IndexError as e:
+                    return "ins_non_valido"
+                except Exception as e:
+                    return "errore_query"
+                if q == 'LUN-VEN':
+                    q = lun_ven
+                if q == 'WEEKEND':
+                    q = weekend
+                if q == 'ALLWAYS':
+                    q = allways
+                if day_name in q:
+                    print("coincidenza tra date trovata")
+                    sql = f''' select date_part('hour',(split_part(disponibilita_ore::text,'-',2))::time) as fine,date_part('hour',(split_part(disponibilita_ore::text,'-',1))::time) as inizio from sale where lower(nome) = lower('{item.nom_sala}') '''
+                    try:
+                        rif_max = c.fetch_query(sql)[0][0]
+                        rif_min = c.fetch_query(sql)[0][1]
+                    except Exception as e:
+                        print(e)
+                        return "errore_query"
+                    if float(item.fascia_oraria[:2]) < int(rif_max) and float(item.fascia_oraria.split("-")[1][:2]) <= int(rif_max) and float(item.fascia_oraria[:2]) >= int(0+(rif_min)):
+                        if item.partecipanti_previsti <= f:
+                            sql = f'''select p.cod_prenotazione, a.operazione
+                                        from prenotazioni p
+                                        join audit a on a.cod_prenotazione = p.cod_prenotazione
+                                        where p.cod_sala = (select cod_sala from sale where lower(nome) = lower('{item.nom_sala}') limit 1)
+                                        and p.giorno = '{item.giorno}'::date
+                                        and not (
+                                            (split_part(p.fascia_oraria::text,' - ',2))::time <= (split_part('{item.fascia_oraria}',' - ',1))::time
+                                            or (split_part('{item.fascia_oraria}',' - ',2))::time <= (split_part(p.fascia_oraria::text,' - ',1))::time
+                                        )
+                                        order by a.created_at desc
+                                        limit 1
+                                        '''
+                            try:
+                                ris = c.fetch_query(sql)
+                                print(ris)
+                            except Exception as e:
+                                print(e)
+                                return "errore_query"
+                            if ris != []:
+                                q = ris[0][0]
+                                stato = ris[0][1]
+                            if not ris or stato == "PRENOTAZIONE_CANCELLATA" or stato == "CHECKOUT_EFFETTUATO":
+                                sql = f'''insert into prenotazioni(cod_sala,cf_utente,giorno,fascia_oraria,partecipanti_previsti)
+                                            values
+                                                ( (select cod_sala from sale where lower(nome) = lower('{item.nom_sala}')), '{item.cf_utente}', '{item.giorno}', '{item.fascia_oraria}', {item.partecipanti_previsti})
+                                        '''
+                                try:
+                                    q = c.query_executor2(sql)
+                                    print(q)
+                                    return q
+                                except Exception as e:
+                                    print(e)
+                                    return "errore_query"
+                            else:
+                                return "fascia_oraria_non_disponibile"
+                        else:
+                            return "troppi_partecipanti"
+                    else:
+                        return "fuori_orario"
+                else:
+                    print(day_name)
+                    return "fascia_giorni_errata"
