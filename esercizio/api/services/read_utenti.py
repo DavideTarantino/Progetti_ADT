@@ -6,11 +6,11 @@ import config
 def lettura_utenti(cf):
     c = Connection(config.host, config.port, config.database, config.username, config.password)
     query = f'''
-    select * from utenti where cf = '{cf}'
+    select * from utenti where lower(cf) = lower('{cf}')
     '''
     try:
         results = c.fetch_query(query)
-        if results is None:
+        if not results:
             return "non esiste"
         utenti_dict = {
             'id': results[0][0],
@@ -22,10 +22,7 @@ def lettura_utenti(cf):
             'created_at': results[0][6],
             'updated_at': results[0][7],
             'deleted_at': results[0][8]
-            
         }
-
         return Utenti(**utenti_dict)
     except Exception as e:
-        print(e)
         return "errore"

@@ -10,7 +10,7 @@ def lettura_sale(codice_sala):
     '''
     try:
         results = c.fetch_query(query)
-        if results is None:
+        if not results:
             return "non esiste"
         valori_dict = {
                 "cod_sala": results[0][0],
