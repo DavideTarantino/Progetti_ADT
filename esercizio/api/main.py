@@ -65,8 +65,8 @@ def get_sale(cod_sala):
     else:
         return return_value
 
-@app.get("/prenotazioni/{codice_prenotazioni}")
-def get_prenotazioni(codice_prenotazioni):
+@app.get("/prenotazioni")
+def get_prenotazioni(codice_prenotazioni: str = None):
     return_value = lettura_prenotazioni(codice_prenotazioni)
     if return_value == 'non esiste':
         return JSONResponse(status_code=404, content={"error": f"risorsa con cod_sala {codice_prenotazioni} non trovata"})

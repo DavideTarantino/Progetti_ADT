@@ -25,10 +25,9 @@ def lettura_prenotazioni(codice_prenotazioni):
                     "cod_sala": x[1],
                     "cf_utente": x[2],
                     "giorno": x[3],
-                    "ora_inizio" : x[4],
-                    "ora_fine": x[5],
-                    "partecipanti_previsti": x[6],
-                    "created_at": x[7]
+                    "fascia_oraria": x[4],
+                    "partecipanti_previsti": x[5],
+                    "created_at": x[6]
                 }
             listone.append(Prenotazioni(**valori_dict))
         return listone
