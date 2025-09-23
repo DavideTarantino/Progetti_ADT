@@ -3,11 +3,10 @@ from fastapi import FastAPI,Response
 from fastapi.responses import JSONResponse
 import config
 import uvicorn
-from db_utilities import Connection
 from datetime import datetime
 
 #IMPORT UTENTI
-from models.utenti import Utenti, Utenti_insert
+from models.utenti import Utenti_insert
 from services.insert_utenti_host import inserimento_utente
 from services.read_utenti import lettura_utenti 
 from services.delete_utenti_host import cancellazione_utente
@@ -23,12 +22,12 @@ from services.insert_sala import inserimento_sala
  
 #IMPORT PRENOTAZIONI
 from services.read_prenotazioni import lettura_prenotazioni
-from models.prenotazioni import Prenotazioni,PrenotazioniU
+from models.prenotazioni import PrenotazioniU
 from services.update_prenotazioni import modifica_prenotazione
-from services.delete_prenotazione import cancellazione_prenotazione
+from services.delete_prenotazione_host import cancellazione_prenotazione
 
 #IMPORT EMAIL
-from models.email import Email,EmailU
+from models.email import EmailU
 from services.read_email import lettura_email
 from services.delete_email import cancellazione_email
 from services.update_email import modifica_email
@@ -189,20 +188,13 @@ def del_utente(cf):
     return_value = cancellazione_utente(cf)
     if return_value == 'UPDATE 0':
         return JSONResponse(status_code=404, content={"message": f"Errore! la utenza/e che stai cercando di eliminare non esiste/esistono!"})
-    if return_value is not None and return_value != 'UPDATE 0'and return_value != 'Gia Eliminato':
+    if return_value is not None and return_value != 'UPDATE 0' and return_value != 'Gia Eliminato':
         return JSONResponse(status_code=200, content={"message": f"Utenza/e eliminata/e correttamente!"})
     if return_value is not None and return_value == 'Gia Eliminato':
         return JSONResponse(status_code=208, content={"message": f"Utenza/e già eliminata/e!"})
     else:
         return JSONResponse(status_code=500, content={"error": "Il server non è raggiungibile"})
-    
-    
-    
- 
 
 if __name__ == '__main__':
     import uvicorn
     uvicorn.run(app,host=config.API_HOST,port=config.API_PORT)
-
-
-
