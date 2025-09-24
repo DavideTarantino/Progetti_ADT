@@ -2,8 +2,9 @@ from models.prenotazioni import PrenotazioniInsert
 from db_utilities import Connection
 import config
 import psycopg2
-from datetime import datetime,date
+from datetime import datetime, date
 from dateutil import parser
+import json
 
 
 lun_ven = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday']
@@ -11,8 +12,24 @@ weekend = ['saturday', 'sunday']
 allways = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday']
 
 
+local_sql = ''' select s.nome from sale s
+                join prenotazioni p on p.cod_sala = s.cod_sala
+                join audit a on a.cod_prenotazione =  p.cod_prenotazione
+                where (
+                (split_part(s.disponibilita_ore::text,' - ',2))::time >= (split_part('{item.fascia_oraria}',' - ',2))::time
+                and 
+                (split_part(s.disponibilita_ore::text,' - ',1))::time <= (split_part('{item.fascia_oraria}',' - ',1))::time 
+                )
+                and
+                capienza >= {item.partecipanti_previsti}
+                and
+                (disponibilita_giorni = '{fascia_desiderata[0]}' or disponibilita_giorni = 'ALLWAYS')
+                and
+                (select operazione from audit a inner join prenotazioni p on p.cod_prenotazione = a.cod_prenotazione order by id_audit desc limit 1) != 'PRENOTAZIONE_EFFETTUATA' '''
 
 def inserimento_prenotazione(item: PrenotazioniInsert):
+    fascia_desiderata = []
+    cf = item.cf_utente; giorno = item.giorno.strftime("%Y-%m-%d"); f_oraria = item.fascia_oraria; p_previsti = item.partecipanti_previsti
     c = Connection(config.host, config.port, config.database, config.username, config.password)
     if item.cf_utente is None or item.nom_sala is None or item.giorno is None or item.fascia_oraria is None or item.partecipanti_previsti is None:
         return "campi non inseriti"
@@ -46,6 +63,39 @@ def inserimento_prenotazione(item: PrenotazioniInsert):
                     q = weekend
                 if q == 'ALLWAYS':
                     q = allways
+                if day_name != "saturday" and day_name != "sunday":
+                    fascia_desiderata.append("LUN-VEN")
+                    fascia_desiderata.append("ALLWAYS")
+                else:
+                    fascia_desiderata.append("WEEKEND")
+                    fascia_desiderata.append("ALLWAYS")
+                body_risposta = f''' with antonio as (
+                                        select max(id_audit) as antonioculo, s.cod_sala from audit a
+                                        join prenotazioni p on p.cod_prenotazione = a.cod_prenotazione
+                                        join sale s on p.cod_sala = s.cod_sala
+                                        group by s.cod_sala
+                                        )
+
+                                        select s.nome
+                                        from sale s
+                                        left join antonio a on a.cod_sala = s.cod_sala
+                                        left join prenotazioni p on p.cod_sala = s.cod_sala
+                                        left join audit au on au.cod_prenotazione = p.cod_prenotazione
+                                            where (
+                                            (split_part(s.disponibilita_ore::text,' - ',2))::time >= (split_part('{item.fascia_oraria}',' - ',2))::time
+                                            and
+                                            (split_part(s.disponibilita_ore::text,' - ',1))::time <= (split_part('{item.fascia_oraria}',' - ',1))::time 
+                                            )
+                                            and
+                                            capienza >= {item.partecipanti_previsti}
+                                            and
+                                            (disponibilita_giorni = '{fascia_desiderata[0]}' or disponibilita_giorni = 'ALLWAYS')
+                                            and 
+                                            (au.operazione != 'PRENOTAZIONE_EFFETTUATA' or au.operazione is null)
+                                            and 
+                                            (a.antonioculo = au.id_audit or au.id_audit is null)
+                                        limit 1
+                                    '''
                 if day_name in q:
                     print("coincidenza tra date trovata")
                     sql = f''' select date_part('hour',(split_part(disponibilita_ore::text,'-',2))::time) as fine,date_part('hour',(split_part(disponibilita_ore::text,'-',1))::time) as inizio from sale where lower(nome) = lower('{item.nom_sala}') '''
@@ -97,11 +147,83 @@ def inserimento_prenotazione(item: PrenotazioniInsert):
                                     print(e)
                                     return "errore_query"                                
                             else:
-                                return "fascia_oraria_non_disponibile"
+                                
+                                try:
+                                    nome_sala = c.fetch_query(body_risposta)[0][0]
+                                except IndexError as e:
+                                    return "nessun_risultato_trovato"
+                                except Exception as e:
+                                    print("uhmamm1")
+                                    print(e)
+                                    return "errore_query" 
+                                if nome_sala == []:
+                                    return "nessun_risultato_trovato"
+                                else:
+                                    sala_consigliata = {
+                                                        "cf_utente": f'''{item.cf_utente}''',
+                                                        "nom_sala": f"{nome_sala}",
+                                                        "giorno": f"{giorno}",
+                                                        "fascia_oraria": f"{item.fascia_oraria}",
+                                                        "partecipanti_previsti": item.partecipanti_previsti
+                                                        }
+                                    return "sala_occupata",json.dumps(sala_consigliata)
                         else:
-                            return "troppi_partecipanti"
+                            try:
+                                nome_sala = c.fetch_query(body_risposta)[0][0]
+                                print(body_risposta)
+                            except IndexError as e:
+                                return "nessun_risultato_trovato"
+                            except Exception as e:
+                                print("uhmamm2")
+                                print(e)
+                                return "errore_query" 
+                            if nome_sala == []:
+                                return "nessun_risultato_trovato"
+                            else:
+                                sala_consigliata = {
+                                                    "cf_utente": f"{item.cf_utente}",
+                                                    "nom_sala": f"{nome_sala}",
+                                                    "giorno": f"{giorno}",
+                                                    "fascia_oraria": f"{item.fascia_oraria}",
+                                                    "partecipanti_previsti": item.partecipanti_previsti
+                                                    }
+                                return "sala_occupata",json.dumps(sala_consigliata)
                     else:
-                        return "fuori_orario"
+                        try:
+                            nome_sala = c.fetch_query(body_risposta)[0][0]
+                            print(body_risposta)
+                        except IndexError as e:
+                            return "nessun_risultato_trovato"
+                        except Exception:
+                            print("uhmamm3")
+                            return "errore_query" 
+                        if nome_sala == []:
+                            return "nessun_risultato_trovato"
+                        else:
+                            sala_consigliata = {
+                                                "cf_utente": f"{item.cf_utente}",
+                                                "nom_sala": f"{nome_sala}",
+                                                "giorno": f"{giorno}",
+                                                "fascia_oraria": f"{item.fascia_oraria}",
+                                                "partecipanti_previsti": item.partecipanti_previsti
+                                                }
+                            return "sala_occupata",json.dumps(sala_consigliata)
                 else:
-                    print(day_name)
-                    return "fascia_giorni_errata"
+                    try:
+                        nome_sala = c.fetch_query(body_risposta)[0][0]
+                    except IndexError as e:
+                        return "nessun_risultato_trovato"
+                    except Exception:
+                        print("uhmamm4")
+                        return "errore_query" 
+                    if nome_sala == []:
+                        return "nessun_risultato_trovato"
+                    else:
+                        sala_consigliata = {
+                                            "cf_utente": f"{item.cf_utente}",
+                                            "nom_sala": f"{nome_sala}",
+                                            "giorno": f"{giorno}",
+                                            "fascia_oraria": f"{item.fascia_oraria}",
+                                            "partecipanti_previsti": item.partecipanti_previsti
+                                            }
+                        return "sala_occupata",json.dumps(sala_consigliata)

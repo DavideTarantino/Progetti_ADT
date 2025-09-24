@@ -132,18 +132,14 @@ def post_prenotazione(item: PrenotazioniInsert):
         return JSONResponse(status_code=500, content={"error": "Siamo spiacenti ma c'è stato un errore nel server"})
     if return_value == "errore_presenza":
         return JSONResponse(status_code=401, content={"error": "L'untente che sta cercando di eseguire la prenotazione non è esistente o non è attivo"})
-    if return_value == 'fascia_oraria_non_disponibile':
-        return JSONResponse(status_code=409, content={"error": "Fascia oraria non disponibile"})
-    if return_value == "fascia_giorni_errata":
-        return JSONResponse(status_code=422, content={"error": "La sala che stai tentendo di prenotare non è disponibile per i giorni desiderati"})
+    if return_value == "nessun_risultato_trovato":
+        return JSONResponse(status_code=409, content={"error": "Impossibile eseguire la prenotazioine per la sala con i parametri da te inseriti, non e stata trovata nessuna sala con una corrispondenza migliore, per favore prova data/fascia oraria"})
     if return_value == "campi non inseriti":
         return JSONResponse(status_code=422, content={"error": "Attenzione! Uno o piu campi sono stati lasciati vuoti, correggi e riprova!"})
     if return_value == "ins_non_valido":
         return JSONResponse(status_code=400, content={"error": "Uno o più campi inseriti non risultano validi, per favore correggi e riprova"})
-    if return_value == "troppi_partecipanti":
-        return JSONResponse(status_code=400, content={"error": "Il numero di partecipanti che stai cercando di inserire non è valida"})
-    if return_value == "fuori_orario":
-        return JSONResponse(status_code=401, content={"error": "La sala non è prenotabile negli orari inseriti"})
+    if return_value[0] == "sala_occupata":
+        return Response(status_code=401,  content=(f"La sala che stai cercando di prenotare non corrisponde ai parametri da te inseriti ti consigliamo questa sala: {return_value[1]}"))
     else:
         return JSONResponse(status_code=200, content={"message": "Prenotazione registrata con successo!"})
         
