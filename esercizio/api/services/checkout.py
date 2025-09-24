@@ -6,7 +6,7 @@ from services.read_prenotazioni import lettura_prenotazioni
 def checkout_prenotazione(cod_prenotazione):
     c = Connection(config.host, config.port, config.database, config.username, config.password)
     prenotazione = lettura_prenotazioni(cod_prenotazione)
-    if prenotazione == "errore":
+    if prenotazione == "non esiste":
         esec = "prenotazione 404"
         return esec
     else:
