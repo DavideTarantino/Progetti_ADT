@@ -120,14 +120,15 @@ def inserimento_prenotazione(item: PrenotazioniInsert):
                                                 ( (select cod_sala from sale where lower(nome) = lower('{item.nom_sala}')), '{item.cf_utente}', '{item.giorno}', '{item.fascia_oraria}', {item.partecipanti_previsti})
                                                 RETURNING cod_prenotazione;    
                                         '''
+                                cod_p = c.fetch_query(sql)[0][0]
                                 sql2 = f'''insert into audit (operazione,who_created,cod_prenotazione,id_utente)
                                         values ('PRENOTAZIONE_EFFETTUATA',
                                                 'UTENTE',
-                                                '{c.fetch_query(sql)[0][0]}'
+                                                '{cod_p}'
                                                 ,(select id from utenti where lower(cf) = lower('{item.cf_utente}'))
                                                 )'''
                                 try:
-                                    conf_sender(email,item.nom_sala,f_oraria,p_previsti)
+                                    conf_sender(email,item.nom_sala,f_oraria,p_previsti,cod_p)
                                     w = c.query_executor2(sql2)
                                     print(w)
                                     return "prenotato_con_successo"
