@@ -1,6 +1,7 @@
 #IMPORT GENERICI
 from fastapi import FastAPI,Response
 from fastapi.responses import JSONResponse
+import json
 import config
 import uvicorn
 from datetime import datetime
@@ -58,13 +59,15 @@ def get_utenti(cf: str):
     
 @app.get("/sale/{cod_sala}")
 def get_sale(cod_sala):
-    return_value = lettura_sale(cod_sala)
-    if return_value == 'non esiste':
-        return JSONResponse(status_code=404, content={"error": f"risorsa con cod_sala {cod_sala} non trovata"})
-    elif return_value == 'errore':
+    try: 
+        return_value = lettura_sale(cod_sala)
+        if return_value is None:
+            return JSONResponse(status_code=404, content={"error": f"risorsa con cod_sala {cod_sala} non trovata"}) 
+        else:
+           return return_value 
+    except Exception as e:
+        print(e)
         return JSONResponse(status_code=500, content={'error':'Errore'})
-    else:
-        return return_value
 
 @app.get("/prenotazioni")
 def get_prenotazioni(codice_prenotazioni: str = None):
@@ -111,12 +114,13 @@ def post_utente(item: Utenti_insert):
     
 @app.post("/sala")
 def post_sala(item:Sale):
-    return_value = inserimento_sala(item)
-    if return_value is None or return_value == "errore":
-        return JSONResponse(status_code=500, content={"error": "Il server non è raggiungibile"})
-    else:
+    try:
+        inserimento_sala(item)
         return JSONResponse(status_code=200, content={"message": "Sala inserita con successo!"})
-
+    except Exception as e:
+        print(e)
+        return JSONResponse(status_code=500, content={"error": "Il server non è raggiungibile"})
+    
 @app.post("/email")
 def post_email(item: EmailU):
     return_value = inserimento_email(item)

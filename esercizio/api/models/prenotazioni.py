@@ -24,10 +24,8 @@ class PrenotazioniU(BaseModel):
     cod_sala: Optional[str] = None
     cf_utente: Optional[str] = None
     giorno: Optional[datetime] = None
-    ora_inizio: Optional[str] = None
-    ora_fine: Optional[str] = None
+    fascia_oraria : Optional[str] = None
     partecipanti_previsti: Optional[int] = None
-    created_at: Optional[datetime] = None
 
 
 

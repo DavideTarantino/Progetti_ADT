@@ -11,7 +11,8 @@ def inserimento_sala(item: Sale):
     '''
     try:
         sala = c.insert_executor(sql, dat)
+        if sala is None:
+            raise Exception
         return sala
     except Exception as e:
-        print(e)
-        return "errore"
+        raise e

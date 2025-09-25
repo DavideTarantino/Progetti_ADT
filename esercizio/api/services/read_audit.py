@@ -6,16 +6,16 @@ import config
 def lettura_audit(operazione,created_at):
     c = Connection(config.host, config.port, config.database, config.username, config.password)
     
-    if operazione is not None:
+    if operazione is not None and created_at is None:
         q1 = f"""where LOWER(operazione::text) like LOWER('%{operazione}%')"""
+    elif created_at is not None and operazione is None:
+        q1 = f""" where created_at::date = '{created_at}'"""
+    elif created_at is not None and operazione is not None:
+        q1 = f""" where LOWER(operazione::text) like LOWER('%{operazione}%') and created_at::date = '{created_at}'"""
     else:
         q1 = ' '
-    if created_at is not None:
-        q2 = f""" where created_at = '{created_at}'"""
-    else:
-        q2 = ' '
     query = f'''
-    Select * from audit {q1} {q2}
+    Select * from audit {q1}
     '''
     try:
         results = c.fetch_query(query)
