@@ -42,6 +42,8 @@ from services.insert_email import inserimento_email
 from models.audit import Audit
 from services.read_audit import lettura_audit
 
+#IMPORT SMTP
+from services.conf_sender import conf_sender
 
 app = FastAPI()
 
@@ -59,6 +61,7 @@ def get_utenti(cf: str):
     
 @app.get("/sale/{cod_sala}")
 def get_sale(cod_sala):
+<<<<<<< Updated upstream
     try: 
         return_value = lettura_sale(cod_sala)
         if return_value is None:
@@ -67,13 +70,19 @@ def get_sale(cod_sala):
            return return_value 
     except Exception as e:
         print(e)
+=======
+    return_value = lettura_sale(cod_sala)
+    if return_value == 'non esiste':
+        return JSONResponse(status_code=404, content={"error": f"Sala con codice: '{cod_sala}' non trovata"})
+    elif return_value == 'errore':
+>>>>>>> Stashed changes
         return JSONResponse(status_code=500, content={'error':'Errore'})
 
 @app.get("/prenotazioni")
 def get_prenotazioni(codice_prenotazioni: str = None):
     return_value = lettura_prenotazioni(codice_prenotazioni)
     if return_value == 'non esiste':
-        return JSONResponse(status_code=404, content={"error": f"risorsa con cod_sala {codice_prenotazioni} non trovata"})
+        return JSONResponse(status_code=404, content={"error": f"Prenotazione con codice: '{codice_prenotazioni}' non trovata"})
     elif return_value == 'errore':
         return JSONResponse(status_code=500, content={'error':'Errore'})
     else:
@@ -144,7 +153,7 @@ def post_prenotazione(item: PrenotazioniInsert):
         return JSONResponse(status_code=400, content={"error": "Uno o più campi inseriti non risultano validi, per favore correggi e riprova"})
     if return_value[0] == "sala_occupata":
         return Response(status_code=401,  content=(f"La sala che stai cercando di prenotare non corrisponde ai parametri da te inseriti ti consigliamo questa sala: {return_value[1]}"))
-    else:
+    if return_value == "prenotato_con_successo":
         return JSONResponse(status_code=200, content={"message": "Prenotazione registrata con successo!"})
         
 
@@ -202,7 +211,7 @@ def put_utenti(item:Utenti_insert, cf):
     elif return_value == "nessun update":
         return JSONResponse(status_code=202, content={"message": "Nessuna modifica apportata"})
     elif return_value == "utente modificato":
-        return JSONResponse(status_code=200, content={"message": f"utente modificato con cf = {item.cf}"})
+        return JSONResponse(status_code=200, content={"message": f"utente modificato con cf = {cf}"})
     else:
         return JSONResponse(status_code=500, content={"error": "Il server non è raggiungibile"})
 

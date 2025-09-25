@@ -5,27 +5,13 @@ import psycopg2
 from datetime import datetime, date
 from dateutil import parser
 import json
+from services.conf_sender import conf_sender
+
 
 
 lun_ven = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday']
 weekend = ['saturday', 'sunday']
 allways = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday']
-
-
-local_sql = ''' select s.nome from sale s
-                join prenotazioni p on p.cod_sala = s.cod_sala
-                join audit a on a.cod_prenotazione =  p.cod_prenotazione
-                where (
-                (split_part(s.disponibilita_ore::text,' - ',2))::time >= (split_part('{item.fascia_oraria}',' - ',2))::time
-                and 
-                (split_part(s.disponibilita_ore::text,' - ',1))::time <= (split_part('{item.fascia_oraria}',' - ',1))::time 
-                )
-                and
-                capienza >= {item.partecipanti_previsti}
-                and
-                (disponibilita_giorni = '{fascia_desiderata[0]}' or disponibilita_giorni = 'ALLWAYS')
-                and
-                (select operazione from audit a inner join prenotazioni p on p.cod_prenotazione = a.cod_prenotazione order by id_audit desc limit 1) != 'PRENOTAZIONE_EFFETTUATA' '''
 
 def inserimento_prenotazione(item: PrenotazioniInsert):
     fascia_desiderata = []
@@ -34,9 +20,10 @@ def inserimento_prenotazione(item: PrenotazioniInsert):
     if item.cf_utente is None or item.nom_sala is None or item.giorno is None or item.fascia_oraria is None or item.partecipanti_previsti is None:
         return "campi non inseriti"
     else:
-        sql = f'''select cf from utenti where lower(cf) = lower('{item.cf_utente}') AND attivo = True'''
+        sql = f'''select cf,email from utenti where lower(cf) = lower('{item.cf_utente}') AND attivo = True'''
         try:
-            q = c.fetch_query(sql)
+            q = c.fetch_query(sql)[0][0]
+            email =c.fetch_query(sql)[0][1]
         except Exception as e:
             print(e)
             return "errore_query"
@@ -140,9 +127,10 @@ def inserimento_prenotazione(item: PrenotazioniInsert):
                                                 ,(select id from utenti where lower(cf) = lower('{item.cf_utente}'))
                                                 )'''
                                 try:
+                                    conf_sender(email,item.nom_sala,f_oraria,p_previsti)
                                     w = c.query_executor2(sql2)
                                     print(w)
-                                    return q
+                                    return "prenotato_con_successo"
                                 except Exception as e:
                                     print(e)
                                     return "errore_query"                                
