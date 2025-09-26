@@ -1,9 +1,7 @@
 from models.prenotazioni import PrenotazioniInsert
 from db_utilities import Connection
 import config
-import psycopg2
-from datetime import datetime, date
-from dateutil import parser
+from datetime import date
 import json
 from services.conf_sender import conf_sender
 
