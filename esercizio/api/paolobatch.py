@@ -4,7 +4,6 @@ import time
 from datetime import datetime
 from db_utilities import Connection
 
-avvisati = []
 while True:
     now = datetime.now().strftime("%H:%M")
     c = Connection(config.host, config.port, config.database, config.username, config.password)
@@ -21,7 +20,7 @@ while True:
                 join sale s on s.cod_sala = p.cod_sala 
                 JOIN antonio an on an.cod_sala = s.cod_sala
                 join utenti u on u.cf = p.cf_utente
-                where operazione != 'PRENOTAZIONE_CANCELLATA' and operazione != 'CHECKOUT_EFFETTUATO' and p.giorno = now()::date and (an.antonioculo = a.id_audit)
+                where operazione != 'PRENOTAZIONE_CANCELLATA' and p.giorno = now()::date and (an.antonioculo = a.id_audit)
                 group by a.cod_prenotazione,a.operazione'''
     try:
         ultima_op = c.fetch_query(sql2)
@@ -33,7 +32,7 @@ while True:
         break
     for y in ultima_op:
         if y[1] == 'PRENOTAZIONE_EFFETTUATA':
-            sql = f''' select max(a.id_audit),(((split_part(p.fascia_oraria::text,' - ',1))::time)-'00:6') as invio_pre, u.email,a.cod_prenotazione,a.id_utente
+            sql = f''' select max(a.id_audit),(((split_part(p.fascia_oraria::text,' - ',1))::time)-'00:15') as invio_pre, u.email,a.cod_prenotazione,a.id_utente
                         from audit a
                         JOIN prenotazioni p on p.cod_prenotazione = a.cod_prenotazione
                         join utenti u on u.cf = p.cf_utente
@@ -80,7 +79,7 @@ while True:
                     print(e)
                     break
         if y[1] == 'EMAIL_CHECKIN':
-            sql3 = f''' select max(a.id_audit),(((split_part(p.fascia_oraria::text,' - ',2))::time)-'01:05') as invio_pre, u.email,a.cod_prenotazione,a.id_utente
+            sql3 = f''' select max(a.id_audit),(((split_part(p.fascia_oraria::text,' - ',2))::time)-'00:15') as invio_pre, u.email,a.cod_prenotazione,a.id_utente
                 from audit a
                 JOIN prenotazioni p on p.cod_prenotazione = a.cod_prenotazione
                 join utenti u on u.cf = p.cf_utente
@@ -127,7 +126,7 @@ while True:
                     print(e)
                     break
         if y[1] == 'EMAIL_PRE_CHECKOUT':
-            sql4 = f''' select max(a.id_audit),(((split_part(p.fascia_oraria::text,' - ',2))::time)-'01:04') as invio_pre, u.email,a.cod_prenotazione,a.id_utente
+            sql4 = f''' select max(a.id_audit),(((split_part(p.fascia_oraria::text,' - ',2))::time)+'00:10') as invio_pre, u.email,a.cod_prenotazione,a.id_utente
                 from audit a
                 JOIN prenotazioni p on p.cod_prenotazione = a.cod_prenotazione
                 join utenti u on u.cf = p.cf_utente
