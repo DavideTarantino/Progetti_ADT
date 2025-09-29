@@ -7,11 +7,11 @@ def lettura_audit(operazione,created_at):
     c = Connection(config.host, config.port, config.database, config.username, config.password)
     
     if operazione is not None and created_at is None:
-        q1 = f"""where LOWER(operazione::text) like LOWER('%{operazione}%')"""
+        q1 = f"""where LOWER(operazione::text) like replace(replace(LOWER('%{operazione}%'),'-','_'),' ', '_')"""
     elif created_at is not None and operazione is None:
         q1 = f""" where created_at::date = '{created_at}'"""
     elif created_at is not None and operazione is not None:
-        q1 = f""" where LOWER(operazione::text) like LOWER('%{operazione}%') and created_at::date = '{created_at}'"""
+        q1 = f""" where LOWER(operazione::text) like replace(replace(LOWER('%{operazione}%'),'-','_'),' ', '_') and created_at::date = '{created_at}'"""
     else:
         q1 = ' '
     query = f'''

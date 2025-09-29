@@ -14,7 +14,7 @@ def aggiornamento_utente(item: Utenti_insert, cf):
             return "nessun update"
         else:
             head = "update utenti set "
-            where = f"where cf = '{cf}'"
+            where = f"where lower(cf) = lower('{cf}')"
             costruzione = []
             if item.nome is not None and item.nome != get.nome and item.nome != "" and item.nome != "string":
                 costruzione.append(f"nome = '{item.nome}'")
