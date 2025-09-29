@@ -4,9 +4,17 @@ import time
 from datetime import datetime
 from db_utilities import Connection
 
+
+
 while True:
     now = datetime.now().strftime("%H:%M")
     c = Connection(config.host, config.port, config.database, config.username, config.password)
+    def sender_email(destinatario,mes):
+        s = smtplib.SMTP('smtp.gmail.com', 587)
+        s.starttls()
+        s.login(config.sender_id, config.password_smtp)
+        s.sendmail(config.sender_id, destinatario, mes)
+        s.quit()
     sql2 =f''' with antonio as (
                     select max(id_audit) as antonioculo, s.cod_sala from audit a
                     join prenotazioni p on p.cod_prenotazione = a.cod_prenotazione
@@ -51,12 +59,7 @@ while True:
                     else:
                         confr_inv = str(x[1])[:5] 
                     if now == confr_inv:
-                        s = smtplib.SMTP('smtp.gmail.com', 587)
-                        s.starttls()
-                        s.login(config.sender_id, config.password_smtp)
-                        s.sendmail(config.sender_id, x[2], 'Promemoria Check-in: La sua sala conferenze/riunioni è pronta. Il check-in è previsto tra 15 minuti. Si prega di recarsi alla reception o seguire le istruzioni ricevute. Grazie.')
-                        s.quit()
-
+                        sender_email(x[2],'Promemoria Check-in: La sua sala conferenze/riunioni è pronta. Il check-in è previsto tra 15 minuti. Si prega di recarsi alla reception o seguire le istruzioni ricevute. Grazie.')
                         query_insert = f'''insert into audit(operazione,who_created,cod_prenotazione, id_utente)
                                             values
                                                 ('EMAIL_CHECKIN','BATCH', '{x[3]}',{x[4]})
@@ -93,12 +96,7 @@ while True:
                     else:
                         confr_inv = str(x[1])[:5] 
                     if now == confr_inv:
-                        s = smtplib.SMTP('smtp.gmail.com', 587)
-                        s.starttls()
-                        s.login(config.sender_id, config.password_smtp)
-                        s.sendmail(config.sender_id, x[2], "Avviso Checkout Imminente: Si prega di notare che l'orario di scadenza della Sua prenotazione è tra 15 minuti. La preghiamo di liberare la sala per consentire i preparativi successivi. Per estensioni, contatti la reception. Grazie.")
-                        s.quit()
-
+                        sender_email(x[2],"Avviso Checkout Imminente: Si prega di notare che l'orario di scadenza della Sua prenotazione è tra 15 minuti. La preghiamo di liberare la sala per consentire i preparativi successivi. Per estensioni, contatti la reception. Grazie.")
                         query_insert = f'''insert into audit(operazione,who_created, cod_prenotazione, id_utente)
                                             values
                                                 ('EMAIL_PRE_CHECKOUT','BATCH', '{x[3]}',{x[4]})
@@ -135,11 +133,7 @@ while True:
                     else:
                         confr_inv = str(x[1])[:5] 
                     if now == confr_inv:
-                        s = smtplib.SMTP('smtp.gmail.com', 587)
-                        s.starttls()
-                        s.login(config.sender_id, config.password_smtp)
-                        s.sendmail(config.sender_id, x[2], 'URGENTE: Checkout Scaduto. La prenotazione della Sua sala è terminata 10 minuti fa. La preghiamo di liberare immediatamente la sala per non incorrere in costi aggiuntivi o disturbare la successiva prenotazione. Contattare la reception per assistenza.')
-                        s.quit()
+                        sender_email(x[2],'URGENTE: Checkout Scaduto. La prenotazione della Sua sala è terminata 10 minuti fa. La preghiamo di liberare immediatamente la sala per non incorrere in costi aggiuntivi o disturbare la successiva prenotazione. Contattare la reception per assistenza.')
 
                         query_insert = f'''insert into audit(operazione,who_created, cod_prenotazione, id_utente)
                                             values
