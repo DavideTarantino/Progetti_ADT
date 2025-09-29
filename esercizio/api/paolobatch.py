@@ -25,10 +25,8 @@ while True:
     try:
         ultima_op = c.fetch_query(sql2)
     except IndexError as e:
-        print("naggiamaro")
         break
     except Exception as e:
-        print("naggiamaro2")
         break
     for y in ultima_op:
         if y[1] == 'PRENOTAZIONE_EFFETTUATA':
@@ -42,10 +40,8 @@ while True:
             try:
                 ba = c.fetch_query(sql)
             except IndexError as e:
-                print("naggiamaro3")
                 break
             except Exception as e:
-                print("naggiamaro4",e)
                 break   
             for x in ba:
                 try:
@@ -54,7 +50,6 @@ while True:
                         confr_inv = f"0{confr_inv}"
                     else:
                         confr_inv = str(x[1])[:5] 
-                        print(confr_inv)
                     if now == confr_inv:
                         s = smtplib.SMTP('smtp.gmail.com', 587)
                         s.starttls()
@@ -70,13 +65,11 @@ while True:
                         try:
                             c.query_executor2(query_insert)
                         except Exception as e:
-                            print("naggiamarosullainsert")  
+                            break  
                         time.sleep(1)
                 except IndexError as e:
-                    print(e)
                     break
                 except Exception as e:
-                    print(e)
                     break
         if y[1] == 'EMAIL_CHECKIN':
             sql3 = f''' select max(a.id_audit),(((split_part(p.fascia_oraria::text,' - ',2))::time)-'00:15') as invio_pre, u.email,a.cod_prenotazione,a.id_utente
@@ -89,10 +82,8 @@ while True:
             try:
                 ba = c.fetch_query(sql3)
             except IndexError as e:
-                print("naggiamaro5")
                 break
             except Exception as e:
-                print("naggiamaro6")
                 break   
             for x in ba:
                 try:
@@ -101,7 +92,6 @@ while True:
                         confr_inv = f"0{confr_inv}"
                     else:
                         confr_inv = str(x[1])[:5] 
-                        print(confr_inv)
                     if now == confr_inv:
                         s = smtplib.SMTP('smtp.gmail.com', 587)
                         s.starttls()
@@ -117,13 +107,11 @@ while True:
                         try:
                             c.query_executor2(query_insert)
                         except Exception as e:
-                            print("naggiamarosullainsert")  
+                            break
                         time.sleep(1)
                 except IndexError as e:
-                    print(e)
                     break
                 except Exception as e:
-                    print(e)
                     break
         if y[1] == 'EMAIL_PRE_CHECKOUT':
             sql4 = f''' select max(a.id_audit),(((split_part(p.fascia_oraria::text,' - ',2))::time)+'00:10') as invio_pre, u.email,a.cod_prenotazione,a.id_utente
@@ -136,10 +124,8 @@ while True:
             try:
                 ba = c.fetch_query(sql4)
             except IndexError as e:
-                print("naggiamaro7")
                 break
             except Exception as e:
-                print("naggiamaro8")
                 break   
             for x in ba:
                 try:
@@ -148,7 +134,6 @@ while True:
                         confr_inv = f"0{confr_inv}"
                     else:
                         confr_inv = str(x[1])[:5] 
-                        print(confr_inv)
                     if now == confr_inv:
                         s = smtplib.SMTP('smtp.gmail.com', 587)
                         s.starttls()
@@ -164,13 +149,11 @@ while True:
                         try:
                             c.query_executor2(query_insert)
                         except Exception as e:
-                            print("naggiamarosullainsert")  
+                            break
                         time.sleep(1)
                 except IndexError as e:
-                    print(e)
                     break
                 except Exception as e:
-                    print(e)
                     break
                 
                 
