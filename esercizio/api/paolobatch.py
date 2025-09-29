@@ -54,7 +54,7 @@ while True:
                         s = smtplib.SMTP('smtp.gmail.com', 587)
                         s.starttls()
                         s.login(config.sender_id, config.password_smtp)
-                        s.sendmail(config.sender_id, x[2], 'test_pre_check_in')
+                        s.sendmail(config.sender_id, x[2], 'Promemoria Check-in: La sua sala conferenze/riunioni è pronta. Il check-in è previsto tra 15 minuti. Si prega di recarsi alla reception o seguire le istruzioni ricevute. Grazie.')
                         s.quit()
 
                         query_insert = f'''insert into audit(operazione,who_created,cod_prenotazione, id_utente)
@@ -96,7 +96,7 @@ while True:
                         s = smtplib.SMTP('smtp.gmail.com', 587)
                         s.starttls()
                         s.login(config.sender_id, config.password_smtp)
-                        s.sendmail(config.sender_id, x[2], 'test_pre_check_out')
+                        s.sendmail(config.sender_id, x[2], "Avviso Checkout Imminente: Si prega di notare che l'orario di scadenza della Sua prenotazione è tra 15 minuti. La preghiamo di liberare la sala per consentire i preparativi successivi. Per estensioni, contatti la reception. Grazie.")
                         s.quit()
 
                         query_insert = f'''insert into audit(operazione,who_created, cod_prenotazione, id_utente)
@@ -138,7 +138,7 @@ while True:
                         s = smtplib.SMTP('smtp.gmail.com', 587)
                         s.starttls()
                         s.login(config.sender_id, config.password_smtp)
-                        s.sendmail(config.sender_id, x[2], 'test_post_check_out')
+                        s.sendmail(config.sender_id, x[2], 'URGENTE: Checkout Scaduto. La prenotazione della Sua sala è terminata 10 minuti fa. La preghiamo di liberare immediatamente la sala per non incorrere in costi aggiuntivi o disturbare la successiva prenotazione. Contattare la reception per assistenza.')
                         s.quit()
 
                         query_insert = f'''insert into audit(operazione,who_created, cod_prenotazione, id_utente)
