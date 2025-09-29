@@ -16,15 +16,15 @@ def aggiornamento_utente(item: Utenti_insert, cf):
             head = "update utenti set "
             where = f"where cf = '{cf}'"
             costruzione = []
-            if item.nome is not None and item.nome != get.nome:
+            if item.nome is not None and item.nome != get.nome and item.nome != "" and item.nome != "string":
                 costruzione.append(f"nome = '{item.nome}'")
-            if item.cognome is not None and item.cognome != get.cognome:
+            if item.cognome is not None and item.cognome != get.cognome and item.cognome != "" and item.cognome != "string":
                 costruzione.append(f"cognome = '{item.cognome}'")
-            if item.cf is not None and item.cf != get.cf:
+            if item.cf is not None and item.cf != get.cf and item.cf != "" and item.cf != "string":
                 costruzione.append(f"cf = '{item.cf}'")
-            if item.email is not None and item.email != get.email:
+            if item.email is not None and item.email != get.email and item.email != "" and item.email != "string":
                 costruzione.append(f"email = '{item.email}'")
-            if item.attivo is not None and item.attivo != get.attivo:
+            if item.attivo is not None and item.attivo != get.attivo and item.attivo != "":
                 costruzione.append(f"attivo = '{item.attivo}'")
             if costruzione == []:
                 return "nessun update"

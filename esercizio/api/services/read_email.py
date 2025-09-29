@@ -3,11 +3,12 @@ from db_utilities import Connection
 import config
  
  
-def lettura_email(email):
+def lettura_email(id_email):
     c = Connection(config.host, config.port, config.database, config.username, config.password)
     query = f'''
-    Select * from email where id_email = {email}
+    Select * from email where id_email = {id_email}
     '''
+    print(query)
     try:
         results = c.fetch_query(query)
         if not results:

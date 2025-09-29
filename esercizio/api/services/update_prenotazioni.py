@@ -19,16 +19,16 @@ def modifica_prenotazione(item: PrenotazioniU,cod_prenotazione):
         termini_da_modificare.append(f"cf_utente = '{item.cf_utente}' ")
     if item.giorno is not None and item.giorno != r[0].giorno:
         termini_da_modificare.append(f"giorno = '{item.giorno}' ")
-    if item.fascia_oraria is not None and item.fascia_oraria != r.fascia_oraria:
+    if item.fascia_oraria is not None and item.fascia_oraria != r[0].fascia_oraria:
         termini_da_modificare.append(f"fascia_oraria = '{item.fascia_oraria}' ")
-    if item.partecipanti_previsti is not None and item.partecipanti_previsti != r.partecipanti_previsti:
+    if item.partecipanti_previsti is not None and item.partecipanti_previsti != r[0].partecipanti_previsti:
         termini_da_modificare.append(f"partecipanti_previsti = {item.partecipanti_previsti} ")
     if termini_da_modificare == []:
         print("Non è stato passato nulla")
         return
     update_string = ", ".join(termini_da_modificare)
     head = f'{head} {update_string} {where_condition}'
-    params = (item.cod_prenotazione,item.cod_sala,item.cf_utente,item.giorno,item.fascia_oraria,item.partecipanti_previsti,item.created_at)
+    params = (item.cod_prenotazione,item.cod_sala,item.cf_utente,item.giorno,item.fascia_oraria,item.partecipanti_previsti)
     try:
         c.query_executor(head,params)
         return cod_prenotazione

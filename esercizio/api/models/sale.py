@@ -3,6 +3,7 @@ from typing import Optional, Literal
 from datetime import datetime
 
 class Sale(BaseModel):
+    cod_sala: Optional[str] = None
     nome: Optional[str] = None
     capienza: Optional[int] = None
     manutenzione: Optional[bool] = None

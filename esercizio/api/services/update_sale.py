@@ -11,8 +11,6 @@ def modifica_sala(item: SaleUpdate,cod_sala):
     head = f'update sale set'
     where_condition = f"where cod_sala = '{cod_sala}' "
     termini_da_modificare = []
-    if item.cod_sala is not None and item.cod_sala != r.cod_sala:
-        termini_da_modificare.append(f"cod_sala = '{item.cod_sala}' ")
     if item.nome is not None and item.nome != r.nome:
         termini_da_modificare.append(f"nome = '{item.nome}' ")
     if item.capienza is not None and item.capienza != r.capienza:
@@ -22,7 +20,7 @@ def modifica_sala(item: SaleUpdate,cod_sala):
     if item.disponibilita_giorni is not None and item.disponibilita_giorni != r.disponibilita_giorni:
         termini_da_modificare.append(f"disponibilita_giorni = '{item.disponibilita_giorni}' ")
     if item.disponibilita_orari is not None and item.disponibilita_orari != r.disponibilita_orari:
-        termini_da_modificare.append(f"disponibilita_orari = '{item.disponibilita_orari}' ")
+        termini_da_modificare.append(f"disponibilita_ore = '{item.disponibilita_orari}' ")
     if termini_da_modificare == []:
         print("Non è stato passato nulla")
         return
@@ -34,3 +32,4 @@ def modifica_sala(item: SaleUpdate,cod_sala):
         return cod_sala
     except Exception as e:
         print(e)
+        return("kitemmuo")

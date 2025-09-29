@@ -96,11 +96,11 @@ def get_eventi(operazione: str = None, created_at: datetime=None):
         return return_value
 
     
-@app.get("/email/{email}")
-def get_email(email):
-    return_value = lettura_email(email)
+@app.get("/email/{id_email}")
+def get_email(id_email: int):
+    return_value = lettura_email(id_email)
     if return_value == 'non esiste':
-        return JSONResponse(status_code=404, content={"error": f"risorsa con cf {email} non trovata"})
+        return JSONResponse(status_code=404, content={"error": f"risorsa con codice: '{id_email}' non trovata"})
     elif return_value == 'errore':
         return JSONResponse(status_code=500, content={'error':'Errore'})
     else:
@@ -120,12 +120,13 @@ def post_utente(item: Utenti_insert):
     
 @app.post("/sala")
 def post_sala(item:Sale):
-    try:
-        inserimento_sala(item)
-        return JSONResponse(status_code=200, content={"message": "Sala inserita con successo!"})
-    except Exception as e:
-        print(e)
+    res = inserimento_sala(item)
+    if res == "errore_query":
         return JSONResponse(status_code=500, content={"error": "Il server non è raggiungibile"})
+    if res == "sala_esistente":
+        return JSONResponse(status_code=409, content={"error": "La sala che stai tentando di inserire esiste già!"})
+    else:
+        return JSONResponse(status_code=200, content={"message": "Sala inserita con successo"})
     
 @app.post("/email")
 def post_email(item: EmailU):

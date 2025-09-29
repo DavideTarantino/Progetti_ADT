@@ -1,14 +1,14 @@
 from models.email import EmailU
 from db_utilities import Connection
 import config
-import psycopg2
+import json
  
 def inserimento_email(item: EmailU):
     c = Connection(config.host, config.port, config.database, config.username, config.password)
     dat = (item.codice_template,item.descrizione,item.messaggio)
-    sql = f'''INSERT INTO public.email (codice_template, descrizione, messaggio)
-    VALUES ('{item.codice_template}','{item.descrizione}','{item.messaggio}')
-    RETURNING email'''
+    sql = '''INSERT INTO public.email (codice_template, descrizione, messaggio)
+        VALUES (%s, %s, %s)
+        RETURNING email'''
     try:
         status = c.insert_executor(sql, dat)
         return status
