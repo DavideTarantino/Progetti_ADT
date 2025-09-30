@@ -13,11 +13,13 @@ allways = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', '
 
 def inserimento_prenotazione(item: PrenotazioniInsert):
     fascia_desiderata = []
-    cf = item.cf_utente; giorno = item.giorno.strftime("%Y-%m-%d"); f_oraria = item.fascia_oraria; p_previsti = item.partecipanti_previsti
     c = Connection(config.host, config.port, config.database, config.username, config.password)
-    if item.cf_utente is None or item.nom_sala is None or item.giorno is None or item.fascia_oraria is None or item.partecipanti_previsti is None:
-        return "campi non inseriti"
+    lista_pazza = [item.cf_utente, item.nom_sala, item.giorno, item.fascia_oraria, item.partecipanti_previsti]
+    for x in lista_pazza:
+        if x is None or x == "" or x == "string":
+            return "campi non inseriti"
     else:
+        cf = item.cf_utente; giorno = item.giorno.strftime("%Y-%m-%d"); f_oraria = item.fascia_oraria; p_previsti = item.partecipanti_previsti
         sql = f'''select cf,email from utenti where lower(cf) = lower('{item.cf_utente}') AND attivo = True'''
         try:
             q = c.fetch_query(sql)[0][0]

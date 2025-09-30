@@ -55,3 +55,11 @@ class PrenotazioniInsert(BaseModel):
                         '14:00 - 15:00', '14:00 - 16:00','18:00 - 19:00',
                         '15:00 - 16:00']] = None
     partecipanti_previsti: Optional[int] = None
+
+
+class PrenotazioniUpdateClass(BaseModel):
+    cod_sala: Optional[str] = None
+    cf_utente: Optional[str] = None
+    giorno: Optional[datetime] = None
+    fascia_oraria : Optional[str] = None
+    partecipanti_previsti: Optional[int] = None

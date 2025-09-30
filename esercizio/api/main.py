@@ -31,7 +31,7 @@ from services.insert_sala import inserimento_sala
 from services.checkout import checkout_prenotazione
 from services.read_prenotazioni import lettura_prenotazioni
 from services.update_prenotazioni import modifica_prenotazione
-from models.prenotazioni import Prenotazioni,PrenotazioniU,PrenotazioniInsert
+from models.prenotazioni import PrenotazioniUpdateClass,PrenotazioniInsert
 from services.insert_prenotazione import inserimento_prenotazione
 from services.delete_prenotazione_host import cancellazione_prenotazione
 from services.delete_prenotazione_utente import cancellazione_prenotazione_utente
@@ -193,10 +193,12 @@ def checkout_pren(cod_prenotazione):
 @app.put("/sale/{cod_sale}")
 def put_sale(item:SaleUpdate,cod_sale):
     return_value = modifica_sala(item,cod_sale)
-    if return_value is None:
-        return JSONResponse(status_code=204, content={"message": "nessuna modifica effettuata"})
+    if return_value is None or return_value == "nessuna_modifica":
+        return JSONResponse(status_code=400, content={"error": "Nessuna modifica effettuata, controlla di aver compilato correttamente i campi"})
+    if return_value == "cod_sbagliato":
+        return JSONResponse(status_code=404, content={"error": "Non è stato possibile trovare l' email con il codice inserito, per favore riprova con un codice valido"})
     if return_value is not None:
-        return JSONResponse(status_code=200, content={"message": f"dati modificati correttamente, risorsa con id: {return_value}"})
+        return JSONResponse(status_code=200, content={"message": f"dati modificati correttamente, risorsa con codice: '{return_value}' "})
     else:
         return JSONResponse(status_code=500, content={"error": "il server non è raggiungibile"})
     
@@ -204,8 +206,10 @@ def put_sale(item:SaleUpdate,cod_sale):
 @app.put("/email/{id_email}")
 def put_sale(item:EmailU,id_email):
     return_value = modifica_email(item,id_email)
-    if return_value is None:
-        return JSONResponse(status_code=204, content={"message": "nessuna modifica effettuata"})
+    if return_value is None or return_value == "nessuna_modifica":
+        return JSONResponse(status_code=400, content={"error": "Nessuna modifica effettuata, controlla di aver compilato correttamente i campi"})
+    if return_value == "cod_sbagliato":
+        return JSONResponse(status_code=404, content={"error": "Non è stato possibile trovare l' email con il codice inserito, per favore riprova con un codice valido"})
     if return_value is not None:
         return JSONResponse(status_code=200, content={"message": f"dati modificati correttamente, risorsa con id: {return_value}"})
     else:
@@ -213,12 +217,14 @@ def put_sale(item:EmailU,id_email):
     
     
 @app.put("/prenotazioni/{cod_prenotazione}")
-def put_prenotazione(item:PrenotazioniU,cod_prenotazione):
+def put_prenotazione(item:PrenotazioniUpdateClass,cod_prenotazione):
     return_value = modifica_prenotazione(item,cod_prenotazione)
-    if return_value is None:
-        return JSONResponse(status_code=204, content={"message": "nessuna modifica effettuata"})
+    if return_value is None or return_value == "nessuna_modifica":
+        return JSONResponse(status_code=400, content={"error": "Nessuna modifica effettuata, controlla di aver compilato correttamente i campi"})
+    if return_value == "cod_sbagliato":
+        return JSONResponse(status_code=404, content={"error": "Non è stato possibile trovare l' email con il codice inserito, per favore riprova con un codice valido"})
     if return_value is not None:
-        return JSONResponse(status_code=200, content={"message": f"dati modificati correttamente, risorsa con id: {return_value}"})
+        return JSONResponse(status_code=200, content={"message": f"dati modificati correttamente, risorsa con codice: '{return_value}' "})
     else:
         return JSONResponse(status_code=500, content={"error": "il server non è raggiungibile"})
     
