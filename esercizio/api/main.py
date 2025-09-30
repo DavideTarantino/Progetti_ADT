@@ -14,7 +14,8 @@ init(autoreset=True)
 from models.utenti import Utenti_insert
 from services.insert_utenti_host import inserimento_utente
 from services.read_utenti import lettura_utenti 
-from services.delete_utenti_host import cancellazione_utente
+from services.delete_utenti_host import cancellazione_utente_host
+from services.delete_utenti_utente import cancellazione_utente
 from services.update_utenti import aggiornamento_utente
 
 #IMPORT SALE
@@ -159,6 +160,8 @@ def post_prenotazione(item: PrenotazioniInsert):
     return_value = inserimento_prenotazione(item)
     if return_value == "errore_query":
         return JSONResponse(status_code=500, content={"error": "Siamo spiacenti ma c'è stato un errore nel server"})
+    if return_value == "min_p":
+        return JSONResponse(status_code=400, content={"error": "Numero di partecipanti non valido"})
     if return_value == "errore_presenza":
         return JSONResponse(status_code=401, content={"error": "L'untente che sta cercando di eseguire la prenotazione non è esistente o non è attivo"})
     if return_value == "nessun_risultato_trovato":
@@ -279,15 +282,27 @@ def del_email(id_email):
     else:
         return JSONResponse(status_code=500, content={"error": "Il server non è raggiungibile"})
    
-@app.delete("/utente/{cf}")
+@app.delete("/utente/host/{cf}")
 def del_utente(cf):
-    return_value = cancellazione_utente(cf)
-    if return_value == 'UPDATE 0':
-        return JSONResponse(status_code=404, content={"message": f"Errore! l'utenza che stai cercando di disattivare non esiste!"})
-    if return_value is not None and return_value != 'UPDATE 0' and return_value != 'Gia Eliminato':
+    return_value = cancellazione_utente_host(cf)
+    if return_value is not None and return_value != 'Gia Eliminato' and return_value != 'utente 404':
         return JSONResponse(status_code=200, content={"message": f"Utenza disattivata correttamente!"})
     if return_value is not None and return_value == 'Gia Eliminato':
         return JSONResponse(status_code=208, content={"message": f"Utenza già disattivata!"})
+    if return_value is not None and return_value == 'utente 404':
+        return JSONResponse(status_code=404, content={"message": f"Errore! l'utenza che stai cercando di disattivare non esiste!"})
+    else:
+        return JSONResponse(status_code=500, content={"error": "Il server non è raggiungibile"})
+   
+@app.delete("/utente/{cf}")
+def del_utente(cf):
+    return_value = cancellazione_utente(cf)
+    if return_value is not None and return_value != 'Gia Eliminato' and return_value != 'utente 404':
+        return JSONResponse(status_code=200, content={"message": f"Utenza eliminata correttamente!"})
+    if return_value is not None and return_value == 'Gia Eliminato':
+        return JSONResponse(status_code=208, content={"message": f"Utenza già eliminata!"})
+    if return_value is not None and return_value == 'utente 404':
+        return JSONResponse(status_code=404, content={"message": f"Errore! l'utenza che stai cercando di eliminare non esiste!"})
     else:
         return JSONResponse(status_code=500, content={"error": "Il server non è raggiungibile"})
     

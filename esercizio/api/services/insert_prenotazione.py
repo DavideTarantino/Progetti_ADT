@@ -25,6 +25,8 @@ def inserimento_prenotazione(item: PrenotazioniInsert):
         except Exception as e:
             print(e)
             return "errore_query"
+        if p_previsti <= 0:
+            return "min_p"
         if q == []:
             return "errore_presenza"
         else: 
