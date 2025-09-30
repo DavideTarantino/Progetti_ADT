@@ -1,11 +1,11 @@
 from models.audit import Audit
 from db_utilities import Connection
 import config
-
-
+ 
+ 
 def lettura_audit(operazione,created_at):
     c = Connection(config.host, config.port, config.database, config.username, config.password)
-    
+   
     if operazione is not None and created_at is None:
         q1 = f"""where LOWER(operazione::text) like replace(replace(LOWER('%{operazione}%'),'-','_'),' ', '_')"""
     elif created_at is not None and operazione is None:
@@ -17,12 +17,14 @@ def lettura_audit(operazione,created_at):
     query = f'''
     Select * from audit {q1}
     '''
+    print(query)
     try:
         results = c.fetch_query(query)
         if results == []:
             return "non esiste"
         listone = []
-        for x in results:            
+        for x in results: 
+            print(x)           
             valori_dict = {
                     "id_audit": x[0],
                     "operazione": x[1],
