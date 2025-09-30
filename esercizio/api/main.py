@@ -36,7 +36,7 @@ from services.delete_prenotazione_host import cancellazione_prenotazione
 from services.delete_prenotazione_utente import cancellazione_prenotazione_utente
 
 #IMPORT EMAIL
-from models.email import EmailU
+from models.email import EmailU,EmailInsert
 from services.read_email import lettura_email
 from services.delete_email import cancellazione_email
 from services.update_email import modifica_email
@@ -145,6 +145,12 @@ def post_email(item: EmailU):
     return_value = inserimento_email(item)
     if return_value is None or return_value == "errore" or return_value== 'errore query':
         return JSONResponse(status_code=500, content={"error": "Il server non è raggiungibile"})
+    if return_value == "campi_non_inseriti":
+        return JSONResponse(status_code=422, content={"error": "Attenzione! Uno o piu campi sono stati lasciati vuoti, correggi e riprova!"})
+    if return_value == "inserire_campi":
+        return JSONResponse(status_code=422, content={"error": "Attenzione! Uno o piu campi sono stati lasciati vuoti, correggi e riprova!"})
+    if return_value == "inserire_campi_validi":
+        return JSONResponse(status_code=422, content={"error": "Attenzione! Inserisci campi validi"})
     else:
         return JSONResponse(status_code=200, content={"message": "email aggiunta con successo"})
     

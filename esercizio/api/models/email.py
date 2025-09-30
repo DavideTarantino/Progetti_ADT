@@ -15,3 +15,8 @@ class EmailU(BaseModel):
     descrizione: Optional[str] = None
     messaggio: Optional[str] = None
     
+class EmailInsert(BaseModel):
+    codice_template: Optional[Literal['REMINDER_INIZIO', 'REMINDER_FINE', 'SOLLECITO_CHECKOUT']] = Field(default=None)
+    descrizione: str = Field(default=None)
+    messaggio: str = Field(default=None)
+    
