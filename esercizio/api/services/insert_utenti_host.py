@@ -6,8 +6,15 @@ import config
 def inserimento_utente(item: Utenti_insert):
     c = Connection(config.host, config.port, config.database, config.username, config.password)
     dat = (item.nome, item.cognome,item.cf,item.email,item.attivo)
-    sql = f'''select * from public.utenti where cf = '{item.cf}' '''
-    res = c.fetch_query(sql)
+    if item.cf  is not None:
+        sql = f'''select * from public.utenti where cf = '{item.cf}' '''
+        res = c.fetch_query(sql)
+    if item.cf == "":
+        return "cf_non_inserito"
+    if item.nome == "" or item.cognome == "" or item.cf == "" or item.email == "" or item.attivo is None:
+        return "nessun_valore_inserito"
+    if item.nome == "string" or item.cognome == "string" or item.cf == "string" or item.email == "string":
+        return "v_base"
     if res == []:
         sql = f'''INSERT INTO public.utenti (nome, cognome, cf, email, attivo)
         VALUES ('{item.nome}','{item.cognome}','{item.cf}','{item.email}',{item.attivo})

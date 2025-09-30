@@ -4,11 +4,17 @@ import config
 
 def inserimento_sala(item: Sale):
     c = Connection(config.host, config.port, config.database, config.username, config.password)
-    sql1 = f'''select * from sale where nome = '{item.nome}' '''
-    try:
+    if item.nome == None:
+        sql1 = f'''select * from sale where nome = '{item.nome}' '''
         res = c.fetch_query(sql1)
-    except Exception as e:
-        return "errore_query"
+    if item.nome == None:
+        return "nome_m"
+    if item.nome == "":
+        return "nome_m"
+    if item.capienza == "" or item.disponibilita_giorni == "" or item.disponibilita_orari == "":
+        return "v_mancanti"
+    if item.cod_sala == "string" or item.nome == "string":
+        return "v_base"
     if res == []:
         sql = f'''INSERT INTO public.sale (nome, capienza, manutenzione, disponibilita_giorni, disponibilita_ore)
         VALUES ('{item.nome}', {item.capienza}, {item.manutenzione}, '{item.disponibilita_giorni}', '{item.disponibilita_orari}')

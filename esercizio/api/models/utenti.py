@@ -15,8 +15,8 @@ class Utenti(BaseModel):
     deleted_at: Optional[datetime] = None
 
 class Utenti_insert(BaseModel):
-    nome: Optional[str] = None
-    cognome: Optional[str] = None
-    cf: Optional[str] = None 
-    email: Optional[str] = None
-    attivo: Optional[bool] = None
+    nome: str
+    cognome: str
+    cf: str
+    email: str
+    attivo: bool
