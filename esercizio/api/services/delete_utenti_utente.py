@@ -11,7 +11,10 @@ def cancellazione_utente(cf):
     deleted_at = '{datetime.now()}'
     where cf = '{cf}'"""
     try:
-        if lettura_utenti(cf).attivo is False:
+        if lettura_utenti(cf) == "non esiste":
+            esec = 'utente 404'
+            return esec
+        elif lettura_utenti(cf).attivo is False:
             esec = 'Gia Eliminato'
             return esec
         else:

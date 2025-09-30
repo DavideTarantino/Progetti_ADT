@@ -6,7 +6,7 @@ from services.read_utenti import lettura_utenti
 def cancellazione_prenotazione(cod_prenotazione):
     c = Connection(config.host, config.port, config.database, config.username, config.password)
     prenotazione = lettura_prenotazioni(cod_prenotazione)
-    if prenotazione == "errore":
+    if prenotazione == "non esiste":
         return "prenotazione 404"
     else:
         utente = lettura_utenti(prenotazione[0].cf_utente)

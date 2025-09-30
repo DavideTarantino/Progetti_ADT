@@ -3,7 +3,7 @@ import config
 from datetime import datetime
 from services.read_utenti import lettura_utenti
  
-def cancellazione_utente(cf):
+def cancellazione_utente_host(cf):
     c = Connection(config.host, config.port, config.database, config.username, config.password)
     sql = f"""update utenti
     set attivo = False,
@@ -11,7 +11,10 @@ def cancellazione_utente(cf):
     deleted_at = '{datetime.now()}'
     where cf = '{cf}'"""
     try:
-        if lettura_utenti(cf).attivo is False:
+        if lettura_utenti(cf) == "non esiste":
+            esec = 'utente 404'
+            return esec
+        elif lettura_utenti(cf).attivo is False:
             esec = 'Gia Eliminato'
             return esec
         else:
