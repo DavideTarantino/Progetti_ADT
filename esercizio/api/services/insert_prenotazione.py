@@ -13,7 +13,6 @@ allways = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', '
 
 def inserimento_prenotazione(item: PrenotazioniInsert):
     fascia_desiderata = []
-    cf = item.cf_utente; giorno = item.giorno.strftime("%Y-%m-%d"); f_oraria = item.fascia_oraria; p_previsti = item.partecipanti_previsti
     c = Connection(config.host, config.port, config.database, config.username, config.password)
     lista_pazza = [item.cf_utente, item.nom_sala, item.giorno, item.fascia_oraria, item.partecipanti_previsti]
     for x in lista_pazza:

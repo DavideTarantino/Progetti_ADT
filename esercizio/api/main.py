@@ -19,7 +19,7 @@ from services.delete_utenti_utente import cancellazione_utente
 from services.update_utenti import aggiornamento_utente
 
 #IMPORT SALE
-from models.sale import Sale
+from models.sale import Sale, SaleUpdateClass
 from services.read_sale import lettura_sale
 from models.sale import SaleUpdate
 from services.read_sale import lettura_sale
@@ -126,7 +126,7 @@ def post_utente(item: Utenti_insert):
         return JSONResponse(status_code=200, content={"message": f"dati inseriti correttamente, risorsa con id: {return_value}"})
     
 @app.post("/sala")
-def post_sala(item:Sale):
+def post_sala(item:SaleUpdateClass):
     res = inserimento_sala(item)
     if res == "errore_query":
         return JSONResponse(status_code=500, content={"error": "Il server non è raggiungibile"})
