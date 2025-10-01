@@ -196,7 +196,7 @@ def put_sale(item:SaleUpdate,cod_sale):
     if return_value is None or return_value == "nessuna_modifica":
         return JSONResponse(status_code=400, content={"error": "Nessuna modifica effettuata, controlla di aver compilato correttamente i campi"})
     if return_value == "cod_sbagliato":
-        return JSONResponse(status_code=404, content={"error": "Non è stato possibile trovare l' email con il codice inserito, per favore riprova con un codice valido"})
+        return JSONResponse(status_code=404, content={"error": "Non è stato possibile trovare la sala con il codice inserito, per favore riprova con un codice valido"})
     if return_value is not None:
         return JSONResponse(status_code=200, content={"message": f"dati modificati correttamente, risorsa con codice: '{return_value}' "})
     else:

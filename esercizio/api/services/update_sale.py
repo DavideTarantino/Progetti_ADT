@@ -12,7 +12,7 @@ def modifica_sala(item: SaleUpdateClass,cod_sala):
     except Exception as e:
         print (e)
         return "errore_query"
-    if r == "non esiste" or r == []:
+    if r == "non esiste" or r == [] or r is None:
         return "cod_sbagliato"
     else:
         head = f'update sale set'
