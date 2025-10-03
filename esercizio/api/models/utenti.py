@@ -20,3 +20,5 @@ class Utenti_insert(BaseModel):
     cf: str
     email: str
     attivo: bool
+    password: str
+    numero_tel: str

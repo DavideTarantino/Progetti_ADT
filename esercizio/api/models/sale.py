@@ -2,6 +2,14 @@ from pydantic import BaseModel, Field
 from typing import Optional, Literal
 from datetime import datetime
 
+
+class R_sale(BaseModel):
+    nome: str
+    capienza: int
+    disponibilita_ore: str
+    disponibilita_giorni: str
+
+
 class Sale(BaseModel):
     cod_sala: Optional[str] = None
     nome: Optional[str] = None
@@ -58,4 +66,5 @@ class SaleUpdateClass(BaseModel):
                             '13:00 - 14:00', '13:00 - 15:00', '13:00 - 16:00', '19:00 - 21:00',
                             '14:00 - 15:00', '14:00 - 16:00','18:00 - 19:00',
                             '15:00 - 16:00']] = None
+ 
  

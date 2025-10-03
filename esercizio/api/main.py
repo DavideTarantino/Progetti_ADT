@@ -1,14 +1,20 @@
 #IMPORT GENERICI
 from fastapi import FastAPI,Response
 from fastapi.responses import JSONResponse
+from fastapi.middleware.cors import CORSMiddleware
 import json
 import config
 import uvicorn
 from datetime import datetime
 from colorama import init, Fore, Style
 
+
 # inizializza Colorama
 init(autoreset=True)
+
+#IMPORT LOGIN
+from services.login import verifica_accesso
+
 
 #IMPORT UTENTI
 from models.utenti import Utenti_insert
@@ -51,8 +57,33 @@ from services.read_audit import lettura_audit
 from services.conf_sender import conf_sender
 
 app = FastAPI()
+origins = [
+    "http://127.0.0.1:5500", 
+    "http://localhost:5500",
+    "http://127.0.0.1:8888",
+    "http://localhost:8888",
+    "null",                  
+]
 
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,    
+    allow_credentials=False,  
+    allow_methods=["*"],      
+    allow_headers=["*"],       
+)
 #API UTENTE
+
+@app.get("/auth/login")
+def login_a(email,password):
+    return_value = verifica_accesso(email,password)
+    if return_value == 'non_autenticato':
+        return JSONResponse(status_code=404, content={"error": f"Utente non registrato o credenziali errate"})
+    if return_value == 'autenticato':
+        return JSONResponse(status_code=200, content={'message':'Utente autenticato'})
+    else:
+        return JSONResponse(status_code=400, content={'error':'Errore imprevisto'})
+
 
 @app.get("/utenti/{cf}")
 def get_utenti(cf: str):
@@ -64,12 +95,12 @@ def get_utenti(cf: str):
     else:
         return return_value
     
-@app.get("/sale/{cod_sala}")
-def get_sale(cod_sala):
+@app.get("/sale")
+def get_sale(capienza,data,inizio,fine):
     try: 
-        return_value = lettura_sale(cod_sala)
+        return_value = lettura_sale(capienza,data,inizio,fine)
         if return_value is None:
-            return JSONResponse(status_code=404, content={"error": f"Sala con codice: '{cod_sala}' non trovata"}) 
+            return JSONResponse(status_code=404, content={"error": f"Nessuna sala trovata"}) 
         else:
            return return_value 
     except Exception as e:
