@@ -59,7 +59,15 @@ while True:
                     else:
                         confr_inv = str(x[1])[:5] 
                     if now == confr_inv:
-                        sender_email(x[2],'Promemoria Check-in: La sua sala conferenze/riunioni è pronta. Il check-in è previsto tra 15 minuti. Si prega di recarsi alla reception o seguire le istruzioni ricevute. Grazie.')
+                        mes = f"""From: {config.sender_id}
+                                    To: {x[2]}
+                                    Subject: Conferma prenotazione
+                                    MIME-Version: 1.0
+                                    Content-Type: text/plain; charset=utf-8
+                                    Content-Transfer-Encoding: 8bit
+
+                                    Promemoria Check-in: La sua sala conferenze/riunioni e' pronta. Il check-in e' previsto tra 15 minuti. Si prega di recarsi alla reception o seguire le istruzioni ricevute. Grazie."""
+                        sender_email(x[2],mes)
                         query_insert = f'''insert into audit(operazione,who_created,cod_prenotazione, id_utente)
                                             values
                                                 ('EMAIL_CHECKIN','BATCH', '{x[3]}',{x[4]})
@@ -96,7 +104,15 @@ while True:
                     else:
                         confr_inv = str(x[1])[:5] 
                     if now == confr_inv:
-                        sender_email(x[2],"Avviso Checkout Imminente: Si prega di notare che l'orario di scadenza della Sua prenotazione è tra 15 minuti. La preghiamo di liberare la sala per consentire i preparativi successivi. Per estensioni, contatti la reception. Grazie.")
+                        mes = f"""From: {config.sender_id}
+                        To: {x[2]}
+                        Subject: Conferma prenotazione
+                        MIME-Version: 1.0
+                        Content-Type: text/plain; charset=utf-8
+                        Content-Transfer-Encoding: 8bit
+
+                        Avviso Checkout Imminente: Si prega di notare che l'orario di scadenza della Sua prenotazione e' tra 15 minuti. La preghiamo di liberare la sala per consentire i preparativi successivi. Per estensioni, contatti la reception. Grazie."""
+                        sender_email(x[2],mes)
                         query_insert = f'''insert into audit(operazione,who_created, cod_prenotazione, id_utente)
                                             values
                                                 ('EMAIL_PRE_CHECKOUT','BATCH', '{x[3]}',{x[4]})
@@ -133,7 +149,15 @@ while True:
                     else:
                         confr_inv = str(x[1])[:5] 
                     if now == confr_inv:
-                        sender_email(x[2],'URGENTE: Checkout Scaduto. La prenotazione della Sua sala è terminata 10 minuti fa. La preghiamo di liberare immediatamente la sala per non incorrere in costi aggiuntivi o disturbare la successiva prenotazione. Contattare la reception per assistenza.')
+                        mes = f"""From: {config.sender_id}
+                                    To: {x[2]}
+                                    Subject: Conferma prenotazione
+                                    MIME-Version: 1.0
+                                    Content-Type: text/plain; charset=utf-8
+                                    Content-Transfer-Encoding: 8bit
+
+                                    URGENTE: Checkout Scaduto. La prenotazione della Sua sala è terminata 10 minuti fa. La preghiamo di liberare immediatamente la sala per non incorrere in costi aggiuntivi o disturbare la successiva prenotazione. Contattare la reception per assistenza."""
+                        sender_email(x[2],mes)
 
                         query_insert = f'''insert into audit(operazione,who_created, cod_prenotazione, id_utente)
                                             values
