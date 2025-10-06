@@ -7,71 +7,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root{--bg:#0b1220;--card:#111a2e;--muted:#8fa0c2;--text:#e9eefb;--primary:#4f8cff;--primary-700:#3c6ddb;--success:#22c55e;--danger:#ef4444;--warning:#f59e0b;--ring:rgba(79,140,255,.35);--radius:18px;--shadow:0 10px 30px rgba(0,0,0,.35)}
-    *{box-sizing:border-box}
-    html,body{height:100%}
-    body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,Helvetica,sans-serif;background:radial-gradient(1200px 800px at 85% -10%, rgba(79,140,255,.12), transparent 60%),radial-gradient(900px 600px at -10% 110%, rgba(34,197,94,.08), transparent 60%),var(--bg);color:var(--text);display:grid;place-items:center;padding:32px}
-    .app{width:min(980px,100%);display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:stretch}
-    @media (max-width:900px){.app{grid-template-columns:1fr}.hero{display:none}}
-    .card{background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.07);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
-    .header{padding:28px 28px 12px;display:flex;align-items:center;gap:12px;border-bottom:1px solid rgba(255,255,255,.06);background:linear-gradient(180deg, rgba(79,140,255,.08), transparent 80%)}
-    .logo{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--primary),#7aa8ff);display:grid;place-items:center;color:#fff;font-weight:800}
-    .header h1{font-size:20px;margin:0}
-    .header p{margin:2px 0 0;color:var(--muted);font-size:13px}
-    .body{padding:24px}
-    .tabs{display:flex;gap:6px;background:rgba(255,255,255,.03);padding:6px;border-radius:12px;border:1px solid rgba(255,255,255,.07)}
-    .tab{flex:1;text-align:center;padding:10px 12px;border-radius:10px;cursor:pointer;color:var(--muted);user-select:none}
-    .tab.active{background:var(--primary);color:#fff;font-weight:600;box-shadow:0 6px 20px rgba(79,140,255,.35)}
-    form{margin-top:18px;display:grid;gap:14px}
-    .row{display:grid;gap:8px}
-    label{font-size:13px;color:var(--muted)}
-    .input{position:relative}
-    input[type=text],input[type=email],input[type=password],input[type=tel],input[type=number],input[type=date],input[type=time]{width:100%;padding:12px 14px;border-radius:12px;outline:0;border:1px solid rgba(255,255,255,.12);background:rgba(9,16,31,.8);color:var(--text);font-size:14px;transition:.18s border,.18s box-shadow}
-    input:focus{border-color:var(--primary);box-shadow:0 0 0 6px var(--ring)}
-    .pwd-toggle{position:absolute;right:10px;top:50%;transform:translateY(-50%);cursor:pointer;font-size:12px;color:var(--muted)}
-    .actions{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:4px}
-    .btn{padding:12px 16px;border-radius:12px;border:1px solid transparent;cursor:pointer;font-weight:600;font-size:14px}
-    .btn.primary{background:var(--primary);color:#fff;box-shadow:0 8px 24px rgba(79,140,255,.35)}
-    .btn.primary:hover{background:var(--primary-700)}
-    .btn.ghost{background:transparent;color:var(--text);border-color:rgba(255,255,255,.12)}
-    .help{font-size:12px;color:var(--muted)}
-    .alert{display:none;margin-top:8px;padding:10px 12px;border-radius:10px;font-size:13px;border:1px solid}
-    .alert.error{display:block;background:rgba(239,68,68,.08);border-color:rgba(239,68,68,.35);color:#fecaca}
-    .alert.success{display:block;background:rgba(34,197,94,.08);border-color:rgba(34,197,94,.35);color:#bbf7d0}
-    .alert.info{display:block;background:rgba(245,158,11,.08);border-color:rgba(245,158,11,.35);color:#fde68a}
-    .divider{height:1px;background:linear-gradient(90deg, transparent, rgba(255,255,255,.08), transparent);margin:18px 0}
-    .hero{background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.07);border-radius:var(--radius);box-shadow:var(--shadow);padding:28px;display:grid;gap:18px}
-    .hero h2{margin:0;font-size:28px;line-height:1.15}
-    .hero p{margin:0;color:var(--muted)}
-    .bullet{display:flex;gap:10px;align-items:flex-start;color:var(--muted);font-size:14px}
-    .dot{width:8px;height:8px;border-radius:999px;background:var(--primary);margin-top:7px}
-    .footer{margin-top:10px;font-size:12px;color:var(--muted);text-align:center}
-    .brand{color:#9ec0ff}
-    .spinner{display:none;width:18px;height:18px;border:3px solid rgba(255,255,255,.25);border-top-color:#fff;border-radius:999px;animation:spin 1s linear infinite}
-    @keyframes spin{to{transform:rotate(360deg)}}
-    #page-test{width:min(980px,100%);display:none}
-    .topbar{display:flex;gap:10px;align-items:center;justify-content:space-between}
-    .kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
-    .kpi .mini{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:14px}
-    .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;font-size:12px}
-    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-    .grid-4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:14px}
-    @media (max-width:900px){.grid-4{grid-template-columns:1fr 1fr}}
-    table{width:100%;border-collapse:collapse}
-    th,td{text-align:left;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.08);font-size:13px}
-    th{color:#c9d6f2}
-    tbody tr:hover{background:rgba(255,255,255,.03)}
-    /* Stili per l'area utente pulita */
-    .welcome-message{
-        margin: 0 0 14px 0;
-        font-size: 20px;
-        font-weight: 600;
-        color: var(--primary);
-    }
-  </style>
+  <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
+<body class="auth-active">
   <main class="app" id="view-auth">
     <section class="card">
       <div class="header">
@@ -86,6 +24,7 @@
           <div class="tab active" role="tab" aria-selected="true" tabindex="0" data-tab="login">Accesso</div>
           <div class="tab" role="tab" aria-selected="false" tabindex="-1" data-tab="register">Registrazione</div>
         </div>
+
         <form id="form-login" autocomplete="on" novalidate>
           <div class="row">
             <label for="login-email">Email</label>
@@ -109,6 +48,7 @@
           <div class="divider"></div>
           <p class="help">Suggerimento: usa una password sicura. Se hai dimenticato la password, contatta l'amministratore.</p>
         </form>
+
         <form id="form-register" autocomplete="on" novalidate style="display:none">
           <div class="row" style="display:grid; grid-template-columns:1fr 1fr; gap:14px">
             <div>
@@ -157,9 +97,11 @@
           </div>
           <div id="alert-register" class="alert" role="status" aria-live="polite"></div>
         </form>
+
         <div class="footer">© <span id="year"></span> <span class="brand">PrenotaSale</span>. Tutti i diritti riservati.</div>
       </div>
     </section>
+
     <aside class="hero">
       <h2>Gestisci le sale riunioni<br>con semplicità</h2>
       <p>Accesso centralizzato, prenotazioni veloci, notifiche e controllo disponibilità in tempo reale.</p>
@@ -168,6 +110,7 @@
       <div class="bullet"><div class="dot"></div><div>API FastAPI pronte: integrazione con badge, posta e dashboard.</div></div>
     </aside>
   </main>
+
   <section id="page-test" class="card">
     <div class="header">
       <div class="logo">PS</div>
@@ -187,10 +130,10 @@
           <button id="btn-logout" class="btn" style="background:#1f2937; color:#e5e7eb; border-color:rgba(255,255,255,.12)">Esci</button>
         </div>
       </div>
-      
+
       <div class="divider"></div>
-      
-      <section class="card" style="background:transparent; box-shadow:none; border:1px solid rgba(255,255,255,.07);">
+
+      <section class="card" style="background:transparent; border:1px solid rgba(255,255,255,.07);">
         <div class="body">
           <h3 style="margin:0 0 12px 0">Verifica e Prenota Sala</h3>
           <div class="grid-4">
@@ -222,7 +165,8 @@
             </div>
           </div>
           <div class="actions" style="margin-top:12px">
-            <div class="help">Seleziona data e orario per vedere le disponibilità.</div> <div style="display:flex; gap:10px; align-items:center">
+            <div class="help">Seleziona data e orario per vedere le disponibilità.</div> 
+            <div style="display:flex; gap:10px; align-items:center">
               <div class="spinner" id="spinner-sale" aria-hidden="true"></div>
               <button class="btn primary" id="btn-cerca-sale" type="button">Cerca sale disponibili</button>
             </div>
@@ -232,8 +176,8 @@
           <div id="rooms-results"><div class="help">I risultati appariranno qui.</div></div>
         </div>
       </section>
-      
-      <section class="card" style="background:transparent; box-shadow:none; border:1px solid rgba(255,255,255,.07);">
+
+      <section class="card" style="background:transparent; border:1px solid rgba(255,255,255,.07);">
         <div class="body">
           <h3 style="margin:0 0 12px 0">Timbra Fine Riunione (Checkout)</h3>
           <div class="grid-2">
@@ -243,7 +187,8 @@
             </div>
           </div>
           <div class="actions" style="margin-top:12px">
-            <div class="help">Conferma la fine della riunione per liberare la sala.</div> <div style="display:flex; gap:10px; align-items:center">
+            <div class="help">Conferma la fine della riunione per liberare la sala.</div> 
+            <div style="display:flex; gap:10px; align-items:center">
               <div class="spinner" id="spinner-chk" aria-hidden="true"></div>
               <button class="btn primary" id="btn-checkout" type="button">Timbra checkout</button>
             </div>
@@ -251,8 +196,8 @@
           <div id="alert-chk" class="alert" role="status" aria-live="polite" style="display:none"></div>
         </div>
       </section>
-      
-      <section class="card" style="background:transparent; box-shadow:none; border:1px solid rgba(255,255,255,.07);">
+
+      <section class="card" style="background:transparent; border:1px solid rgba(255,255,255,.07);">
         <div class="body">
           <h3 style="margin:0 0 12px 0">Annulla Prenotazione</h3>
           <div class="grid-2">
@@ -262,7 +207,8 @@
             </div>
           </div>
           <div class="actions" style="margin-top:12px">
-            <div class="help">Questa azione annulla la prenotazione in modo permanente.</div> <div style="display:flex; gap:10px; align-items:center">
+            <div class="help">Questa azione annulla la prenotazione in modo permanente.</div> 
+            <div style="display:flex; gap:10px; align-items:center">
               <div class="spinner" id="spinner-del" aria-hidden="true"></div>
               <button class="btn primary" id="btn-delete" type="button">Annulla prenotazione</button>
             </div>
@@ -270,314 +216,9 @@
           <div id="alert-del" class="alert" role="status" aria-live="polite" style="display:none"></div>
         </div>
       </section>
-      
-      </div>
+    </div>
   </section>
-  <script>
-    const API_BASE = "http://127.0.0.1:8888";
-    const ENDPOINTS = { login: "/auth/login", register: "/utenti", sale: "/sale", checkout: "/checkout", cancel: "/prenotazione/utente", prenota: "/prenotazione" };
-    async function apiPost(path, bodyObj, token){
-      const res = await fetch(API_BASE + path, { method: 'POST', headers: { 'Content-Type': 'application/json', ...(token ? { 'Authorization': `Bearer ${token}` } : {}) }, body: JSON.stringify(bodyObj) });
-      let data; try { data = await res.json(); } catch(e) { data = { detail: 'Risposta non JSON' }; }
-      if(!res.ok) throw { status: res.status, data }; return data;
-    }
-    async function apiGet(path, params={}, token){
-      const url = new URL(API_BASE + path);
-      Object.entries(params).forEach(([k,v])=>{ if(v!==undefined && v!==null && v!=='') url.searchParams.set(k, v); });
-      const res = await fetch(url.toString(), { method: 'GET', headers: { ...(token ? { 'Authorization': `Bearer ${token}` } : {}) } });
-      let data; try { data = await res.json(); } catch(e) { data = { detail: 'Risposta non JSON' }; }
-      if(!res.ok) throw { status: res.status, data }; return data;
-    }
-    const $ = (sel,root=document)=>root.querySelector(sel);
-    const $$ = (sel,root=document)=>Array.from(root.querySelectorAll(sel));
-    function setAlert(el, type, msg){ el.className = `alert ${type}`; el.textContent = msg; el.style.display = 'block'; }
-    function clearAlert(el){ el.textContent = ''; el.className = 'alert'; el.style.display = 'none'; }
-    function setLoading(spinnerEl, isLoading){ spinnerEl.style.display = isLoading ? 'inline-block' : 'none'; }
-    $$(".tab").forEach(tab => {
-      tab.addEventListener('click', () => switchTab(tab.dataset.tab));
-      tab.addEventListener('keydown', (e) => { if(e.key==='Enter' || e.key===' '){ e.preventDefault(); switchTab(tab.dataset.tab); } });
-    });
-    function switchTab(name){
-      $$(".tab").forEach(t=>{ t.classList.toggle('active', t.dataset.tab===name); t.setAttribute('aria-selected', String(t.dataset.tab===name)); });
-      $("#form-login").style.display = name==='login' ? 'grid' : 'none';
-      $("#form-register").style.display = name==='register' ? 'grid' : 'none';
-      (name==='login' ? $("#login-email") : $("#reg-nome"))?.focus();
-    }
-    $$(".pwd-toggle").forEach(btn => {
-      btn.addEventListener('click', () => {
-        const target = document.getElementById(btn.dataset.target);
-        if(!target) return; const isPwd = target.type === 'password';
-        target.type = isPwd ? 'text' : 'password'; btn.textContent = isPwd ? 'Nascondi' : 'Mostra';
-      });
-    });
-    $("#year").textContent = new Date().getFullYear();
-    const formLogin = $("#form-login");
-    const alertLogin = $("#alert-login");
-    const spinnerLogin = $("#spinner-login");
-    formLogin.addEventListener('submit', async (e) => {
-      e.preventDefault(); clearAlert(alertLogin);
-      const email = $("#login-email").value.trim();
-      const password = $("#login-password").value;
-      if(!email || !password) return setAlert(alertLogin, 'error', 'Inserisci email e password.');
-      setLoading(spinnerLogin, true);
-      try{
-        const data = await apiGet(ENDPOINTS.login, { email, password });
-        const token = data.access_token || data.token || data.jwt || null;
-        if(token) localStorage.setItem('ps_token', token);
-        localStorage.setItem('ps_email', email);
-        setAlert(alertLogin, 'success', 'Accesso eseguito! Reindirizzo all\'area di test…');
-        setTimeout(()=> showTestPage({ email }, token, data), 600);
-      }catch(err){
-        setAlert(alertLogin, 'error', err?.data?.detail || 'Credenziali non valide o errore server.');
-      }finally{ setLoading(spinnerLogin, false); }
-    });
-    const formRegister = $("#form-register");
-    const alertRegister = $("#alert-register");
-    const spinnerRegister = $("#spinner-register");
-    formRegister.addEventListener('submit', async (e) => {
-      e.preventDefault(); clearAlert(alertRegister);
-      const nome = $("#reg-nome").value.trim();
-      const cognome = $("#reg-cognome").value.trim();
-      const cf = $("#reg-cf").value.trim();
-      const email = $("#reg-email").value.trim();
-      const numero_tel = $("#reg-telefono").value.trim();
-      const password = $("#reg-password").value;
-      const password2 = $("#reg-password2").value;
-      if(!nome || !cognome || !cf || !email || !numero_tel || !password) return setAlert(alertRegister, 'error', 'Compila tutti i campi obbligatori.');
-      if(password.length < 6) return setAlert(alertRegister, 'error', 'La password deve avere almeno 6 caratteri.');
-      if(password !== password2) return setAlert(alertRegister, 'error', 'Le password non coincidono.');
-      const attivo = true;
-      setLoading(spinnerRegister, true);
-      try{
-        const bodyData = { nome, cognome, cf, email, attivo, password, numero_tel };
-        await apiPost(ENDPOINTS.register, bodyData); try{ localStorage.setItem('ps_cf', cf); }catch(e){}
-        setAlert(alertRegister, 'success', 'Registrazione effettuata con successo! Ti reindirizzo al login…');
-        setTimeout(() => {
-          switchTab('login'); $("#login-email").value = email; setAlert(alertLogin, 'success', 'Registrazione effettuata con successo. Inserisci la password per accedere.'); $("#login-password").focus();
-        }, 900);
-      }catch(err){ setAlert(alertRegister, 'error', err?.data?.detail || 'Registrazione non riuscita.'); }
-      finally{ setLoading(spinnerRegister, false); }
-    });
-    const viewAuth = $("#view-auth");
-    const pageTest = $("#page-test");
-    const testUser = $("#test-user");
-    // Eliminati testToken e testOutput
-    
-    function showTestPage(user, token, raw){
-      viewAuth.style.display = 'none'; pageTest.style.display = 'block';
-      const email = user?.email || localStorage.getItem('ps_email') || '—';
-      // Rimuovi il dominio per visualizzare solo il nome utente
-      const userName = email.split('@')[0]; 
-      testUser.textContent = userName.charAt(0).toUpperCase() + userName.slice(1);
-      
-      // Eliminazione riferimenti al token per l'utente finale
-      // const t = token || localStorage.getItem('ps_token') || '(nessun token)';
-      // testToken.textContent = obfuscate(t);
-      // testToken.dataset.real = t;
-      
-      setDefaultAvailabilityInputs();
-      const savedCf = localStorage.getItem('ps_cf');
-      if(savedCf){ const cfEl = document.querySelector('#cf-utente'); if(cfEl) cfEl.value = savedCf; }
-    }
-    
-    // Rimosso obfuscate e tutte le funzioni di gestione del token di debug
-    
-    const btnCercaSale = $("#btn-cerca-sale");
-    const spinnerSale = $("#spinner-sale");
-    const alertSale = $("#alert-sale");
-    const resultsSale = $("#rooms-results");
-    const inputPartecipanti = $("#rooms-partecipanti");
-    const inputCfUtente = $("#cf-utente");
-    
-    let currentInizio = '';
-    let currentFine = '';
-    
-    btnCercaSale.addEventListener('click', async ()=>{
-      clearAlert(alertSale);
-      const capRaw = $("#rooms-capienza").value;
-      const needed = parseInt(inputPartecipanti?.value||'') || 0;
-      const capParsed = parseInt(capRaw||'') || 0;
-      const capienza = String(Math.max(capParsed, needed));
-      const data = $("#rooms-data").value;
-      let inizio = $("#rooms-inizio").value;
-      let fine = $("#rooms-fine").value;
-      if(!data || !inizio || !fine){ return setAlert(alertSale, 'error', 'Inserisci data, orario di inizio e fine.'); }
-      
-      currentInizio = toWholeHour(inizio); $("#rooms-inizio").value = currentInizio;
-      currentFine = toWholeHour(fine); $("#rooms-fine").value = currentFine;
 
-      setLoading(spinnerSale, true);
-      try{
-        const token = localStorage.getItem('ps_token') || undefined;
-        const resp = await apiGet(ENDPOINTS.sale, { capienza, data, inizio: currentInizio, fine: currentFine }, token);
-        renderRoomsResults(resp);
-        setAlert(alertSale, 'success', 'Ricerca completata. Di seguito le sale disponibili.');
-      }catch(err){ resultsSale.innerHTML=''; setAlert(alertSale,'error', err?.data?.detail || 'Errore durante la ricerca sale.'); }
-      finally{ setLoading(spinnerSale,false); }
-    });
-
-    function renderRoomsResults(data){
-      const needed = parseInt(inputPartecipanti?.value||'') || 0;
-      
-      const filterByParticipants = (arr)=> needed>0 ? arr.filter(r => (parseInt(r?.capienza)||0) >= needed) : arr;
-
-      let arr = null;
-      if(Array.isArray(data)) arr = data; else if (data && Array.isArray(data.sale)) arr = data.sale;
-
-      if(arr){
-        const isRooms = arr.length>0 && ['nome','capienza','disponibilita_ore','disponibilita_giorni'].every(k=>k in arr[0]);
-        
-        if(isRooms){
-          let a = filterByParticipants(arr);
-          
-          if(a.length === 0){ 
-            resultsSale.innerHTML = '<div class="help">Nessuna sala disponibile per i criteri selezionati (capienza e/o orario).</div>'; 
-            return 
-          }
-          resultsSale.innerHTML = buildRoomsTable(a); return;
-        }
-        
-        if(arr.length === 0){ 
-          resultsSale.innerHTML = '<div class="help">Nessuna sala disponibile per i criteri selezionati.</div>'; 
-          return 
-        }
-        // Mostra i risultati non standard in una tabella (fallback)
-        resultsSale.innerHTML = buildTableFromArray(arr); return;
-      }
-      
-      // Fallback per risposte API non gestite (output grezzo solo per sicurezza)
-      resultsSale.innerHTML = `<div class="help">Formato dati non previsto. Contatta il supporto.</div>`;
-    }
-
-    function buildTableFromArray(arr){
-      const keys = Array.from(new Set(arr.flatMap(o => Object.keys(o||{}))));
-      const thead = `<thead><tr>${keys.map(k=>`<th>${escapeHtml(k)}</th>`).join('')}</tr></thead>`;
-      const rows = arr.map(o=>`<tr>${keys.map(k=>`<td>${escapeHtml(formatCell(o?.[k]))}</td>`).join('')}</tr>`).join('');
-      return `<div style="overflow:auto"><table>${thead}<tbody>${rows}</tbody></table></div>`
-    }
-    
-    function buildRoomsTable(arr){
-      // Intestazioni migliorate per l'utente finale
-      const header = `<thead><tr><th>Nome Sala</th><th>Capienza Max</th><th>Orario Disponibile</th><th>Giorni Operativi</th><th></th></tr></thead>`; 
-      const body = arr.map(r=>{
-        const nome = escapeHtml(r.nome??'—');
-        const cap = r.capienza!=null ? Number(r.capienza).toLocaleString('it-IT') : '—';
-        const ore = escapeHtml(r.disponibilita_ore??'—');
-        const giorni = escapeHtml(r.disponibilita_giorni??'—');
-        return `<tr><td>${nome}</td><td>${cap}</td><td>${ore}</td><td>${giorni}</td><td style="text-align:right"><button class="btn primary btn-prenota" data-room="${escapeHtml(r.nome)}">Prenota Ora</button></td></tr>`;
-      }).join('');
-      return `<div style="overflow:auto"><table>${header}<tbody>${body}</tbody></table></div>`
-    }
-    function formatCell(v){ if(v===null||v===undefined) return ''; if(typeof v==='object') return JSON.stringify(v); return String(v) }
-    function escapeHtml(s){ return String(s).replace(/[&<>"']/g, function(c){ switch(c){ case '&': return '&amp;'; case '<': return '&lt;'; case '>': return '&gt;'; case '"': return '&quot;'; case "'": return '&#39;'; default: return c; } }); }
-    function setDefaultAvailabilityInputs(){
-      const now = new Date();
-      const yyyy = now.getFullYear();
-      const mm = String(now.getMonth()+1).padStart(2,'0');
-      const dd = String(now.getDate()).padStart(2,'0');
-      $("#rooms-data").value = `${yyyy}-${mm}-${dd}`;
-      $("#rooms-inizio").value = '09:00';
-      $("#rooms-fine").value = '11:00';
-      $("#rooms-capienza").value = 30;
-    }
-    function toWholeHour(v){ if(!v) return v; const h = String(v).split(':')[0]; const hh = String(h).padStart(2,'0'); return `${hh}:00` }
-    ;["#rooms-inizio", "#rooms-fine"].forEach(sel => { const el = document.querySelector(sel); el?.addEventListener('change', () => { el.value = toWholeHour(el.value) }); el?.addEventListener('blur', () => { el.value = toWholeHour(el.value) }) });
-    const chkCode = $("#chk-code");
-    const btnCheckout = $("#btn-checkout");
-    const spinnerChk = $("#spinner-chk");
-    const alertChk = $("#alert-chk");
-    btnCheckout?.addEventListener('click', async ()=>{
-      clearAlert(alertChk);
-      const code = (chkCode?.value || '').trim();
-      if(!code){ return setAlert(alertChk,'error','Inserisci il codice prenotazione.'); }
-      setLoading(spinnerChk,true);
-      const token = localStorage.getItem('ps_token') || undefined;
-      const path = ENDPOINTS.checkout + '/' + encodeURIComponent(code);
-      let status=null,data=null,done=false;
-      for(const m of ['PUT','POST','GET']){
-        try{
-          const res = await fetch(API_BASE + path, { method: m, headers: { ...(token ? { 'Authorization': `Bearer ${token}` } : {}) } });
-          status = res.status; try{ data = await res.json(); }catch{ data = {}; }
-          if(status===405) continue; done=true; break;
-        }catch(e){}
-      }
-      setLoading(spinnerChk,false);
-      if(!done){ return setAlert(alertChk,'error','Il server non è raggiungibile.'); }
-      const msg = (data && (data.message || data.detail || data.error)) || 'Operazione completata.';
-      if(status===200){ setAlert(alertChk,'success', msg); }
-      else if(status===208){ setAlert(alertChk,'info', msg); }
-      else if(status===404){ setAlert(alertChk,'error', msg); }
-      else if(status>=500){ setAlert(alertChk,'error', msg); }
-      else { setAlert(alertChk,'info', msg); }
-    });
-    chkCode?.addEventListener('keydown', (e)=>{ if(e.key==='Enter'){ e.preventDefault(); btnCheckout?.click(); } });
-    const delCode = $("#del-code");
-    const btnDelete = $("#btn-delete");
-    const spinnerDel = $("#spinner-del");
-    const alertDel = $("#alert-del");
-    btnDelete?.addEventListener('click', async ()=>{
-      clearAlert(alertDel);
-      const code = (delCode?.value || '').trim();
-      if(!code){ return setAlert(alertDel,'error','Inserisci il codice prenotazione.'); }
-      setLoading(spinnerDel,true);
-      const token = localStorage.getItem('ps_token') || undefined;
-      const path = ENDPOINTS.cancel + '/' + encodeURIComponent(code);
-      try{
-        const res = await fetch(API_BASE + path, { method: 'DELETE', headers: { ...(token ? { 'Authorization': `Bearer ${token}` } : {}) } });
-        let data; try{ data = await res.json(); }catch{ data = {}; }
-        const status = res.status;
-        const msg = (data && (data.message || data.detail || data.error)) || 'Operazione completata.';
-        if(status===200){ setAlert(alertDel,'success', msg); }
-        else if(status===208){ setAlert(alertDel,'info', msg); }
-        else if(status===404){ setAlert(alertDel,'error', msg); }
-        else if(status>=500){ setAlert(alertDel,'error', msg); }
-        else { setAlert(alertDel,'info', msg); }
-      }catch(e){ setAlert(alertDel,'error','Il server non è raggiungibile.'); }
-      finally{ setLoading(spinnerDel,false); }
-    });
-    delCode?.addEventListener('keydown', (e)=>{ if(e.key==='Enter'){ e.preventDefault(); btnDelete?.click(); } });
-    resultsSale.addEventListener('click', async (e)=>{
-      const btn = e.target.closest('.btn-prenota');
-      if(!btn) return;
-      clearAlert(alertSale);
-      const nom_sala = btn.dataset.room;
-      const giorno = $("#rooms-data").value;
-      const inizio = $("#rooms-inizio").value; const fine = $("#rooms-fine").value;
-      const fascia_oraria = `${toWholeHour(inizio)} - ${toWholeHour(fine)}`;
-      const partecipanti_previsti = parseInt(inputPartecipanti?.value||'');
-      const cf_utente = (inputCfUtente?.value || localStorage.getItem('ps_cf') || '').trim();
-      if(!cf_utente){ return setAlert(alertSale,'error','Inserisci il CF utente per procedere con la prenotazione.'); }
-      if(!partecipanti_previsti || partecipanti_previsti<1){ return setAlert(alertSale,'error','Inserisci il numero di partecipanti.'); }
-      setLoading(spinnerSale,true);
-      try{
-        const token = localStorage.getItem('ps_token') || undefined;
-        const body = { cf_utente, nom_sala, giorno, fascia_oraria, partecipanti_previsti };
-        const res = await apiPost(ENDPOINTS.prenota, body, token);
-        setAlert(alertSale,'success', (res?.message||`Sala ${nom_sala} prenotata con successo!`));
-      }catch(err){ setAlert(alertSale,'error', err?.data?.detail || err?.data?.message || 'Errore durante la prenotazione.'); }
-      finally{ setLoading(spinnerSale,false); }
-    });
-    
-    // Rimosse funzioni di debug (btn-toggle-token, btn-copy-token, btn-echo-login)
-    
-    $("#btn-logout").addEventListener('click', ()=>{ 
-        localStorage.removeItem('ps_token'); 
-        localStorage.removeItem('ps_email'); 
-        pageTest.style.display='none'; 
-        viewAuth.style.display='grid'; 
-        switchTab('login'); 
-        setAlert(alertLogin, 'info', 'Sei uscito.') 
-    });
-    
-    // Inizializza l'interfaccia utente al caricamento
-    document.addEventListener('DOMContentLoaded', () => {
-        const token = localStorage.getItem('ps_token');
-        const email = localStorage.getItem('ps_email');
-        if (token && email) {
-            showTestPage({ email }, token);
-        }
-    });
-
-  </script>
+  <script src="app.js"></script>
 </body>
 </html>
