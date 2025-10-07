@@ -16,7 +16,7 @@ def cancellazione_prenotazione_utente(cod_prenotazione):
             return "utente 404"
         else:
             sql = f"""select * from audit 
-            where operazione = 'PRENOTAZIONE_CANCELLATA' and cod_prenotazione = '{prenotazione[0].cod_prenotazione}' and id_utente = {utente.id}"""
+            where operazione = 'PRENOTAZIONE_CANCELLATA' or operazione = 'CHECKOUT_EFFETTUATO' and cod_prenotazione = '{prenotazione[0].cod_prenotazione}' and id_utente = {utente.id}"""
             select = c.fetch_query(sql)
             if select == []:
                 sql = f"""insert into audit (operazione, who_created, cod_prenotazione, id_utente) values

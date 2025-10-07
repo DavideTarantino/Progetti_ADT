@@ -16,7 +16,7 @@ def checkout_prenotazione(cod_prenotazione):
             return esec
         else:
             sql = f"""select * from audit 
-            where operazione = 'CHECKOUT_EFFETTUATO' and cod_prenotazione = '{prenotazione[0].cod_prenotazione}' and id_utente = {utente.id}"""
+            where operazione = 'CHECKOUT_EFFETTUATO' or operazione = 'PRENOTAZIONE_CANCELLATA' and cod_prenotazione = '{prenotazione[0].cod_prenotazione}' and id_utente = {utente.id}"""
             select = c.fetch_query(sql)
             if select == []:
                 sql =f"""insert into audit (operazione, who_created, cod_prenotazione, id_utente) values
