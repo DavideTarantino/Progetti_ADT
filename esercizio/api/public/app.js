@@ -26,12 +26,12 @@ function setAlert(el, type, msg){ el.className = `alert ${type}`; el.textContent
 function clearAlert(el){ el.textContent = ''; el.className = 'alert'; el.style.display = 'none'; }
 function setLoading(spinnerEl, isLoading){ spinnerEl.style.display = isLoading ? 'inline-block' : 'none'; }
 
-/* ─────────────────────── Helpers per vincolo “prossima ora” ─────────────────────── */
+/* ─────────────────────── Helpers prenotazione: “prossima ora” ─────────────────────── */
 function getNextSlotDate(){
   const now = new Date();
   const d = new Date(now);
   d.setMinutes(0,0,0);
-  d.setHours(now.getHours() + 1); // sempre l'ORA SUCCESSIVA, anche se è :00
+  d.setHours(now.getHours() + 1); // sempre l'ORA SUCCESSIVA
   return d;
 }
 function hhmm(d){ return `${String(d.getHours()).padStart(2,'0')}:00`; }
@@ -48,7 +48,7 @@ function addHoursToHHMM(hhmmStr, hours=1){
   d.setHours(d.getHours()+hours);
   return `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
 }
-/* Aggiorna min degli input tempo e, se serve, auto-corregge i valori selezionati */
+/* Aggiorna min sugli input tempo e, se serve, auto-corregge i valori selezionati */
 function updateTimeMinConstraint(showInfo=false){
   const dateStr = $("#rooms-data").value;
   const inizioEl = $("#rooms-inizio");
@@ -57,9 +57,8 @@ function updateTimeMinConstraint(showInfo=false){
   const now  = new Date();
 
   if(isTodayDateStr(dateStr)){
-    // Caso limite: sono oltre le 23:00 -> la prossima ora è il GIORNO DOPO
+    // Caso limite: oltre le 23 => prossima ora è domani
     if(next.getDate() !== now.getDate()){
-      // Per oggi non si può più prenotare: impediamo orari utili e (opzionalmente) informiamo
       inizioEl.setAttribute('min', '23:59');
       fineEl.setAttribute('min',   '23:59');
       if(showInfo){
@@ -73,16 +72,13 @@ function updateTimeMinConstraint(showInfo=false){
     inizioEl.setAttribute('min', minStr);
     fineEl.setAttribute('min',   minStr);
 
-    // Auto-correzione “soft”: se l’utente ha scelto un’ora prima della prossima, la alziamo al minimo
     if(inizioEl.value && inizioEl.value < minStr){
       inizioEl.value = minStr;
     }
-    // Manteniamo la tua logica: se fine <= inizio, spostiamo fine di 1h
     if(!fineEl.value || fineEl.value <= inizioEl.value){
       fineEl.value = addHoursToHHMM(inizioEl.value || minStr, 1);
     }
   }else{
-    // Non è oggi: nessun vincolo extra
     inizioEl.removeAttribute('min');
     fineEl.removeAttribute('min');
   }
@@ -138,29 +134,133 @@ formLogin.addEventListener('submit', async (e) => {
 const formRegister = $("#form-register");
 const alertRegister = $("#alert-register");
 const spinnerRegister = $("#spinner-register");
+
+/* ►► Vincoli CF: maiuscolo, alfanumerico, 16 chars, senza spazi */
+const cfInput = $("#reg-cf");
+if (cfInput) {
+  cfInput.setAttribute('maxlength', '16');
+  cfInput.setAttribute('minlength', '16');
+  cfInput.setAttribute('pattern', '[A-Za-z0-9]{16}');
+  cfInput.setAttribute('inputmode', 'latin');
+
+  cfInput.addEventListener('input', () => {
+    const sanitized = cfInput.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+    cfInput.value = sanitized.slice(0, 16);
+    if (/^[A-Z0-9]{0,16}$/.test(cfInput.value)) {
+      cfInput.setCustomValidity('');
+    }
+  });
+
+  cfInput.addEventListener('blur', () => {
+    const v = cfInput.value.toUpperCase();
+    cfInput.value = v;
+    if (!/^[A-Z0-9]{16}$/.test(v)) {
+      cfInput.setCustomValidity('Il Codice Fiscale deve essere di 16 caratteri, solo lettere e numeri, senza spazi.');
+    } else {
+      cfInput.setCustomValidity('');
+    }
+  });
+}
+
+/* ►► Vincoli Telefono: 10–15 caratteri totali, solo cifre; “+” facoltativo SOLO come primo carattere */
+const telInput = $("#reg-telefono");
+if (telInput) {
+  telInput.setAttribute('inputmode', 'tel');
+  telInput.setAttribute('minlength', '10');
+  telInput.setAttribute('maxlength', '15'); // max totale (incluso eventuale '+')
+  // pattern che garantisce 10-15 caratteri totali, con '+' opzionale solo in prima posizione
+  telInput.setAttribute('pattern', '^(?:\\+\\d{9,14}|\\d{10,15})$');
+
+  telInput.addEventListener('input', () => {
+    let v = telInput.value;
+
+    // consenti solo cifre e '+'
+    v = v.replace(/[^\d+]/g, '');
+
+    // se ci sono più '+', tieni solo il primo
+    const plusCount = (v.match(/\+/g) || []).length;
+    if (plusCount > 1) {
+      // rimuovi tutti i '+' e riaggiungi solo il primo all'inizio se il primo char originariamente era '+'
+      const startsWithPlus = v[0] === '+';
+      v = v.replace(/\+/g, '');
+      v = (startsWithPlus ? '+' : '') + v;
+    }
+
+    // se '+' non è al primo carattere, rimuovilo
+    if (v.includes('+') && v[0] !== '+') {
+      v = v.replace(/\+/g, '');
+    }
+
+    // applica max length totale 15 (incluso '+')
+    if (v.length > 15) v = v.slice(0, 15);
+
+    telInput.value = v;
+
+    // pulisci errore mentre l'utente digita se rientra nel pattern parziale
+    if (/^\+?\d{0,15}$/.test(v)) {
+      telInput.setCustomValidity('');
+    }
+  });
+
+  telInput.addEventListener('blur', () => {
+    const v = telInput.value;
+    const fullOk = /^(?:\+\d{9,14}|\d{10,15})$/.test(v);
+    if (!fullOk) {
+      telInput.setCustomValidity(
+        'Numero non valido: 10–15 caratteri totali, solo cifre; “+” facoltativo solo all’inizio.'
+      );
+    } else {
+      telInput.setCustomValidity('');
+    }
+  });
+}
+
 formRegister.addEventListener('submit', async (e) => {
   e.preventDefault(); clearAlert(alertRegister);
+
   const nome = $("#reg-nome").value.trim();
   const cognome = $("#reg-cognome").value.trim();
-  const cf = $("#reg-cf").value.trim();
+  const cf = $("#reg-cf").value.trim().toUpperCase();
   const email = $("#reg-email").value.trim();
   const numero_tel = $("#reg-telefono").value.trim();
   const password = $("#reg-password").value;
   const password2 = $("#reg-password2").value;
-  if(!nome || !cognome || !cf || !email || !numero_tel || !password) return setAlert(alertRegister, 'error', 'Compila tutti i campi obbligatori.');
-  if(password.length < 6) return setAlert(alertRegister, 'error', 'La password deve avere almeno 6 caratteri.');
-  if(password !== password2) return setAlert(alertRegister, 'error', 'Le password non coincidono.');
+
+  if(!nome || !cognome || !cf || !email || !numero_tel || !password) {
+    return setAlert(alertRegister, 'error', 'Compila tutti i campi obbligatori.');
+  }
+  if(!/^[A-Z0-9]{16}$/.test(cf)) {
+    return setAlert(alertRegister, 'error', 'Codice Fiscale non valido: 16 caratteri, solo lettere e numeri (maiuscolo), senza spazi.');
+  }
+  if(!/^(?:\+\d{9,14}|\d{10,15})$/.test(numero_tel)) {
+    return setAlert(alertRegister, 'error', 'Numero non valido: 10–15 caratteri totali, solo cifre; “+” facoltativo solo all’inizio.');
+  }
+  if(password.length < 6) {
+    return setAlert(alertRegister, 'error', 'La password deve avere almeno 6 caratteri.');
+  }
+  if(password !== password2) {
+    return setAlert(alertRegister, 'error', 'Le password non coincidono.');
+  }
+
   const attivo = true;
   setLoading(spinnerRegister, true);
   try{
     const bodyData = { nome, cognome, cf, email, attivo, password, numero_tel };
-    await apiPost(ENDPOINTS.register, bodyData); try{ localStorage.setItem('ps_cf', cf); }catch(e){}
+    await apiPost(ENDPOINTS.register, bodyData);
+    try{ localStorage.setItem('ps_cf', cf); }catch(e){}
     setAlert(alertRegister, 'success', 'Registrazione effettuata con successo! Ti reindirizzo al login…');
     setTimeout(() => {
-      switchTab('login'); $("#login-email").value = email; setAlert(alertLogin, 'success', 'Registrazione effettuata con successo. Inserisci la password per accedere.'); $("#login-password").focus();
+      switchTab('login');
+      $("#login-email").value = email;
+      const alertLogin = $("#alert-login");
+      setAlert(alertLogin, 'success', 'Registrazione effettuata con successo. Inserisci la password per accedere.');
+      $("#login-password").focus();
     }, 900);
-  }catch(err){ setAlert(alertRegister, 'error', err?.data?.detail || 'Registrazione non riuscita.'); }
-  finally{ setLoading(spinnerRegister, false); }
+  }catch(err){
+    setAlert(alertRegister, 'error', err?.data?.detail || 'Registrazione non riuscita.');
+  }finally{
+    setLoading(spinnerRegister, false);
+  }
 });
 
 /* ─────────────────────────── Post-login view ─────────────────────────── */
@@ -177,7 +277,7 @@ function showTestPage(user, token, raw){
   testUser.textContent = userName.charAt(0).toUpperCase() + userName.slice(1);
   
   setDefaultAvailabilityInputs();   // tua logica di default
-  updateTimeMinConstraint();        // >>> nuovo vincolo applicato ai default
+  updateTimeMinConstraint();        // vincolo applicato ai default
   const savedCf = localStorage.getItem('ps_cf');
   if(savedCf){ const cfEl = document.querySelector('#cf-utente'); if(cfEl) cfEl.value = savedCf; }
 }
@@ -196,7 +296,7 @@ let currentFine = '';
 btnCercaSale.addEventListener('click', async ()=>{
   clearAlert(alertSale);
 
-  // >>> Enforce “ora prossima” prima di procedere
+  // Enforce “ora prossima” prima di procedere
   updateTimeMinConstraint();
   const dateStr = $("#rooms-data").value;
   const next = getNextSlotDate();
@@ -363,7 +463,7 @@ resultsSale.addEventListener('click', async (e)=>{
   if(!btn) return;
   clearAlert(alertSale);
 
-  // Vincolo “ora prossima” anche qui, prima di prenotare
+  // Vincolo “ora prossima” anche qui
   updateTimeMinConstraint();
   const dateStr = $("#rooms-data").value;
   const next = getNextSlotDate();
@@ -402,6 +502,7 @@ $("#btn-logout").addEventListener('click', ()=>{
   viewAuth.style.display='grid'; 
   BODY.classList.add('auth-active'); /* Ri-attiva il centramento */
   switchTab('login'); 
+  const alertLogin = $("#alert-login");
   setAlert(alertLogin, 'info', 'Sei uscito.');
 });
 
