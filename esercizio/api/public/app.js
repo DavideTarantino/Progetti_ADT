@@ -3,24 +3,92 @@ const ENDPOINTS = { login: "/auth/login", register: "/utenti", sale: "/sale", ch
 const BODY = document.body; /* Riferimento al body */
 
 async function apiPost(path, bodyObj, token){
-  const res = await fetch(API_BASE + path, { method: 'POST', headers: { 'Content-Type': 'application/json', ...(token ? { 'Authorization': `Bearer ${token}` } : {}) }, body: JSON.stringify(bodyObj) });
+  const res = await fetch(API_BASE + path, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...(token ? { 'Authorization': `Bearer ${token}` } : {}) },
+    body: JSON.stringify(bodyObj)
+  });
   let data; try { data = await res.json(); } catch(e) { data = { detail: 'Risposta non JSON' }; }
-  if(!res.ok) throw { status: res.status, data }; return data;
+  if(!res.ok) throw { status: res.status, data };
+  return data;
 }
 async function apiGet(path, params={}, token){
   const url = new URL(API_BASE + path);
   Object.entries(params).forEach(([k,v])=>{ if(v!==undefined && v!==null && v!=='') url.searchParams.set(k, v); });
   const res = await fetch(url.toString(), { method: 'GET', headers: { ...(token ? { 'Authorization': `Bearer ${token}` } : {}) } });
   let data; try { data = await res.json(); } catch(e) { data = { detail: 'Risposta non JSON' }; }
-  if(!res.ok) throw { status: res.status, data }; return data;
+  if(!res.ok) throw { status: res.status, data };
+  return data;
 }
-const $ = (sel,root=document)=>root.querySelector(sel);
+const $  = (sel,root=document)=>root.querySelector(sel);
 const $$ = (sel,root=document)=>Array.from(root.querySelectorAll(sel));
 function setAlert(el, type, msg){ el.className = `alert ${type}`; el.textContent = msg; el.style.display = 'block'; }
 function clearAlert(el){ el.textContent = ''; el.className = 'alert'; el.style.display = 'none'; }
 function setLoading(spinnerEl, isLoading){ spinnerEl.style.display = isLoading ? 'inline-block' : 'none'; }
 
-/* Tabs */
+/* ─────────────────────── Helpers per vincolo “prossima ora” ─────────────────────── */
+function getNextSlotDate(){
+  const now = new Date();
+  const d = new Date(now);
+  d.setMinutes(0,0,0);
+  d.setHours(now.getHours() + 1); // sempre l'ORA SUCCESSIVA, anche se è :00
+  return d;
+}
+function hhmm(d){ return `${String(d.getHours()).padStart(2,'0')}:00`; }
+function isTodayDateStr(yyyy_mm_dd){
+  const [y,m,d] = (yyyy_mm_dd||'').split('-').map(x=>parseInt(x,10));
+  if(!y||!m||!d) return false;
+  const now = new Date();
+  return now.getFullYear()===y && (now.getMonth()+1)===m && now.getDate()===d;
+}
+function addHoursToHHMM(hhmmStr, hours=1){
+  const [h, m] = (hhmmStr||'0:0').split(':').map(n=>parseInt(n,10)||0);
+  const d = new Date();
+  d.setHours(h, m, 0, 0);
+  d.setHours(d.getHours()+hours);
+  return `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+}
+/* Aggiorna min degli input tempo e, se serve, auto-corregge i valori selezionati */
+function updateTimeMinConstraint(showInfo=false){
+  const dateStr = $("#rooms-data").value;
+  const inizioEl = $("#rooms-inizio");
+  const fineEl   = $("#rooms-fine");
+  const next = getNextSlotDate();
+  const now  = new Date();
+
+  if(isTodayDateStr(dateStr)){
+    // Caso limite: sono oltre le 23:00 -> la prossima ora è il GIORNO DOPO
+    if(next.getDate() !== now.getDate()){
+      // Per oggi non si può più prenotare: impediamo orari utili e (opzionalmente) informiamo
+      inizioEl.setAttribute('min', '23:59');
+      fineEl.setAttribute('min',   '23:59');
+      if(showInfo){
+        const alertSale = $("#alert-sale");
+        clearAlert(alertSale);
+        setAlert(alertSale, 'info', 'Per oggi non è più possibile prenotare: seleziona una data successiva.');
+      }
+      return;
+    }
+    const minStr = hhmm(next);
+    inizioEl.setAttribute('min', minStr);
+    fineEl.setAttribute('min',   minStr);
+
+    // Auto-correzione “soft”: se l’utente ha scelto un’ora prima della prossima, la alziamo al minimo
+    if(inizioEl.value && inizioEl.value < minStr){
+      inizioEl.value = minStr;
+    }
+    // Manteniamo la tua logica: se fine <= inizio, spostiamo fine di 1h
+    if(!fineEl.value || fineEl.value <= inizioEl.value){
+      fineEl.value = addHoursToHHMM(inizioEl.value || minStr, 1);
+    }
+  }else{
+    // Non è oggi: nessun vincolo extra
+    inizioEl.removeAttribute('min');
+    fineEl.removeAttribute('min');
+  }
+}
+
+/* ─────────────────────────── Tabs & UI basica ─────────────────────────── */
 $$(".tab").forEach(tab => {
   tab.addEventListener('click', () => switchTab(tab.dataset.tab));
   tab.addEventListener('keydown', (e) => { if(e.key==='Enter' || e.key===' '){ e.preventDefault(); switchTab(tab.dataset.tab); } });
@@ -44,7 +112,7 @@ $$(".pwd-toggle").forEach(btn => {
 /* Footer year */
 $("#year").textContent = new Date().getFullYear();
 
-/* Login */
+/* ───────────────────────────── Login ───────────────────────────── */
 const formLogin = $("#form-login");
 const alertLogin = $("#alert-login");
 const spinnerLogin = $("#spinner-login");
@@ -66,7 +134,7 @@ formLogin.addEventListener('submit', async (e) => {
   }finally{ setLoading(spinnerLogin, false); }
 });
 
-/* Registrazione */
+/* ─────────────────────────── Registrazione ─────────────────────────── */
 const formRegister = $("#form-register");
 const alertRegister = $("#alert-register");
 const spinnerRegister = $("#spinner-register");
@@ -95,7 +163,7 @@ formRegister.addEventListener('submit', async (e) => {
   finally{ setLoading(spinnerRegister, false); }
 });
 
-/* Post-login view */
+/* ─────────────────────────── Post-login view ─────────────────────────── */
 const viewAuth = $("#view-auth");
 const pageTest = $("#page-test");
 const testUser = $("#test-user");
@@ -108,12 +176,13 @@ function showTestPage(user, token, raw){
   const userName = email.split('@')[0]; 
   testUser.textContent = userName.charAt(0).toUpperCase() + userName.slice(1);
   
-  setDefaultAvailabilityInputs();
+  setDefaultAvailabilityInputs();   // tua logica di default
+  updateTimeMinConstraint();        // >>> nuovo vincolo applicato ai default
   const savedCf = localStorage.getItem('ps_cf');
   if(savedCf){ const cfEl = document.querySelector('#cf-utente'); if(cfEl) cfEl.value = savedCf; }
 }
 
-/* Ricerca sale */
+/* ─────────────────────────── Ricerca sale ─────────────────────────── */
 const btnCercaSale = $("#btn-cerca-sale");
 const spinnerSale = $("#spinner-sale");
 const alertSale = $("#alert-sale");
@@ -126,6 +195,16 @@ let currentFine = '';
 
 btnCercaSale.addEventListener('click', async ()=>{
   clearAlert(alertSale);
+
+  // >>> Enforce “ora prossima” prima di procedere
+  updateTimeMinConstraint();
+  const dateStr = $("#rooms-data").value;
+  const next = getNextSlotDate();
+  const now  = new Date();
+  if(isTodayDateStr(dateStr) && next.getDate() !== now.getDate()){
+    return setAlert(alertSale,'error','Per oggi non è più possibile prenotare: seleziona una data successiva.');
+  }
+
   const capRaw = $("#rooms-capienza").value;
   const needed = parseInt(inputPartecipanti?.value||'') || 0;
   const capParsed = parseInt(capRaw||'') || 0;
@@ -136,7 +215,7 @@ btnCercaSale.addEventListener('click', async ()=>{
   if(!data || !inizio || !fine){ return setAlert(alertSale, 'error', 'Inserisci data, orario di inizio e fine.'); }
   
   currentInizio = toWholeHour(inizio); $("#rooms-inizio").value = currentInizio;
-  currentFine = toWholeHour(fine); $("#rooms-fine").value = currentFine;
+  currentFine = toWholeHour(fine);     $("#rooms-fine").value  = currentFine;
 
   setLoading(spinnerSale, true);
   try{
@@ -144,10 +223,13 @@ btnCercaSale.addEventListener('click', async ()=>{
     const resp = await apiGet(ENDPOINTS.sale, { capienza, data, inizio: currentInizio, fine: currentFine }, token);
     renderRoomsResults(resp);
     setAlert(alertSale, 'success', 'Ricerca completata. Di seguito le sale disponibili.');
-  }catch(err){ resultsSale.innerHTML=''; setAlert(alertSale,'error', err?.data?.detail || 'Errore durante la ricerca sale.'); }
-  finally{ setLoading(spinnerSale,false); }
+  }catch(err){
+    resultsSale.innerHTML='';
+    setAlert(alertSale,'error', err?.data?.detail || 'Errore durante la ricerca sale.');
+  }finally{ setLoading(spinnerSale,false); }
 });
 
+/* ─────────────────────────── Render tabelle ─────────────────────────── */
 function renderRoomsResults(data){
   const needed = parseInt(inputPartecipanti?.value||'') || 0;
   const filterByParticipants = (arr)=> needed>0 ? arr.filter(r => (parseInt(r?.capienza)||0) >= needed) : arr;
@@ -160,21 +242,21 @@ function renderRoomsResults(data){
     
     if(isRooms){
       let a = filterByParticipants(arr);
-      
       if(a.length === 0){ 
         resultsSale.innerHTML = '<div class="help">Nessuna sala disponibile per i criteri selezionati (capienza e/o orario).</div>'; 
-        return 
+        return;
       }
-      resultsSale.innerHTML = buildRoomsTable(a); return;
+      resultsSale.innerHTML = buildRoomsTable(a);
+      return;
     }
     
     if(arr.length === 0){ 
       resultsSale.innerHTML = '<div class="help">Nessuna sala disponibile per i criteri selezionati.</div>'; 
-      return 
+      return;
     }
-    resultsSale.innerHTML = buildTableFromArray(arr); return;
+    resultsSale.innerHTML = buildTableFromArray(arr);
+    return;
   }
-  
   resultsSale.innerHTML = `<div class="help">Formato dati non previsto. Contatta il supporto.</div>`;
 }
 
@@ -182,9 +264,8 @@ function buildTableFromArray(arr){
   const keys = Array.from(new Set(arr.flatMap(o => Object.keys(o||{}))));
   const thead = `<thead><tr>${keys.map(k=>`<th>${escapeHtml(k)}</th>`).join('')}</tr></thead>`;
   const rows = arr.map(o=>`<tr>${keys.map(k=>`<td>${escapeHtml(formatCell(o?.[k]))}</td>`).join('')}</tr>`).join('');
-  return `<div style="overflow:auto"><table>${thead}<tbody>${rows}</tbody></table></div>`
+  return `<div style="overflow:auto"><table>${thead}<tbody>${rows}</tbody></table></div>`;
 }
-
 function buildRoomsTable(arr){
   const header = `<thead><tr><th>Nome Sala</th><th>Capienza Max</th><th>Orario Disponibile</th><th>Giorni Operativi</th><th></th></tr></thead>`; 
   const body = arr.map(r=>{
@@ -194,12 +275,12 @@ function buildRoomsTable(arr){
     const giorni = escapeHtml(r.disponibilita_giorni??'—');
     return `<tr><td>${nome}</td><td>${cap}</td><td>${ore}</td><td>${giorni}</td><td style="text-align:right"><button class="btn primary btn-prenota" data-room="${escapeHtml(r.nome)}">Prenota Ora</button></td></tr>`;
   }).join('');
-  return `<div style="overflow:auto"><table>${header}<tbody>${body}</tbody></table></div>`
+  return `<div style="overflow:auto"><table>${header}<tbody>${body}</tbody></table></div>`;
 }
-function formatCell(v){ if(v===null||v===undefined) return ''; if(typeof v==='object') return JSON.stringify(v); return String(v) }
-function escapeHtml(s){ return String(s).replace(/[&<>"']/g, function(c){ switch(c){ case '&': return '&amp;'; case '<': return '&lt;'; case '>': return '&gt;'; case '"': return '&quot;'; case "'": return '&#39;'; default: return c; } }); }
+function formatCell(v){ if(v===null||v===undefined) return ''; if(typeof v==='object') return JSON.stringify(v); return String(v); }
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
-/* Default inputs */
+/* ─────────────────────────── Default & normalizzazioni ─────────────────────────── */
 function setDefaultAvailabilityInputs(){
   const now = new Date();
   const yyyy = now.getFullYear();
@@ -210,10 +291,15 @@ function setDefaultAvailabilityInputs(){
   $("#rooms-fine").value = '11:00';
   $("#rooms-capienza").value = 30;
 }
-function toWholeHour(v){ if(!v) return v; const h = String(v).split(':')[0]; const hh = String(h).padStart(2,'0'); return `${hh}:00` }
-;["#rooms-inizio", "#rooms-fine"].forEach(sel => { const el = document.querySelector(sel); el?.addEventListener('change', () => { el.value = toWholeHour(el.value) }); el?.addEventListener('blur', () => { el.value = toWholeHour(el.value) }) });
+function toWholeHour(v){ if(!v) return v; const h = String(v).split(':')[0]; const hh = String(h).padStart(2,'0'); return `${hh}:00`; }
+["#rooms-inizio", "#rooms-fine"].forEach(sel => {
+  const el = document.querySelector(sel);
+  el?.addEventListener('change', () => { el.value = toWholeHour(el.value); updateTimeMinConstraint(); });
+  el?.addEventListener('blur',   () => { el.value = toWholeHour(el.value); updateTimeMinConstraint(); });
+});
+$("#rooms-data")?.addEventListener('change', ()=> updateTimeMinConstraint(true));
 
-/* Checkout */
+/* ─────────────────────────── Checkout ─────────────────────────── */
 const chkCode = $("#chk-code");
 const btnCheckout = $("#btn-checkout");
 const spinnerChk = $("#spinner-chk");
@@ -244,7 +330,7 @@ btnCheckout?.addEventListener('click', async ()=>{
 });
 chkCode?.addEventListener('keydown', (e)=>{ if(e.key==='Enter'){ e.preventDefault(); btnCheckout?.click(); } });
 
-/* Delete */
+/* ─────────────────────────── Delete prenotazione ─────────────────────────── */
 const delCode = $("#del-code");
 const btnDelete = $("#btn-delete");
 const spinnerDel = $("#spinner-del");
@@ -271,11 +357,21 @@ btnDelete?.addEventListener('click', async ()=>{
 });
 delCode?.addEventListener('keydown', (e)=>{ if(e.key==='Enter'){ e.preventDefault(); btnDelete?.click(); } });
 
-/* Prenota dal risultato */
+/* ─────────────────────────── Prenota dal risultato ─────────────────────────── */
 resultsSale.addEventListener('click', async (e)=>{
   const btn = e.target.closest('.btn-prenota');
   if(!btn) return;
   clearAlert(alertSale);
+
+  // Vincolo “ora prossima” anche qui, prima di prenotare
+  updateTimeMinConstraint();
+  const dateStr = $("#rooms-data").value;
+  const next = getNextSlotDate();
+  const now  = new Date();
+  if(isTodayDateStr(dateStr) && next.getDate() !== now.getDate()){
+    return setAlert(alertSale,'error','Per oggi non è più possibile prenotare: seleziona una data successiva.');
+  }
+
   const nom_sala = btn.dataset.room;
   const giorno = $("#rooms-data").value;
   const inizio = $("#rooms-inizio").value; const fine = $("#rooms-fine").value;
@@ -284,17 +380,21 @@ resultsSale.addEventListener('click', async (e)=>{
   const cf_utente = ($("#cf-utente")?.value || localStorage.getItem('ps_cf') || '').trim();
   if(!cf_utente){ return setAlert(alertSale,'error','Inserisci il CF utente per procedere con la prenotazione.'); }
   if(!partecipanti_previsti || partecipanti_previsti<1){ return setAlert(alertSale,'error','Inserisci il numero di partecipanti.'); }
+
   setLoading(spinnerSale,true);
   try{
     const token = localStorage.getItem('ps_token') || undefined;
     const body = { cf_utente, nom_sala, giorno, fascia_oraria, partecipanti_previsti };
     const res = await apiPost(ENDPOINTS.prenota, body, token);
     setAlert(alertSale,'success', (res?.message||`Sala ${nom_sala} prenotata con successo!`));
-  }catch(err){ setAlert(alertSale,'error', err?.data?.detail || err?.data?.message || 'Errore durante la prenotazione.'); }
-  finally{ setLoading(spinnerSale,false); }
+  }catch(err){
+    setAlert(alertSale,'error', err?.data?.detail || err?.data?.message || 'Errore durante la prenotazione.');
+  }finally{
+    setLoading(spinnerSale,false);
+  }
 });
 
-/* Logout e auto-login */
+/* ─────────────────────────── Logout & auto-login ─────────────────────────── */
 $("#btn-logout").addEventListener('click', ()=>{ 
   localStorage.removeItem('ps_token'); 
   localStorage.removeItem('ps_email'); 
