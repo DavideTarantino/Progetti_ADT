@@ -26,6 +26,25 @@ function setAlert(el, type, msg){ el.className = `alert ${type}`; el.textContent
 function clearAlert(el){ el.textContent = ''; el.className = 'alert'; el.style.display = 'none'; }
 function setLoading(spinnerEl, isLoading){ spinnerEl.style.display = isLoading ? 'inline-block' : 'none'; }
 
+/* ───────── Email helpers ───────── */
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+function isValidEmail(s){ return EMAIL_RE.test(String(s || '').trim()); }
+function attachEmailValidation(inputEl){
+  if(!inputEl) return;
+  inputEl.setAttribute('inputmode','email');
+  inputEl.setAttribute('autocomplete','email');
+  inputEl.addEventListener('input', () => {
+    if (!inputEl.value || isValidEmail(inputEl.value)) inputEl.setCustomValidity('');
+  });
+  inputEl.addEventListener('blur', () => {
+    if (inputEl.value && !isValidEmail(inputEl.value)) {
+      inputEl.setCustomValidity('Formato email non valido (es. nome@azienda.it).');
+    } else {
+      inputEl.setCustomValidity('');
+    }
+  });
+}
+
 /* ─────────────────────── Helpers prenotazione: “prossima ora” ─────────────────────── */
 function getNextSlotDate(){
   const now = new Date();
@@ -112,11 +131,17 @@ $("#year").textContent = new Date().getFullYear();
 const formLogin = $("#form-login");
 const alertLogin = $("#alert-login");
 const spinnerLogin = $("#spinner-login");
+const loginEmailInput = $("#login-email");
+attachEmailValidation(loginEmailInput);
+
 formLogin.addEventListener('submit', async (e) => {
   e.preventDefault(); clearAlert(alertLogin);
   const email = $("#login-email").value.trim();
   const password = $("#login-password").value;
+
   if(!email || !password) return setAlert(alertLogin, 'error', 'Inserisci email e password.');
+  if(!isValidEmail(email)) return setAlert(alertLogin, 'error', 'Inserisci un’email valida (es. nome@azienda.it).');
+
   setLoading(spinnerLogin, true);
   try{
     const data = await apiGet(ENDPOINTS.login, { email, password });
@@ -134,6 +159,8 @@ formLogin.addEventListener('submit', async (e) => {
 const formRegister = $("#form-register");
 const alertRegister = $("#alert-register");
 const spinnerRegister = $("#spinner-register");
+const regEmailInput = $("#reg-email");
+attachEmailValidation(regEmailInput);
 
 /* ►► Vincoli CF: maiuscolo, alfanumerico, 16 chars, senza spazi */
 const cfInput = $("#reg-cf");
@@ -168,7 +195,6 @@ if (telInput) {
   telInput.setAttribute('inputmode', 'tel');
   telInput.setAttribute('minlength', '10');
   telInput.setAttribute('maxlength', '15'); // max totale (incluso eventuale '+')
-  // pattern che garantisce 10-15 caratteri totali, con '+' opzionale solo in prima posizione
   telInput.setAttribute('pattern', '^(?:\\+\\d{9,14}|\\d{10,15})$');
 
   telInput.addEventListener('input', () => {
@@ -180,7 +206,6 @@ if (telInput) {
     // se ci sono più '+', tieni solo il primo
     const plusCount = (v.match(/\+/g) || []).length;
     if (plusCount > 1) {
-      // rimuovi tutti i '+' e riaggiungi solo il primo all'inizio se il primo char originariamente era '+'
       const startsWithPlus = v[0] === '+';
       v = v.replace(/\+/g, '');
       v = (startsWithPlus ? '+' : '') + v;
@@ -228,6 +253,9 @@ formRegister.addEventListener('submit', async (e) => {
 
   if(!nome || !cognome || !cf || !email || !numero_tel || !password) {
     return setAlert(alertRegister, 'error', 'Compila tutti i campi obbligatori.');
+  }
+  if(!isValidEmail(email)) {
+    return setAlert(alertRegister, 'error', 'Email non valida (es. nome@azienda.it).');
   }
   if(!/^[A-Z0-9]{16}$/.test(cf)) {
     return setAlert(alertRegister, 'error', 'Codice Fiscale non valido: 16 caratteri, solo lettere e numeri (maiuscolo), senza spazi.');
